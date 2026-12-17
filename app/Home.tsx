@@ -130,9 +130,20 @@ export default function Home({ lang }: Props) {
         <section className="hero">
           <div className="wrap intro">
             <div className="eyebrow">
-              <span className="spark" aria-hidden="true">
-                ✳
-              </span>
+              <svg
+                className="spark"
+                aria-hidden="true"
+                viewBox="0 0 28 28"
+                fill="none"
+                focusable="false"
+              >
+                <path
+                  d="M14 1.5v25M1.5 14h25M5.16 5.16l17.68 17.68m0-17.68L5.16 22.84"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                />
+              </svg>
               {t("Independent web studio", "Незалежна вебстудія")}
             </div>
             <h1>

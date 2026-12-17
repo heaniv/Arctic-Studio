@@ -268,9 +268,9 @@ a {
   color: var(--sky);
 }
 .spark {
-  font-size: 26px;
-  line-height: 1;
-  letter-spacing: 0;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
   color: #99e4ff;
 }
 h1,
@@ -660,7 +660,9 @@ footer h2 {
     gap: 9px;
   }
   .spark {
-    font-size: 21px;
+    width: 21px;
+    height: 21px;
+    flex-basis: 21px;
   }
   .rail {
     bottom: 24px;
