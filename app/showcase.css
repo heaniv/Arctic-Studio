@@ -1,0 +1,550 @@
+.tile,
+.demo {
+  container-type: inline-size;
+}
+.demo {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff1c;
+}
+.demo.mobile {
+  max-width: 390px;
+  margin: auto;
+}
+.restaurant {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 65% 0, #533225, #291f23 70%);
+  position: relative;
+}
+.tile .restaurant {
+  padding: 4% 0;
+}
+.tile .restaurant img {
+  width: 65%;
+  transform: translateX(-6%);
+  border-radius: 1cqw;
+  box-shadow: 0 2cqw 5cqw #0005;
+}
+.tile .restaurant img + img {
+  position: absolute;
+  bottom: 6%;
+  right: 12%;
+  width: 17%;
+  border: 0.35cqw solid black;
+  border-radius: 2cqw;
+  box-shadow:
+    0 0 0 0.12cqw #ddd,
+    0 2cqw 4cqw #0007;
+}
+.demo .restaurant img {
+  width: 100%;
+}
+.sample {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 66cqw;
+  overflow: hidden;
+  background: #121314;
+  color: white;
+  padding: 5cqw 6cqw;
+  line-height: 1.15;
+  font-size: 2cqw;
+  letter-spacing: -0.02em;
+  --accent: white;
+  --ink: #101010;
+}
+.sample .photo,
+.sample:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition:
+    transform 0.8s,
+    filter 0.6s;
+}
+.sample:after {
+  content: "";
+  background:
+    linear-gradient(90deg, #080808cc, transparent 85%),
+    linear-gradient(#07070899, transparent 26%);
+  z-index: -1;
+}
+.sampleBar,
+.feature,
+.options,
+.act,
+.sampleBar span,
+.board,
+.orbitLogo,
+.todos form,
+.todos label,
+.listings > button {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.sampleBar {
+  justify-content: space-between;
+}
+.sampleBar b {
+  font-size: 3.5cqw;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.sampleBar span {
+  gap: 0.5em;
+}
+.feature {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3cqw;
+  margin-block: auto;
+  padding: 6cqw 0;
+}
+.feature strong {
+  font-size: 7.6cqw;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.feature p {
+  min-height: 1.2em;
+  font-weight: 500;
+}
+.sample svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.options {
+  gap: 0.45em;
+}
+.options > *,
+.act,
+.listings > button {
+  padding: 0.8em 1.3em;
+  border: 1px solid;
+  border-radius: 5px;
+  line-height: 1.25;
+  font-weight: 550;
+}
+.options > * {
+  background: #07070891;
+}
+.options :is([aria-pressed="true"], .active),
+.act {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.demo .sample {
+  min-height: min(60cqw, 780px);
+  font-size: clamp(15px, 1.55cqw, 21px);
+}
+.demo .sample button {
+  min-height: 44px;
+}
+.sample button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px currentColor;
+}
+.sample :focus-visible {
+  outline: 3px solid #008aff;
+  box-shadow: 0 0 0 4px #fff;
+}
+.forma {
+  justify-content: flex-start;
+  padding: 0;
+  background: #f3efe8;
+  color: #171510;
+}
+.forma:after {
+  background: linear-gradient(transparent 45%, #120c08ce);
+}
+.forma.view1 .photo {
+  transform: scale(2.2);
+  transform-origin: 85% 62%;
+}
+.forma .sampleBar {
+  background: #f3efe8;
+  padding: 2.8cqw 4.5cqw;
+}
+.forma .sampleBar b {
+  font-size: 5cqw;
+  font-weight: 550;
+  letter-spacing: -0.075em;
+}
+.forma .feature {
+  color: #fff;
+  margin: auto 0 0;
+  padding: 5cqw;
+}
+.forma strong {
+  font-weight: 400;
+  font-family: Georgia, serif;
+  letter-spacing: -0.045em;
+}
+.forma .options > * {
+  border-radius: 0;
+}
+.velocity {
+  --accent: #ff624a;
+  --ink: #0b0601;
+}
+.velocity b,
+.pulse b,
+.pulse strong,
+.velocity strong {
+  font-weight: 950;
+  text-transform: uppercase;
+  font-style: italic;
+}
+.velocity b {
+  letter-spacing: 0.05em;
+}
+.velocity .feature strong {
+  font-size: 6.8cqw;
+}
+.velocity.view1 .photo {
+  transform: scale(1.5);
+  transform-origin: 80% 38%;
+}
+.velocity .options > *,
+.pulse .options > * {
+  border-radius: 0;
+}
+.velocity .feature p,
+.pulse .feature p {
+  text-shadow: 0 1px 3px #000;
+}
+.pulse {
+  --accent: #dcff23;
+}
+.pulse strong {
+  font-size: 10cqw;
+  color: var(--accent);
+  line-height: 0.88;
+}
+.pulse b {
+  color: var(--accent);
+}
+.pulse.view1 .photo {
+  transform: scale(1.13);
+}
+.pulse.view2 .photo {
+  transform: scale(1.35);
+}
+.aurea {
+  background: #f7eee1;
+  color: #4b331c;
+  --accent: #4b331c;
+  --ink: #fff;
+}
+.aurea .photo {
+  width: 50%;
+  left: 50%;
+}
+.aurea.view1 .photo {
+  filter: grayscale(1);
+}
+.aurea:after {
+  display: none;
+}
+.aurea .sampleBar span {
+  background: #f7eee1;
+  padding: 0.65em 1em;
+  border-radius: 10em;
+}
+.aurea .sampleBar b,
+.aurea strong {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.aurea .sampleBar b {
+  letter-spacing: 0.24em;
+}
+.aurea strong {
+  font-size: 7cqw;
+  max-width: 40cqw;
+}
+.aurea .options > * {
+  border-radius: 10em;
+  font-size: 0.9em;
+  padding: 0.6em 1em;
+}
+.aurea .options button[aria-pressed="false"],
+.aurea .options span:not(.active) {
+  background: none;
+}
+.aurea .act {
+  border-radius: 0;
+}
+.haven:after {
+  background: #061b16 0 0;
+  opacity: 0.48;
+}
+.haven .feature {
+  align-items: center;
+  text-shadow: 0 1px 10px #0009;
+}
+.haven .act,
+.haven .options > * {
+  border-radius: 10em;
+  text-shadow: none;
+}
+.haven .sampleBar b,
+.haven strong {
+  font:
+    400 8cqw Georgia,
+    serif;
+}
+.haven .sampleBar b {
+  font-size: 5cqw;
+}
+.listings {
+  background: #162c24f5;
+  padding: 1.5em;
+  border-radius: 1.25em;
+}
+.listings > button {
+  width: 100%;
+  border: none;
+  justify-content: space-between;
+  padding: 0.7em 0.3em;
+  border-bottom: 1px solid #fff4;
+}
+.orbit {
+  background: linear-gradient(125deg, #eeeaff, #c2b6fd);
+  color: #251950;
+  justify-content: flex-start;
+}
+.orbit:after {
+  display: none;
+}
+.orbitLogo {
+  gap: 0.4em;
+  font-size: 3.7cqw;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.board {
+  align-items: stretch;
+  margin-block: auto;
+  gap: 2cqw;
+  padding: 5cqw 0;
+}
+.stats,
+.todos {
+  background: white;
+  border-radius: 2cqw;
+  padding: 4cqw;
+  box-shadow: 0 2cqw 4cqw #351e9112;
+}
+.stats {
+  width: 37%;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+.chart {
+  width: 18cqw;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  margin: 3cqw 0;
+}
+.chart b {
+  background: white;
+  border-radius: 50%;
+  width: 76%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 1.6em;
+}
+.todos {
+  flex: 1;
+  min-width: 0;
+}
+.todos strong {
+  font-size: 1.6em;
+  display: block;
+  margin-bottom: 0.55em;
+}
+.todos label {
+  padding: 1.2em 0;
+  border-bottom: 1px solid #e0def0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.todos label i,
+.todos input[type="checkbox"] {
+  width: 1.3em;
+  height: 1.3em;
+  flex-shrink: 0;
+  accent-color: #6048ed;
+  border: 1px solid #918bb7;
+  border-radius: 4px;
+}
+.todos .done {
+  color: #686080;
+  text-decoration: line-through;
+}
+.todos form {
+  gap: 0.5em;
+  margin-top: 1em;
+}
+.todos form input {
+  border: 1px solid #87809f;
+  border-radius: 8px;
+  padding: 0.65em;
+  min-width: 0;
+  flex: 1;
+}
+.todos form input::placeholder {
+  color: #574e70;
+}
+.todos form button {
+  background: #6146d7;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+@container (max-width:660px) {
+  .demo .sample {
+    min-height: 580px;
+    padding: 28px 6cqw;
+  }
+  .demo .sampleBar b,
+  .demo .orbitLogo {
+    font-size: 23px;
+  }
+  .demo .sampleBar span {
+    font-size: 12px;
+    max-width: 44%;
+    text-align: right;
+  }
+  .demo .feature {
+    gap: 24px;
+  }
+  .demo .feature strong {
+    font-size: clamp(36px, 10cqw, 62px);
+  }
+  .demo .feature p {
+    line-height: 1.6;
+  }
+  .demo .options > * {
+    padding: 0.7em 0.8em;
+    font-size: 14px;
+  }
+  .demo .forma {
+    padding: 0;
+  }
+  .demo .forma .sampleBar {
+    padding: 22px;
+  }
+  .demo .aurea .photo {
+    width: 100%;
+    height: 42%;
+    left: 0;
+  }
+  .demo .aurea strong {
+    max-width: none;
+  }
+  .demo .aurea .feature {
+    margin: 210px 0 0;
+  }
+  .demo .aurea .sampleBar b {
+    color: white;
+    background: #352111c6;
+    padding: 6px;
+  }
+  .demo .haven strong {
+    text-align: center;
+  }
+  .demo .listings {
+    padding: 1em;
+  }
+  .demo .listings .options > * {
+    padding: 0.6em;
+  }
+  .demo .board {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .demo .stats {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .demo .stats .chart {
+    flex-shrink: 0;
+    margin: 0;
+    width: 70px;
+  }
+  .demo .chart b {
+    font-size: 16px;
+  }
+  .demo .pulse .photo,
+  .demo .velocity .photo {
+    object-position: 65% 50%;
+  }
+}
+@container (max-width:460px) {
+  .tile .restaurant {
+    padding: 11% 0;
+  }
+  .tile .restaurant img {
+    width: 79%;
+  }
+  .tile .restaurant img + img {
+    width: 22%;
+    right: 3%;
+    bottom: 8%;
+  }
+}
+.feature strong {
+  word-spacing: 0.055em;
+}
+:lang(uk) .aurea strong {
+  font-size: 4.9cqw;
+  white-space: normal;
+}
+:lang(uk) .aurea .feature {
+  max-width: 42cqw;
+}
+:lang(uk) .aurea .act {
+  padding: 0.8em;
+}
+@container (max-width:660px) {
+  :lang(uk) .demo .aurea .feature {
+    max-width: none;
+  }
+  :lang(uk) .demo .aurea strong {
+    font-size: min(8cqw, 44px);
+  }
+  .demo .listings .options > * {
+    font-size: 13px;
+    padding: 0.3em;
+  }
+  .demo .feature .options {
+    gap: 6px;
+  }
+  .demo .pulse .options > * {
+    padding: 0.5em;
+  }
+  .demo .stats {
+    gap: 8px;
+    font-size: 14px;
+  }
+}
