@@ -62,7 +62,7 @@ export default function Home({ lang }: Props) {
       t("Web apps", "Вебзастосунки"),
       t(
         "We build dashboards and the APIs behind them, so your team can work with the same data across tools.",
-        "Розробляємо панелі керування та API, щоб ваша команда працювала з одними й тими самими даними в різних сервісах.",
+        "Створюємо вебзастосунки та серверну логіку, що поєднує інтерфейси з базами даних і зовнішніми сервісами.",
       ),
     ],
   ] as const;
