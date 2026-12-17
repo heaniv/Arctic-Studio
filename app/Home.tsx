@@ -23,6 +23,33 @@ export function Contact({ lang }: Props) {
           </a>
           <CopyEmail lang={lang} />
         </div>
+        <a
+          className="social"
+          href="https://www.instagram.com/arcticwebworks/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            aria-hidden="true"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          @arcticwebworks
+          <ArrowUpRight size={16} aria-hidden="true" />
+          <span className="sr-only">
+            {t("Opens in a new tab", "Відкриється в новій вкладці")}
+          </span>
+        </a>
         <div className="foot flex items-center justify-between">
           <a href={lang === "uk" ? "/ua" : "/"} className="brand">
             <img src="/mark.svg" width="36" height="30" alt="" />
