@@ -157,7 +157,6 @@ a {
   white-space: nowrap;
 }
 .pill:hover,
-.slider button:hover,
 .copy:hover,
 .switch button:hover {
   background-color: #173750;
@@ -314,12 +313,12 @@ h3 {
   bottom: 38px;
 }
 .explore {
+  width: fit-content;
   font-size: 10px;
   color: #c9d8ea;
   letter-spacing: 0.18em;
 }
 .explore span,
-.slider button,
 .copy,
 .switch button {
   border-radius: 50%;
@@ -333,38 +332,6 @@ h3 {
 .explore span {
   width: 32px;
   height: 32px;
-}
-.slider {
-  gap: 10px;
-}
-.slider svg {
-  width: 19px;
-}
-.counts {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  margin-right: 16px;
-}
-.counts small {
-  font-size: inherit;
-  color: #bdcfe0;
-}
-.counts i {
-  width: 84px;
-  height: 2px;
-  background: #beddf562;
-  position: relative;
-}
-.counts b {
-  display: block;
-  height: 100%;
-  background: var(--sky);
-  width: 33.33%;
-  position: absolute;
-  transition: left 0.45s;
 }
 .section {
   padding: clamp(74px, 7vw, 120px) 0;
@@ -686,16 +653,6 @@ footer h2 {
   .rail {
     bottom: 24px;
   }
-  .explore {
-    font-size: 0;
-  }
-  .counts {
-    gap: 10px;
-    margin-right: 4px;
-  }
-  .counts i {
-    width: 55px;
-  }
   .section {
     padding: 62px 0;
   }
@@ -839,5 +796,40 @@ footer h2 {
 @media (min-aspect-ratio: 2/1) and (min-width: 1200px) {
   .hero {
     min-height: 50vw;
+  }
+}
+.caseLinks,
+.caseLinks ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.caseLinks {
+  justify-content: space-between;
+  margin: 0 0 48px;
+  gap: 24px;
+}
+.caseLinks li {
+  font-size: 14px;
+  border: 1px solid var(--rule);
+  color: var(--sky);
+  padding: 8px 14px;
+  border-radius: 24px;
+}
+.caseLinks .pill {
+  height: 46px;
+  font-size: 14px;
+}
+@media (max-width: 480px) {
+  .caseLinks ul {
+    gap: 8px;
+  }
+  .caseLinks li {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .caseTitle h1 {
+    font-size: clamp(32px, 9.5vw, 44px);
   }
 }

@@ -11,22 +11,22 @@
   max-width: 390px;
   margin: auto;
 }
-.restaurant {
+.screens {
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse at 65% 0, #533225, #291f23 70%);
   position: relative;
 }
-.tile .restaurant {
+.tile .screens {
   padding: 4% 0;
 }
-.tile .restaurant img {
+.tile .screens img {
   width: 65%;
   transform: translateX(-6%);
   border-radius: 1cqw;
   box-shadow: 0 2cqw 5cqw #0005;
 }
-.tile .restaurant img + img {
+.tile .screens img + img {
   position: absolute;
   bottom: 6%;
   right: 12%;
@@ -37,7 +37,7 @@
     0 0 0 0.12cqw #ddd,
     0 2cqw 4cqw #0007;
 }
-.demo .restaurant img {
+.demo .screens img {
   width: 100%;
 }
 .sample {
@@ -500,14 +500,31 @@
     object-position: 65% 50%;
   }
 }
+.tile .screens.simply-chocolate {
+  background: linear-gradient(130deg, #a68773, #412920);
+}
+.tile .screens.yachtjet {
+  background: linear-gradient(130deg, #437987, #132f3b);
+}
+.tile .screens:not(.family-pizza-sushi) {
+  padding: 10% 0;
+}
+.tile .screens:not(.family-pizza-sushi) img:first-child {
+  width: 77%;
+}
+.tile .screens:not(.family-pizza-sushi) img + img {
+  width: 21%;
+  right: 4%;
+  bottom: 9%;
+}
 @container (max-width:460px) {
-  .tile .restaurant {
+  .tile .screens {
     padding: 11% 0;
   }
-  .tile .restaurant img {
+  .tile .screens img {
     width: 79%;
   }
-  .tile .restaurant img + img {
+  .tile .screens img + img {
     width: 22%;
     right: 3%;
     bottom: 8%;

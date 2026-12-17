@@ -1,9 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Globe,
   Menu,
@@ -127,63 +124,6 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
   );
 }
 
-const scenes = ["ice", "cave", "snow"];
-export function Landscape({ lang }: Props) {
-  const t = translate(lang);
-  const [slide, set] = useState(0);
-  return (
-    <>
-      <div className="scene" aria-hidden="true">
-        <img
-          className="scenery"
-          key={slide}
-          src={"/" + scenes[slide] + ".webp"}
-          fetchPriority="high"
-          alt=""
-        />
-        {!slide && <div className="lights" />}
-      </div>
-      <div className="wrap rail flex items-center justify-between">
-        <a href="#work" className="explore">
-          <span>
-            <ArrowDown size={17} />
-          </span>
-          {t("Scroll to explore", "Гортайте далі")}
-        </a>
-        <div className="slider flex items-center">
-          <span className="counts" aria-live="polite">
-            0{slide + 1}
-            <i>
-              <b style={{ left: (slide * 100) / 3 + "%" }} />
-            </i>
-            <small>03</small>
-            <span className="sr-only">
-              {
-                [
-                  t("Iceberg", "Айсберг"),
-                  t("Ice cave", "Крижана печера"),
-                  t("Snow ridge", "Сніговий хребет"),
-                ][slide]
-              }
-            </span>
-          </span>
-          <button
-            aria-label={t("Previous background", "Попереднє тло")}
-            onClick={() => set((slide + 2) % 3)}
-          >
-            <ArrowLeft />
-          </button>
-          <button
-            aria-label={t("Next background", "Наступне тло")}
-            onClick={() => set((slide + 1) % 3)}
-          >
-            <ArrowRight />
-          </button>
-        </div>
-      </div>
-    </>
-  );
-}
 export function CopyEmail({ lang }: Props) {
   const t = translate(lang);
   const [message, set] = useState("");

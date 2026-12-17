@@ -1,4 +1,4 @@
-import { Header, Landscape, Reveals, CopyEmail } from "./Controls";
+import { Header, Reveals, CopyEmail } from "./Controls";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -7,7 +7,7 @@ import {
   ShoppingBag,
   AppWindow,
 } from "lucide-react";
-import { projects, translate, email, type Props } from "./data";
+import { projects, translate, projectLabel, email, type Props } from "./data";
 import { Showcase } from "./Showcase";
 
 export function Contact({ lang }: Props) {
@@ -16,7 +16,7 @@ export function Contact({ lang }: Props) {
     <footer id="contact">
       <div className="wrap">
         <p className="eyebrow">{t("Contact", "Контакти")}</p>
-        <h2>{t("Let’s build something.", "Створімо сайт разом.")}</h2>
+        <h2>{t("Tell us about your project.", "Розкажіть нам про проєкт.")}</h2>
         <div className="email flex items-center">
           <a href={"mailto:" + email}>
             {email} <ArrowUpRight />
@@ -45,24 +45,24 @@ export default function Home({ lang }: Props) {
       PanelsTopLeft,
       t("Custom websites", "Сайти на замовлення"),
       t(
-        "Landing pages, portfolios and business websites that guide visitors from a first impression to an inquiry.",
-        "Лендинги, портфоліо та сайти компаній, які ведуть від першого знайомства до звернення.",
+        "We build landing pages and portfolios around what visitors need to see before they get in touch.",
+        "Створюємо лендинги й портфоліо, де легко знайти приклади робіт, зрозуміти послуги та зв’язатися з вами.",
       ),
     ],
     [
       ShoppingBag,
       t("Online stores", "Інтернет-магазини"),
       t(
-        "Product catalogs, carts and ordering flows that are easy to use on a phone.",
-        "Каталоги товарів, кошики й оформлення замовлень, якими зручно користуватися з телефона.",
+        "We connect the catalog and checkout to the tools you use to receive, manage and track orders.",
+        "Поєднуємо каталог і кошик із сервісами, у яких ви приймаєте замовлення та оновлюєте їхній статус.",
       ),
     ],
     [
       AppWindow,
       t("Web apps", "Вебзастосунки"),
       t(
-        "Interactive dashboards, booking tools and custom workflows built around your day-to-day tasks.",
-        "Інтерактивні панелі, інструменти бронювання та сервіси для щоденних завдань.",
+        "We build dashboards and the APIs behind them, so your team can work with the same data across tools.",
+        "Розробляємо панелі керування та API, щоб ваша команда працювала з одними й тими самими даними в різних сервісах.",
       ),
     ],
   ] as const;
@@ -70,29 +70,29 @@ export default function Home({ lang }: Props) {
     [
       t("Discover", "Знайомство"),
       t(
-        "We discuss your goals, audience and what visitors need to do.",
-        "Обговорюємо ваші цілі, аудиторію й основні дії відвідувачів.",
+        "We agree on the main task visitors need to complete and what the first release should include.",
+        "Визначаємо головне завдання відвідувачів і погоджуємо, що ввійде до першої версії сайту.",
       ),
     ],
     [
       t("Design", "Дизайн"),
       t(
-        "I map the pages and share the layout and visual direction for feedback.",
-        "Планую структуру сторінок і показую макет, щоб узгодити стиль.",
+        "We map the steps from arrival to action, then review the layouts with you on mobile and desktop.",
+        "Продумуємо шлях від першої сторінки до цільової дії. Разом переглядаємо макети для телефона й комп’ютера.",
       ),
     ],
     [
       t("Develop", "Розробка"),
       t(
-        "I build the site and test the key interactions across screen sizes.",
-        "Створюю сайт і перевіряю основні сценарії на різних екранах.",
+        "We build the interface, connect the services it needs and test what happens when a request fails.",
+        "Створюємо інтерфейс, підключаємо потрібні сервіси й перевіряємо, як сайт реагує на помилки запитів.",
       ),
     ],
     [
       t("Launch", "Запуск"),
       t(
-        "We review the final details together, then I publish the site.",
-        "Разом перевіряємо останні деталі, після чого я публікую сайт.",
+        "We review the preview with you, deploy the site and check the key flows on the live domain.",
+        "Разом із вами переглядаємо готовий сайт, публікуємо його й перевіряємо основні сценарії на робочому домені.",
       ),
     ],
   ];
@@ -115,32 +115,49 @@ export default function Home({ lang }: Props) {
             </h1>
             <p>
               {t(
-                "I’m the developer behind Arctic Studio. I build fast, responsive websites and web apps.",
-                "Я розробник Arctic Studio. Створюю швидкі адаптивні сайти й вебзастосунки.",
+                "We build websites and web apps, from the first screen to the APIs and databases behind it.",
+                "Ми створюємо сайти й вебзастосунки — від інтерфейсу до API та баз даних.",
               )}
             </p>
             <div className="actions flex">
               <a className="pill solid" href="#work">
-                {t("View work", "Мої роботи")} <ArrowDown size={19} />
+                {t("View work", "Наші роботи")} <ArrowDown size={19} />
               </a>
               <a className="pill" href="#contact">
                 {t("Get in touch", "Зв’язатися")} <ArrowUpRight size={19} />
               </a>
             </div>
           </div>
-          <Landscape lang={lang} />
+          <div className="scene" aria-hidden="true">
+            <img
+              className="scenery"
+              src="/ice.webp"
+              fetchPriority="high"
+              alt=""
+            />
+            <div className="lights" />
+          </div>
+          <div className="wrap rail">
+            <a href="#work" className="explore">
+              <span>
+                <ArrowDown size={17} />
+              </span>
+              {t("Scroll to explore", "Гортайте далі")}
+            </a>
+          </div>
         </section>
         <section id="work" className="wrap section">
           <h2>
             {t("Selected work", "Вибрані роботи")}
-            <sup>07</sup>
+            <sup>{String(all.length).padStart(2, "0")}</sup>
           </h2>
           <div className="gallery grid md:grid-cols-2">
-            {all.map((p, i) => (
+            {all.map((p) => (
               <a
                 href={t("", "/ua") + "/work/" + p.slug}
                 className={
-                  "project reveal " + (!i ? "md:col-span-2 featured" : "")
+                  "project reveal " +
+                  (p.kind === "featured" ? "md:col-span-2 featured" : "")
                 }
                 key={p.slug}
               >
@@ -152,11 +169,7 @@ export default function Home({ lang }: Props) {
                     <h3>{p.name}</h3>
                     <p>{p.category}</p>
                   </div>
-                  <span>
-                    {i
-                      ? t("Concept", "Концепт")
-                      : t("Featured", "Головний проєкт")}
-                  </span>
+                  <span>{projectLabel(p, lang)}</span>
                   <ArrowUpRight />
                 </div>
               </a>
@@ -178,7 +191,7 @@ export default function Home({ lang }: Props) {
           </div>
         </section>
         <section className="wrap section" id="process">
-          <h2>{t("My process", "Як я працюю")}</h2>
+          <h2>{t("Our process", "Як ми працюємо")}</h2>
           <div className="steps grid sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(([name, desc], i) => (
               <div key={name} className="reveal">

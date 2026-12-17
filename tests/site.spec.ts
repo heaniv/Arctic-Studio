@@ -44,12 +44,12 @@ for (const prefix of ["", "/ua"]) {
   });
 }
 
-test("hero controls, menu, locale and project navigation", async ({ page }) => {
+test("single hero, menu, locale and project navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.getByLabel("Next background").click();
-  await expect(page.locator(".scenery")).toHaveAttribute("src", "/cave.webp");
-  await page.getByLabel("Previous background").click();
+  await expect(page.locator(".hero img")).toHaveCount(1);
+  await expect(page.locator(".hero img")).toHaveAttribute("src", "/ice.webp");
+  await expect(page.locator(".hero button")).toHaveCount(0);
   await page.getByLabel("Menu").click();
   await page.keyboard.press("Escape");
   await expect(page.locator("nav")).toBeHidden();
@@ -59,10 +59,10 @@ test("hero controls, menu, locale and project navigation", async ({ page }) => {
   await page.getByLabel("Меню").click();
   await page.getByRole("link", { name: "Роботи", exact: true }).click();
   await expect(page).toHaveURL(/#work$/);
-  await expect(page.locator(".project")).toHaveCount(7);
+  await expect(page.locator(".project")).toHaveCount(9);
   await page.locator(".featured").click();
   await page.getByLabel("Телефон").click();
-  await expect(page.locator(".restaurant img")).toHaveAttribute(
+  await expect(page.locator(".screens img")).toHaveAttribute(
     "src",
     "/phone.webp",
   );
@@ -71,6 +71,24 @@ test("hero controls, menu, locale and project navigation", async ({ page }) => {
   await expect(page).toHaveURL(/3117\/work\/family-pizza-sushi$/);
 });
 
+test("website previews and live links", async ({ page }) => {
+  for (const p of projects("en")) {
+    if (p.kind === "concept") continue;
+    await page.goto("/work/" + p.slug);
+    await expect(
+      page.getByRole("link", { name: /Visit website/ }),
+    ).toHaveAttribute("href", p.url);
+    const image = page.locator(".screens img");
+    for (const [label, src] of [
+      ["Mobile", p.mobile],
+      ["Desktop", p.desktop],
+    ]) {
+      await page.getByLabel(label, { exact: true }).click();
+      await expect(image).toHaveAttribute("src", src);
+      await image.evaluate((el) => (el as HTMLImageElement).decode());
+    }
+  }
+});
 test("try each concept", async ({ page }) => {
   for (const slug of [
     "forma",

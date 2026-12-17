@@ -28,15 +28,13 @@ To preview the production build manually, stop the development server and run `n
 
 ## Deploy to Vercel
 
-1. Commit and push the portfolio files and `package-lock.json` to your GitHub repository.
-2. [Import the repository into Vercel](https://vercel.com/new) and choose the repository root.
-3. Use the [Next.js preset](https://vercel.com/docs/frameworks/full-stack/nextjs) and default build and output settings. No environment variables, database, or external image services are required.
-4. Select **Deploy**. Check both languages, project links, and the contact email on the deployment URL before sharing it.
+The [Vercel project](https://vercel.com/hemakes1/arctic-studio) is connected to heaniv/Arctic-Studio. Pushing to `main` triggers a production deployment to [arctic-studio.vercel.app](https://arctic-studio.vercel.app). No environment variables or database are required.
 
 ## Updating the site
 
 - Update the email address, navigation and bilingual project descriptions in `app/data.ts`. Edit the introduction, services and process in `app/Home.tsx`.
 - The six concept designs in `app/Showcase.tsx` use local component state. They never send orders, payments, bookings or other data. Keep the concept labels when updating sample projects.
+- Simply Chocolate and YachtJet use captured desktop and mobile layouts from their public websites. Each published project has its own link and technology list in `app/data.ts`.
 - The Family Pizza Sushi images are desktop and mobile screenshots captured from the local restaurant site. They retain its original Ukrainian copy. The portfolio does not depend on that repository or its configuration.
-- `public/mark.svg` is the studio logo. The Arctic scenes and concept photographs are generated images stored as local WebP files. Manrope and Inter are served locally via Fontsource.
+- `public/mark.svg` is the studio logo. The iceberg, footer artwork and concept photographs are generated images stored as local WebP files. Manrope and Inter are served locally via Fontsource.
 - Contact opens the visitor's email client or copies the address. The Clipboard API needs HTTPS or localhost.

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   Monitor,
@@ -12,9 +12,21 @@ import {
 } from "lucide-react";
 import { translate, type Project, type Props, isConcept } from "./data";
 type DemoProps = Props & { project: Project };
+const phoneQuery = "(max-width: 760px)";
+function subscribeToWidth(notify: () => void) {
+  const media = matchMedia(phoneQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
 export function Demo({ lang, project }: DemoProps) {
-  const [mobile, set] = useState(false),
-    t = translate(lang);
+  const t = translate(lang);
+  const narrow = useSyncExternalStore(
+    subscribeToWidth,
+    () => matchMedia(phoneQuery).matches,
+    () => false,
+  );
+  const [preview, setPreview] = useState<"desktop" | "mobile" | null>(null);
+  const mobile = preview ? preview === "mobile" : narrow && !isConcept(project);
   return (
     <>
       <div className="switch flex items-center justify-between">
@@ -35,7 +47,7 @@ export function Demo({ lang, project }: DemoProps) {
                 i ? t("Mobile", "Телефон") : t("Desktop", "Комп’ютер")
               }
               aria-pressed={mobile === !!i}
-              onClick={() => set(!!i)}
+              onClick={() => setPreview(i ? "mobile" : "desktop")}
             >
               <Icon size={19} />
             </button>
@@ -55,8 +67,36 @@ export function Showcase({
   live = false,
   mobile = false,
 }: DemoProps & { live?: boolean; mobile?: boolean }) {
-  const t = translate(lang),
-    slug = project.slug;
+  if (project.kind !== "concept") {
+    return (
+      <div className={"screens " + project.slug}>
+        <img
+          loading={live ? "eager" : "lazy"}
+          src={mobile ? project.mobile : project.desktop}
+          alt={project.alt}
+          width={mobile ? 390 : 1440}
+          height={mobile ? 844 : 900}
+        />
+        {!live && (
+          <img
+            src={project.mobile}
+            alt=""
+            width="390"
+            height="844"
+            loading="lazy"
+          />
+        )}
+      </div>
+    );
+  }
+  return <Concept lang={lang} slug={project.slug} live={live} />;
+}
+function Concept({
+  lang,
+  slug,
+  live,
+}: Props & { slug: string; live: boolean }) {
+  const t = translate(lang);
   const [choice, set] = useState(0),
     [saved, save] = useState<number[]>([]);
   const [tasks, setTasks] = useState([
@@ -102,21 +142,6 @@ export function Showcase({
       </span>
     );
   }
-  if (!isConcept(project))
-    return (
-      <div className="restaurant">
-        <img
-          loading={live ? "eager" : "lazy"}
-          src={mobile ? "/phone.webp" : "/family.webp"}
-          alt={t(
-            "Family Pizza Sushi storefront in Ukrainian with a menu link and shopping cart",
-            "Головна сторінка Family Pizza Sushi з переходом до меню й кошиком",
-          )}
-        />
-        {!live && <img src="/phone.webp" alt="" loading="lazy" />}
-      </div>
-    );
-
   if (slug === "orbit") {
     const percent = Math.round((done.length / tasks.length) * 100);
     return (

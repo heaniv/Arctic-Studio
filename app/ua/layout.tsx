@@ -5,7 +5,7 @@ export const metadata = {
     template: "%s — Arctic Studio",
   },
   description:
-    "Вебстудія одного розробника. Адаптивні сайти, інтернет-магазини й вебзастосунки.",
+    "Ми створюємо адаптивні сайти, інтернет-магазини й вебзастосунки. Перегляньте роботи Arctic Studio.",
   icons: { icon: "/mark.svg" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

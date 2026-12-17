@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Contact } from "./Home";
 import { Header } from "./Controls";
 import { Demo } from "./Showcase";
 import {
   projects,
+  projectLabel,
   translate,
   isConcept,
   type Locale,
@@ -40,13 +41,34 @@ export function ProjectPage({ lang, slug }: Props & { slug: string }) {
             <p className="eyebrow">
               {isConcept(p)
                 ? t("Concept project", "Концептуальний проєкт")
-                : t("Featured project", "Головний проєкт")}{" "}
+                : projectLabel(p, lang)}{" "}
               · {p.category}
             </p>
             <h1>{p.name}</h1>
           </div>
           <p>{p.desc}</p>
         </div>
+        {p.kind !== "concept" && (
+          <div className="caseLinks">
+            <ul aria-label={t("Technologies", "Технології")}>
+              {p.stack.map((tool) => (
+                <li key={tool}>{tool}</li>
+              ))}
+            </ul>
+            <a
+              href={p.url}
+              className="pill solid"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("Visit website", "Відкрити сайт")}
+              <ArrowUpRight size={18} />
+              <span className="sr-only">
+                {t("in a new tab", "у новій вкладці")}
+              </span>
+            </a>
+          </div>
+        )}
         <Demo lang={lang} project={p} />
         <a className="next" href={t("", "/ua") + "/work/" + next.slug}>
           {t("Next project", "Наступний проєкт")} · {next.name}
