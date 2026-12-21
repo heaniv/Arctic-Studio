@@ -130,8 +130,8 @@ export default function Home({ lang }: Props) {
     [
       t("Discover", "Знайомство"),
       t(
-        "We agree on the main task visitors need to complete and what the first release should include.",
-        "Визначаємо головне завдання відвідувачів і погоджуємо, що ввійде до першої версії сайту.",
+        "We identify what visitors need to do and agree on the features your site needs.",
+        "З’ясовуємо, що відвідувачі мають зробити на сайті, і погоджуємо з вами потрібні функції.",
       ),
     ],
     [
@@ -149,10 +149,10 @@ export default function Home({ lang }: Props) {
       ),
     ],
     [
-      t("Launch", "Запуск"),
+      t("Handoff", "Передача проєкту"),
       t(
-        "We review the preview with you, deploy the site and check the key flows on the live domain.",
-        "Разом із вами переглядаємо готовий сайт, публікуємо його й перевіряємо основні сценарії на робочому домені.",
+        "We test the main user flows, review the finished site with you and hand over the completed project.",
+        "Перевіряємо основні сценарії роботи сайту, показуємо вам результат і передаємо готовий проєкт.",
       ),
     ],
   ];
