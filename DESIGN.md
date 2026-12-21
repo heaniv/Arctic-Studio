@@ -1,0 +1,107 @@
+---
+name: Arctic Studio
+description: A bilingual web portfolio set on a frozen fjord.
+colors:
+  sky: "#a4e4ff"
+  bg: "#041120"
+  text: "#f6fbff"
+  mist: "#dcecf3"
+  muted: "#b1c4d6"
+  rule: "#c2e5ff32"
+  ink: "#01172a"
+typography:
+  display:
+    fontFamily: '"Manrope Variable", sans-serif'
+    fontSize: "clamp(2.75rem, min(14.3vw, 16svh), 11rem)"
+    fontWeight: 550
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: '"Manrope Variable", sans-serif'
+    fontSize: "clamp(2.1rem, 5.5vw, 6rem)"
+    fontWeight: 560
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  body:
+    fontFamily: '"Inter Variable", sans-serif'
+    fontSize: "clamp(16px, 1.16vw, 19px)"
+    lineHeight: 1.65
+  label:
+    fontFamily: '"Inter Variable", sans-serif'
+    fontSize: "14px"
+    fontWeight: 500
+rounded:
+  radius: "10px"
+  pill: "99px"
+  circle: "50%"
+spacing:
+  section: "clamp(68px, 8vw, 132px)"
+components:
+  brand:
+    textColor: "{colors.text}"
+  navigation:
+    typography: "{typography.label}"
+  work-link:
+    backgroundColor: "{colors.sky}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "54px"
+    padding: "0 26px"
+  contact-link:
+    textColor: "{colors.text}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+    padding: "0 19px"
+  live-link:
+    textColor: "{colors.sky}"
+  copy-email:
+    textColor: "{colors.sky}"
+    rounded: "{rounded.circle}"
+    size: "44px"
+---
+
+# Design System: Arctic Studio
+
+## Overview
+
+**The frozen fjord**
+
+The mountain mark and a single line of type identify the studio against open sky. The figure on the ice gives the landscape scale. Below the horizon, large website previews carry the color of each project.
+
+- A clear horizon across both landscape and portrait crops
+- Published sites first, followed by a smaller grid of concepts
+- The same visual hierarchy in English and Ukrainian
+
+## Colors
+
+Ice blue marks links, selected controls and the main action. Use snow white for headings and muted blue for supporting copy against deep ocean blue. The pale mist background signals the services section, where text switches to dark blue.
+
+## Typography
+
+Use Manrope for the name, headings and wordmark. Keep the wordmark bold (700) beside the original mountain SVG. Use Inter for navigation, controls and prose. Balance the introduction within 25em and limit project summaries to 62ch.
+
+## Layout
+
+Center content at 89% width up to 1480px. At 960px and wider, alternate published previews and summaries in a 1.55 to 1 ratio. Stack the preview first on smaller screens. Concepts grow from one column to two at 660px and three at 1100px.
+
+## Elevation & Depth
+
+Separate sections with space and fine rules. Use shadows for floating menus and overlapping device screenshots. Fade the edges of landscape images behind controls.
+
+## Shapes
+
+Clip images, demos and menus to the shared radius. Use pills for the main links and circles for copy and device controls.
+
+## Components
+
+- Keep the language switcher visible when navigation collapses at 850px. The sticky header gains a solid background on scroll.
+- Point the filled work link down the page and the outlined contact link up and right. Both turn white on hover.
+- Link each preview and caption to its project page. Give published sites a separate underlined link to the live website.
+- Keep the email address clickable beside its copy button. Show copy feedback below the button.
+
+## Do's and Don'ts
+
+- **Do** check the title and horizon in both languages at narrow widths.
+- **Do** keep the 3px keyboard focus outline visible and honor reduced motion.
+- **Don't** recolor project screenshots to match the studio palette.
+- **Don't** present an interactive concept as a published site.

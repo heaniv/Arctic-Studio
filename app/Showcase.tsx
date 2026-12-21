@@ -108,11 +108,7 @@ export function Showcase({
               alt={project.alt}
               width={1440}
               height={900}
-              sizes={
-                project.kind === "featured"
-                  ? "(max-width: 1023px) 70vw, 40vw"
-                  : "(max-width: 767px) 70vw, 34vw"
-              }
+              sizes="(max-width: 959px) 72vw, (max-width: 1600px) 42vw, 680px"
             />
             <Image
               src={project.mobile}

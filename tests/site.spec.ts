@@ -58,7 +58,7 @@ test("single hero, menu, locale and project navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator(".hero img")).toHaveCount(1);
-  await expect(page.locator(".hero img")).toHaveAttribute("src", "/ice.webp");
+  await expect(page.locator(".hero img")).toHaveAttribute("src", "/fjord.webp");
   await expect(page.locator(".hero button")).toHaveCount(0);
   await page.getByLabel("Menu").click();
   await expect(page.locator("nav a").first()).toBeFocused();
@@ -282,4 +282,96 @@ test("the active underline only measures desktop links", async ({ page }) => {
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     ).toBe(true);
   }
+});
+
+test("scroll to explore leaves project links keyboard accessible without a section outline", async ({
+  page,
+}) => {
+  await page.goto("/ua");
+  const explore = page.getByRole("link", { name: "Гортайте далі" });
+  const work = page.locator("#work");
+
+  await explore.click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(work).toHaveCSS("outline-style", "none");
+
+  await page.goto("/ua");
+  await explore.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#work$/);
+  await expect(work).toBeFocused();
+  await expect(work).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Tab");
+  const firstProject = work.locator(".project").first();
+  await expect(firstProject).toBeFocused();
+  await expect(firstProject).toHaveCSS("outline-style", "solid");
+});
+
+test("the fjord and work previews adapt to the viewport", async ({ page }) => {
+  await page.goto("/ua");
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toHaveText("Arctic Studio");
+  const hero = page.locator(".hero img");
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [768, 1024],
+    [1024, 768],
+    [1440, 900],
+    [667, 320],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const file = width / height <= 0.8 ? "/fjord-portrait.avif" : "/fjord.avif";
+    await expect
+      .poll(() =>
+        hero.evaluate(
+          (img) => new URL((img as HTMLImageElement).currentSrc).pathname,
+        ),
+      )
+      .toBe(file);
+    await hero.evaluate((img) => (img as HTMLImageElement).decode());
+    await expect(page.locator(".rail")).toBeInViewport({ ratio: 1 });
+    const layout = await page.evaluate(() => {
+      const box = (q: string) =>
+        document.querySelector(q)!.getBoundingClientRect();
+      const preview = box(".published .tile");
+      const text = box(".published .summary");
+      return {
+        titleBelowNav: box("h1").top >= box(".mast").bottom,
+        buttonAboveHorizon:
+          box(".actions a").bottom < box(".hero").height * 0.75,
+        separate: preview.bottom <= text.top || preview.right <= text.left,
+        conceptsBelow: box(".gallery").top > box(".showreel").bottom,
+      };
+    });
+    expect(layout, String(width)).toEqual({
+      titleBelowNav: true,
+      buttonAboveHorizon: true,
+      separate: true,
+      conceptsBelow: true,
+    });
+  }
+});
+
+test.describe("touchscreen", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: "no-preference",
+  });
+  test("navigation works without hover or magnetic motion", async ({
+    page,
+  }) => {
+    await page.goto("/ua");
+    await expect(page.locator(".actions .solid")).toHaveCSS(
+      "translate",
+      "none",
+    );
+    await page.locator(".explore").tap();
+    await expect(page.locator("#work")).toHaveCSS("outline-style", "none");
+    await expect(page.locator(".published .tile").first()).toBeInViewport();
+    await page.locator(".published .project").first().tap();
+    await expect(page).toHaveURL(/ua\/work\/family-pizza-sushi$/);
+  });
 });

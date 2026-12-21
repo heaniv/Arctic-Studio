@@ -1,6 +1,6 @@
 # Arctic Studio
 
-Bilingual portfolio built with Next.js App Router, TypeScript, Tailwind CSS and local WebP artwork. The two home pages and 18 project pages are generated at build time. English starts at `/` and Ukrainian at `/ua`.
+Bilingual portfolio built with Next.js App Router, TypeScript, Tailwind CSS and local AVIF and WebP artwork. The two home pages and 18 project pages are generated at build time. English starts at `/` and Ukrainian at `/ua`.
 
 ## Local setup
 
@@ -23,7 +23,7 @@ npm test
 npm audit
 ```
 
-Install Chromium once per Playwright version. The suite starts and stops a production server on port 3117. It checks both locales, nine viewport widths, selected WCAG rules with axe, navigation, clipboard, project interactions, security headers and content without JavaScript. Automated scans cannot fully verify accessibility. Check contrast over photos, keyboard focus and screen reader behavior when updating content.
+Install Chromium once per Playwright version. The suite starts and stops a production server on port 3117. It checks both locales, nine viewport widths, selected WCAG rules with axe, touch navigation, keyboard focus at section anchors, responsive artwork, clipboard, project interactions, security headers and content without JavaScript. Automated scans cannot fully verify accessibility. Check contrast over photos, keyboard focus and screen reader behavior when updating content.
 
 To preview the production build manually, stop the development server and run `npm start`.
 
@@ -41,6 +41,8 @@ Review a branch preview before merging. Check direct loads and refreshes on `/ua
 - Published projects link to [Family Pizza Sushi](https://family-pizza-sushi.vercel.app/), [Simply Chocolate](https://simplychocolate.vercel.app/) and [YachtJet](https://yachtjetportfolio.vercel.app/). Their previews use existing desktop and mobile screenshots. Family Pizza Sushi retains the restaurant's original Ukrainian copy.
 - Simply Chocolate has its [own Vercel project](https://vercel.com/hemakes1/simplychocolate) linked to `heaniv/simplychocolate`. Its static `index.html`, CSS and images are served from the repository root with the Other preset and no build command. Redeploy that project from its verified main branch. [GitHub Pages](https://heaniv.github.io/simplychocolate/) remains a fallback.
 - The six concept designs in `app/Showcase.tsx` use local component state. They never send orders, payments, bookings or other data. Keep the concept labels.
-- `public/mark.svg` is the studio logo. The iceberg, footer artwork and concept photographs are local WebP files. Manrope and Inter are served locally via Fontsource.
-- CSS tokens and transitions live in `app/globals.css`. In `app/Controls.tsx`, IntersectionObserver starts one-time reveals. Pointer effects use animation frames on fine pointers only. Reduced motion disables these effects, animations and smooth scrolling. Keep core content visible with scripts disabled.
+- `public/mark.svg` is the studio logo. The hero uses two original Arctic landscapes generated with OpenAI ImageGen. The local `fjord-portrait` files serve viewports up to a 4∶5 aspect ratio. Wider screens use `fjord`. Keep both AVIF and WebP formats and their intrinsic dimensions in sync with the picture sources. The original iceberg now illustrates the process. The ice cave remains in the footer.
+- Manrope and Inter are served locally via Fontsource. See [DESIGN.md](DESIGN.md) for the design system and [PRODUCT.md](PRODUCT.md) for the audience and editorial scope.
+- Site tokens, hero layout and transitions live in `app/globals.css`. Navigation styles live in `app/navigation.css`. Keep its 851px desktop breakpoint in sync with `app/Controls.tsx`, where IntersectionObserver starts one-time preview transitions. Pointer effects use animation frames on fine pointers only. Reduced motion disables these effects, animations and smooth scrolling. Keep core content visible with scripts disabled.
+- Keep published project links focusable. The desktop layout uses a CSS subgrid so the main link keeps its box, with a separate live link in the summary. Section anchors move focus without outlining whole regions.
 - Contact opens the visitor's email client or copies the address. The Clipboard API needs HTTPS or localhost.

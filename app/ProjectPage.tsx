@@ -43,13 +43,13 @@ export function ProjectPage({ lang, slug }: Props & { slug: string }) {
         </a>
         <div className="caseTitle">
           <div>
-            <p className="eyebrow">
+            <h1>{p.name}</h1>
+            <p className="case-category">
               {isConcept(p)
                 ? t("Concept project", "Концептуальний проєкт")
                 : projectLabel(p, lang)}{" "}
               · {p.category}
             </p>
-            <h1>{p.name}</h1>
           </div>
           <p>{p.desc}</p>
         </div>
@@ -76,7 +76,8 @@ export function ProjectPage({ lang, slug }: Props & { slug: string }) {
         )}
         <Demo lang={lang} project={p} />
         <a className="next" href={t("", "/ua") + "/work/" + next.slug}>
-          {t("Next project", "Наступний проєкт")} · {next.name}
+          <span>{t("Next project", "Наступний проєкт")}</span>
+          <strong>{next.name}</strong>
           <ArrowRight />
         </a>
       </main>

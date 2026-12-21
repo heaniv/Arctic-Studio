@@ -1,6 +1,7 @@
 import { Header, Reveals, CopyEmail } from "./Controls";
 import {
   ArrowDown,
+  ArrowDownRight,
   ArrowUpRight,
   ArrowUp,
   PanelsTopLeft,
@@ -33,8 +34,11 @@ export function Contact({ lang }: Props) {
         loading="lazy"
       />
       <div className="wrap">
-        <p className="eyebrow">{t("Contact", "Контакти")}</p>
-        <h2>{t("Tell us about your project.", "Розкажіть нам про проєкт.")}</h2>
+        <h2>
+          {t("Tell us about", "Розкажіть нам")}
+          <br />
+          {t("your project.", "про проєкт.")}
+        </h2>
         <div className="email flex items-center">
           <a href={"mailto:" + email}>
             {email} <ArrowUpRight />
@@ -164,63 +168,43 @@ export default function Home({ lang }: Props) {
       <main id="main">
         <section className="hero">
           <div className="wrap intro">
-            <div className="eyebrow">
-              <svg
-                className="spark"
-                aria-hidden="true"
-                viewBox="0 0 28 28"
-                fill="none"
-                focusable="false"
-              >
-                <path
-                  d="M14 1.5v25M1.5 14h25M5.16 5.16l17.68 17.68m0-17.68L5.16 22.84"
-                  stroke="currentColor"
-                  strokeWidth="1.65"
-                  strokeLinecap="round"
-                />
-              </svg>
-              {t("Independent web studio", "Незалежна вебстудія")}
-            </div>
-            <h1>
-              {t("Websites built", "Сайти для")}
-              <br />
-              <span>{t("with purpose.", "ваших цілей.")}</span>
-            </h1>
+            <h1 lang="en">Arctic Studio</h1>
             <p>
               {t(
-                "We design and develop websites, online stores and web apps, from first sketch to launch.",
-                "Створюємо сайти, інтернет-магазини й вебзастосунки від ескізу до запуску.",
+                "We design and build websites, online stores and web apps.",
+                "Проєктуємо й розробляємо сайти, інтернет-магазини та вебзастосунки.",
               )}
             </p>
-            <div className="actions flex">
+            <div className="actions">
               <a className="pill solid" href="#work">
-                {t("View work", "Наші роботи")} <ArrowDown size={19} />
-              </a>
-              <a className="pill" href="#contact">
-                {t("Get in touch", "Зв’язатися")} <ArrowUpRight size={19} />
+                {t("View our work", "Наші роботи")} <ArrowDownRight size={19} />
               </a>
             </div>
           </div>
-          <div className="scene" aria-hidden="true">
-            <picture>
-              <source
-                type="image/avif"
-                media="(max-width: 480px)"
-                srcSet="/ice-mobile.avif"
-                width="1000"
-                height="846"
-              />
-              <img
-                className="scenery"
-                src="/ice.webp"
-                width="1859"
-                height="846"
-                fetchPriority="high"
-                alt=""
-              />
-            </picture>
-            <div className="lights" />
-          </div>
+          <picture className="scene">
+            <source
+              type="image/avif"
+              media="(max-aspect-ratio: 4/5)"
+              srcSet="/fjord-portrait.avif"
+              width="852"
+              height="1846"
+            />
+            <source
+              media="(max-aspect-ratio: 4/5)"
+              srcSet="/fjord-portrait.webp"
+              width="852"
+              height="1846"
+            />
+            <source type="image/avif" srcSet="/fjord.avif" />
+            <img
+              className="scenery"
+              src="/fjord.webp"
+              width="1774"
+              height="887"
+              fetchPriority="high"
+              alt=""
+            />
+          </picture>
           <div className="wrap rail">
             <a href="#work" className="explore">
               <span>
@@ -228,22 +212,20 @@ export default function Home({ lang }: Props) {
               </span>
               {t("Scroll to explore", "Гортайте далі")}
             </a>
+            <a className="rail-contact" href="#contact">
+              {t("Start a project", "Обговорити проєкт")}{" "}
+              <ArrowUpRight size={17} />
+            </a>
           </div>
         </section>
         <section id="work" tabIndex={-1} className="wrap section">
-          <h2>
-            {t("Selected work", "Вибрані роботи")}
-            <sup>{String(sites.length).padStart(2, "0")}</sup>
-          </h2>
-          <div className="gallery grid md:grid-cols-2">
+          <div className="work-title">
+            <h2>{t("Selected work", "Вибрані роботи")}</h2>
+            <p>{t("Published websites", "Опубліковані сайти")}</p>
+          </div>
+          <div className="showreel">
             {sites.map((p) => (
-              <article
-                key={p.slug}
-                className={
-                  "published reveal " +
-                  (p.kind === "featured" ? "md:col-span-2 lead" : "")
-                }
-              >
+              <article key={p.slug} className="published">
                 <ProjectLink project={p} lang={lang} />
                 <div className="summary">
                   <p>{p.desc}</p>
@@ -269,48 +251,69 @@ export default function Home({ lang }: Props) {
               </article>
             ))}
           </div>
-          <h2 className="concept-title">
-            {t("Design concepts", "Дизайн-концепти")}
-            <sup>{String(concepts.length).padStart(2, "0")}</sup>
-          </h2>
-          <div className="gallery grid md:grid-cols-2 xl:grid-cols-3">
+          <div className="work-title concepts">
+            <h2>{t("Design concepts", "Дизайн-концепти")}</h2>
+            <p>{t("Interactive demos", "Інтерактивні демо")}</p>
+          </div>
+          <div className="gallery">
             {concepts.map((p) => (
               <ProjectLink key={p.slug} project={p} lang={lang} />
             ))}
           </div>
         </section>
-        <section className="wrap section split" id="services" tabIndex={-1}>
-          <div>
-            <h2>{t("Services", "Послуги")}</h2>
-            <p className="about">
-              {t(
-                "At Arctic Studio, we design and build the whole site. We start with what people come to do, then shape the layout, content and code around that task.",
-                "В Arctic Studio ми поєднуємо дизайн і розробку. Спершу з’ясовуємо, заради чого люди приходять на сайт. Від цього залежать структура сторінок, зміст і технічні рішення.",
-              )}
-            </p>
-          </div>
-          <div>
-            {services.map(([Icon, name, desc]) => (
-              <div key={name} className="service reveal flex">
-                <Icon />
-                <div>
-                  <h3>{name}</h3>
-                  <p>{desc}</p>
+        <section id="services" tabIndex={-1}>
+          <div className="wrap section split">
+            <div>
+              <h2>{t("Services", "Послуги")}</h2>
+              <p className="about">
+                {t(
+                  "At Arctic Studio, we design and build the whole site. We start with what people come to do, then shape the layout, content and code around that task.",
+                  "В Arctic Studio ми поєднуємо дизайн і розробку. Спершу з’ясовуємо, заради чого люди приходять на сайт. Від цього залежать структура сторінок, зміст і технічні рішення.",
+                )}
+              </p>
+            </div>
+            <div>
+              {services.map(([Icon, name, desc]) => (
+                <div key={name} className="service flex">
+                  <Icon />
+                  <div>
+                    <h3>{name}</h3>
+                    <p>{desc}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
-        <section className="wrap section" id="process" tabIndex={-1}>
-          <h2>{t("Our process", "Як ми працюємо")}</h2>
-          <div className="steps grid sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map(([name, desc], i) => (
-              <div key={name} className="reveal">
-                <span>0{i + 1}</span>
-                <h3>{name}</h3>
-                <p>{desc}</p>
-              </div>
-            ))}
+        <section id="process" tabIndex={-1}>
+          <div className="wrap section process">
+            <h2>{t("Our process", "Як ми працюємо")}</h2>
+            <picture className="glacier">
+              <source
+                media="(max-width: 640px)"
+                srcSet="/ice-mobile.avif"
+                width="1000"
+                height="846"
+              />
+              <img
+                src="/ice.webp"
+                width="1859"
+                height="846"
+                loading="lazy"
+                alt=""
+              />
+            </picture>
+            <ol className="steps">
+              {steps.map(([name, desc], i) => (
+                <li key={name}>
+                  <span aria-hidden="true">0{i + 1}</span>
+                  <div>
+                    <h3>{name}</h3>
+                    <p>{desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       </main>
@@ -324,10 +327,12 @@ function ProjectLink({ project, lang }: Props & { project: Project }) {
   return (
     <a
       href={translate(lang)("", "/ua") + "/work/" + project.slug}
-      className={project.kind === "concept" ? "project reveal" : "project"}
+      className="project"
     >
       <div
-        className={project.kind === "featured" ? "tile featured" : "tile"}
+        className={
+          project.kind === "featured" ? "tile featured reveal" : "tile reveal"
+        }
         aria-hidden="true"
       >
         <Showcase lang={lang} project={project} />
@@ -338,7 +343,9 @@ function ProjectLink({ project, lang }: Props & { project: Project }) {
           <p>{project.category}</p>
         </div>
         <span className="sr-only">{projectLabel(project, lang)}</span>
-        <ArrowUpRight aria-hidden="true" />
+        <span className="case-arrow">
+          <ArrowUpRight aria-hidden="true" />
+        </span>
       </div>
     </a>
   );

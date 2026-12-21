@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T17:40:52Z",
+  "title": "Design System: Arctic Studio",
+  "extensions": {
+    "colorMeta": {
+      "sky": {
+        "role": "primary",
+        "displayName": "Ice blue",
+        "canonical": "#a4e4ff",
+        "tonalRamp": [
+          "oklch(15% 0.031 227)",
+          "oklch(26% 0.065 227)",
+          "oklch(38% 0.087 227)",
+          "oklch(49% 0.095 227)",
+          "oklch(61% 0.095 227)",
+          "oklch(72% 0.087 227)",
+          "oklch(84% 0.065 227)",
+          "oklch(95% 0.023 227)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Deep ocean",
+        "canonical": "#041120",
+        "tonalRamp": [
+          "oklch(15% 0.028 252)",
+          "oklch(26% 0.057 252)",
+          "oklch(38% 0.077 252)",
+          "oklch(49% 0.084 252)",
+          "oklch(61% 0.084 252)",
+          "oklch(72% 0.077 252)",
+          "oklch(84% 0.057 252)",
+          "oklch(95% 0.020 252)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Snow",
+        "canonical": "#f6fbff",
+        "tonalRamp": [
+          "oklch(15% 0.012 239)",
+          "oklch(26% 0.024 239)",
+          "oklch(38% 0.032 239)",
+          "oklch(49% 0.035 239)",
+          "oklch(61% 0.035 239)",
+          "oklch(72% 0.032 239)",
+          "oklch(84% 0.024 239)",
+          "oklch(95% 0.008 239)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#dcecf3",
+        "tonalRamp": [
+          "oklch(15% 0.015 226)",
+          "oklch(26% 0.031 226)",
+          "oklch(38% 0.042 226)",
+          "oklch(49% 0.046 226)",
+          "oklch(61% 0.046 226)",
+          "oklch(72% 0.042 226)",
+          "oklch(84% 0.031 226)",
+          "oklch(95% 0.011 226)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Blue grey",
+        "canonical": "#b1c4d6",
+        "tonalRamp": [
+          "oklch(15% 0.019 247)",
+          "oklch(26% 0.039 247)",
+          "oklch(38% 0.052 247)",
+          "oklch(49% 0.057 247)",
+          "oklch(61% 0.057 247)",
+          "oklch(72% 0.052 247)",
+          "oklch(84% 0.039 247)",
+          "oklch(95% 0.014 247)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Translucent ice",
+        "canonical": "#c2e5ff32",
+        "tonalRamp": [
+          "oklch(15% 0.023 241 / 19.61%)",
+          "oklch(26% 0.048 241 / 19.61%)",
+          "oklch(38% 0.065 241 / 19.61%)",
+          "oklch(49% 0.071 241 / 19.61%)",
+          "oklch(61% 0.071 241 / 19.61%)",
+          "oklch(72% 0.065 241 / 19.61%)",
+          "oklch(84% 0.048 241 / 19.61%)",
+          "oklch(95% 0.017 241 / 19.61%)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#01172a",
+        "tonalRamp": [
+          "oklch(15% 0.030 247)",
+          "oklch(26% 0.061 247)",
+          "oklch(38% 0.083 247)",
+          "oklch(49% 0.090 247)",
+          "oklch(61% 0.090 247)",
+          "oklch(72% 0.083 247)",
+          "oklch(84% 0.061 247)",
+          "oklch(95% 0.022 247)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Studio name in the landscape."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Project summaries and process steps."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Desktop navigation and language switcher."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "0 18px 50px #0005",
+        "purpose": "Language and mobile navigation menus."
+      },
+      {
+        "name": "desktop-preview",
+        "value": "0 2cqw 5cqw #0005",
+        "purpose": "Desktop screenshot behind the phone."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "110ms",
+        "purpose": "Press feedback"
+      },
+      {
+        "name": "hover",
+        "value": "190ms",
+        "purpose": "Color changes"
+      },
+      {
+        "name": "move",
+        "value": "310ms",
+        "purpose": "Arrow and menu movement"
+      },
+      {
+        "name": "entry",
+        "value": "540ms",
+        "purpose": "Title and preview entrance"
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.18, 0.78, 0.15, 1)",
+        "purpose": "Image and type transitions"
+      },
+      {
+        "name": "spring",
+        "value": "cubic-bezier(0.25, 1.3, 0.45, 1)",
+        "purpose": "Button and selection movement"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-hero-max",
+        "value": "580px"
+      },
+      {
+        "name": "two-concepts",
+        "value": "660px"
+      },
+      {
+        "name": "auto-mobile-demo-max",
+        "value": "760px"
+      },
+      {
+        "name": "desktop-navigation",
+        "value": "851px"
+      },
+      {
+        "name": "alternating-previews",
+        "value": "960px"
+      },
+      {
+        "name": "three-concepts",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Studio mark",
+      "kind": "nav",
+      "refersTo": "brand",
+      "description": "Home link in the header and footer.",
+      "html": "<a href=\"#top\" class=\"ds-brand\"><svg width=\"38\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 44\" fill=\"#f5fbff\"><path d=\"M0 40 22 2h9L9 40zM14 40 32.8 7.5 52 40H41L32.8 25 24 40z\"/><path fill=\"#91d9ff\" d=\"m32.7 31 5 9h-10z\"/></svg>Arctic Studio</a>",
+      "css": ".ds-brand { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-height:44px; gap:10px; background:transparent; border:0; padding:0; font:500 14px \"Inter Variable\",sans-serif; color:var(--text,#f6fbff); text-decoration:none; cursor:pointer; font:700 21px var(--heading,\"Manrope Variable\",sans-serif); letter-spacing:-.04em; } .ds-brand:hover { color:var(--text,#f6fbff); } .ds-brand:focus-visible { outline:3px solid #55d4ff; outline-offset:5px; } .ds-brand:active { scale:.97; } @media (prefers-reduced-motion:no-preference) { .ds-brand { transition:color var(--hover,190ms),background-color var(--hover,190ms),scale var(--press,110ms); } }"
+    },
+    {
+      "name": "Section links",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Desktop navigation with current section highlighted.",
+      "html": "<nav aria-label=\"Main\"><a href=\"#work\" class=\"ds-navigation\" aria-current=\"location\">Work</a><a href=\"#services\" class=\"ds-navigation\">Services</a><a href=\"#process\" class=\"ds-navigation\">Process</a></nav>",
+      "css": ".ds-navigation { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-height:44px; gap:10px; background:transparent; border:0; padding:0; font:500 14px \"Inter Variable\",sans-serif; color:var(--text,#f6fbff); text-decoration:none; cursor:pointer; padding:12px 0; margin-right:24px; color:#e1eafa; letter-spacing:-.015em; } .ds-navigation:hover { color:var(--sky,#a4e4ff); } .ds-navigation:focus-visible { outline:3px solid #55d4ff; outline-offset:5px; } .ds-navigation:active { scale:.97; } @media (prefers-reduced-motion:no-preference) { .ds-navigation { transition:color var(--hover,190ms),background-color var(--hover,190ms),scale var(--press,110ms); } } .ds-navigation[aria-current] { color:var(--sky,#a4e4ff); box-shadow:inset 0 -2px var(--sky,#a4e4ff); }"
+    },
+    {
+      "name": "View our work",
+      "kind": "button",
+      "refersTo": "work-link",
+      "description": "Primary action under the studio name.",
+      "html": "<a href=\"#work\" class=\"ds-work-link\">View our work<svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7 17 17M17 7v10H7\"/></svg></a>",
+      "css": ".ds-work-link { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-height:44px; gap:10px; background:transparent; border:0; padding:0; font:500 14px \"Inter Variable\",sans-serif; color:var(--text,#f6fbff); text-decoration:none; cursor:pointer; border-radius:99px; font-weight:560; letter-spacing:-.02em; background:var(--sky,#a4e4ff); color:#01172a; font-size:15px; gap:22px; height:54px; padding:0 26px; } .ds-work-link:hover { background:var(--text,#f6fbff); color:#04182a; border-color:var(--text,#f6fbff); } .ds-work-link:focus-visible { outline:3px solid #55d4ff; outline-offset:5px; } .ds-work-link:active { scale:.97; } @media (prefers-reduced-motion:no-preference) { .ds-work-link { transition:color var(--hover,190ms),background-color var(--hover,190ms),scale var(--press,110ms); } } @media(max-width:850px) { .ds-work-link { height:50px; padding:0 22px; gap:16px; } }"
+    },
+    {
+      "name": "Contact",
+      "kind": "button",
+      "refersTo": "contact-link",
+      "description": "Outlined action in the desktop header.",
+      "html": "<a href=\"#contact\" class=\"ds-contact-link\">Let's talk<svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-contact-link { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-height:44px; gap:10px; background:transparent; border:0; padding:0; font:500 14px \"Inter Variable\",sans-serif; color:var(--text,#f6fbff); text-decoration:none; cursor:pointer; border-radius:99px; font-weight:560; letter-spacing:-.02em; height:44px; gap:14px; border:1px solid #d9f1ffa6; padding:0 19px; } .ds-contact-link:hover { background:var(--text,#f6fbff); color:#04182a; border-color:var(--text,#f6fbff); } .ds-contact-link:focus-visible { outline:3px solid #55d4ff; outline-offset:5px; } .ds-contact-link:active { scale:.97; } @media (prefers-reduced-motion:no-preference) { .ds-contact-link { transition:color var(--hover,190ms),background-color var(--hover,190ms),scale var(--press,110ms); } }"
+    },
+    {
+      "name": "Published site",
+      "kind": "custom",
+      "refersTo": "live-link",
+      "description": "External destination within a published project summary.",
+      "html": "<a href=\"https://family-pizza-sushi.vercel.app/\" class=\"ds-live-link\" target=\"_blank\" rel=\"noopener noreferrer\">View live website<svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-live-link { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-height:44px; gap:10px; background:transparent; border:0; padding:0; font:500 14px \"Inter Variable\",sans-serif; color:var(--text,#f6fbff); text-decoration:none; cursor:pointer; color:var(--sky,#a4e4ff); font-size:15px; font-weight:550; border-bottom:1px solid #a4e4ff73; } .ds-live-link:hover { color:white; border-color:currentColor; } .ds-live-link:focus-visible { outline:3px solid #55d4ff; outline-offset:5px; } .ds-live-link:active { scale:.97; } @media (prefers-reduced-motion:no-preference) { .ds-live-link { transition:color var(--hover,190ms),background-color var(--hover,190ms),scale var(--press,110ms); } }"
+    },
+    {
+      "name": "Copy email",
+      "kind": "button",
+      "refersTo": "copy-email",
+      "description": "Round control beside the email link.",
+      "html": "<button type=\"button\" class=\"ds-copy-email\" aria-label=\"Copy email address\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 8h10q2 0 2 2v10q0 2-2 2H10q-2 0-2-2V10q0-2 2-2ZM5 16H4q-2 0-2-2V4q0-2 2-2h10q2 0 2 2v1\"/></svg></button>",
+      "css": ".ds-copy-email { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-height:44px; gap:10px; background:transparent; border:0; padding:0; font:500 14px \"Inter Variable\",sans-serif; color:var(--text,#f6fbff); text-decoration:none; cursor:pointer; color:var(--sky,#a4e4ff); width:44px; height:44px; border:1px solid #d8eeff66; border-radius:50%; } .ds-copy-email:hover { background:var(--text,#f6fbff); color:#04182a; border-color:var(--text,#f6fbff); } .ds-copy-email:focus-visible { outline:3px solid #55d4ff; outline-offset:5px; } .ds-copy-email:active { scale:.97; } @media (prefers-reduced-motion:no-preference) { .ds-copy-email { transition:color var(--hover,190ms),background-color var(--hover,190ms),scale var(--press,110ms); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The frozen fjord",
+    "overview": "The mountain mark and a single line of type identify the studio against open sky. The figure on the ice gives the landscape scale. Below the horizon, large website previews carry the color of each project.",
+    "keyCharacteristics": [
+      "A clear horizon across both landscape and portrait crops",
+      "Published sites first, followed by a smaller grid of concepts",
+      "The same visual hierarchy in English and Ukrainian"
+    ],
+    "rules": [],
+    "dos": [
+      "Do check the title and horizon in both languages at narrow widths.",
+      "Do keep the 3px keyboard focus outline visible and honor reduced motion."
+    ],
+    "donts": [
+      "Don't recolor project screenshots to match the studio palette.",
+      "Don't present an interactive concept as a published site."
+    ]
+  }
+}
