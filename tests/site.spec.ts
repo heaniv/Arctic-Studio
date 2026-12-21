@@ -208,7 +208,19 @@ test("metadata, security headers and static content without JavaScript", async (
 }) => {
   const site = "https://www.arcticstudio.space";
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(20);
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (entry) => entry[1],
+  );
+  expect(locations).toHaveLength(20);
+  const titles = new Set<string>();
+  for (const location of locations) {
+    const response = await request.get(new URL(location).pathname);
+    expect(response.status()).toBe(200);
+    const title = (await response.text()).match(/<title>([^<]+)<\/title>/)?.[1];
+    expect(title).toBeTruthy();
+    expect(titles.has(title!), location).toBe(false);
+    titles.add(title!);
+  }
   expect(await (await request.get("/robots.txt")).text()).toContain(
     site + "/sitemap.xml",
   );

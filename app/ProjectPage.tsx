@@ -17,9 +17,15 @@ export const paths = () => projects("en").map(({ slug }) => ({ slug }));
 export function projectMetadata(lang: Locale, slug: string) {
   const p = projects(lang).find((p) => p.slug === slug);
   if (!p) notFound();
-  const title =
-    p.name + (isConcept(p) ? translate(lang)(" concept", " — концепт") : "");
-  return pageMetadata(lang, title + " — Arctic Studio", p.desc, slug);
+  const type = isConcept(p)
+    ? translate(lang)("Concept", "Концепт")
+    : p.category;
+  return pageMetadata(
+    lang,
+    p.name + " — " + type + " | Arctic Studio",
+    p.desc,
+    slug,
+  );
 }
 export function ProjectPage({ lang, slug }: Props & { slug: string }) {
   const all = projects(lang),
