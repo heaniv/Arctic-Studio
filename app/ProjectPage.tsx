@@ -1,3 +1,4 @@
+import { pageMetadata } from "./seo";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Contact } from "./Home";
@@ -16,11 +17,9 @@ export const paths = () => projects("en").map(({ slug }) => ({ slug }));
 export function projectMetadata(lang: Locale, slug: string) {
   const p = projects(lang).find((p) => p.slug === slug);
   if (!p) notFound();
-  return {
-    title:
-      p.name + (isConcept(p) ? translate(lang)(" concept", " — концепт") : ""),
-    description: p.desc,
-  };
+  const title =
+    p.name + (isConcept(p) ? translate(lang)(" concept", " — концепт") : "");
+  return pageMetadata(lang, title + " — Arctic Studio", p.desc, slug);
 }
 export function ProjectPage({ lang, slug }: Props & { slug: string }) {
   const all = projects(lang),

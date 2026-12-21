@@ -37,6 +37,13 @@
     0 0 0 0.12cqw #ddd,
     0 2cqw 4cqw #0007;
 }
+@media (max-width: 760px) {
+  .demo.auto {
+    max-width: 390px;
+    margin: auto;
+  }
+}
+.demo .screens picture,
 .demo .screens img {
   width: 100%;
 }

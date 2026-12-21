@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
@@ -54,8 +55,20 @@ export function Demo({ lang, project }: DemoProps) {
           ))}
         </div>
       </div>
-      <div className={"demo " + (mobile ? "mobile" : "desktop")}>
-        <Showcase project={project} lang={lang} live mobile={mobile} />
+      <div
+        className={
+          "demo " +
+          (mobile ? "mobile" : "desktop") +
+          (!preview && !isConcept(project) ? " auto" : "")
+        }
+      >
+        <Showcase
+          project={project}
+          lang={lang}
+          live
+          mobile={mobile}
+          auto={!preview}
+        />
       </div>
     </>
   );
@@ -66,25 +79,49 @@ export function Showcase({
   lang,
   live = false,
   mobile = false,
-}: DemoProps & { live?: boolean; mobile?: boolean }) {
+  auto = false,
+}: DemoProps & { live?: boolean; mobile?: boolean; auto?: boolean }) {
   if (project.kind !== "concept") {
     return (
       <div className={"screens " + project.slug}>
-        <img
-          loading={live ? "eager" : "lazy"}
-          src={mobile ? project.mobile : project.desktop}
-          alt={project.alt}
-          width={mobile ? 390 : 1440}
-          height={mobile ? 844 : 900}
-        />
-        {!live && (
-          <img
-            src={project.mobile}
-            alt=""
-            width="390"
-            height="844"
-            loading="lazy"
-          />
+        {live ? (
+          <picture>
+            {auto && (
+              <source
+                media={phoneQuery}
+                srcSet={project.mobile}
+                width="780"
+                height="1688"
+              />
+            )}
+            <img
+              src={mobile ? project.mobile : project.desktop}
+              alt={project.alt}
+              width={mobile ? 780 : 1440}
+              height={mobile ? 1688 : 900}
+            />
+          </picture>
+        ) : (
+          <>
+            <Image
+              src={project.desktop}
+              alt={project.alt}
+              width={1440}
+              height={900}
+              sizes={
+                project.kind === "featured"
+                  ? "(max-width: 1023px) 70vw, 40vw"
+                  : "(max-width: 767px) 70vw, 34vw"
+              }
+            />
+            <Image
+              src={project.mobile}
+              alt=""
+              width={780}
+              height={1688}
+              sizes="(max-width: 1023px) 20vw, 12vw"
+            />
+          </>
         )}
       </div>
     );
@@ -216,7 +253,14 @@ function Concept({
   ];
   return (
     <div className={"sample " + slug + " view" + choice}>
-      <img
+      <Image
+        width={1280}
+        height={853}
+        sizes={
+          live
+            ? "90vw"
+            : "(max-width: 767px) 90vw, (max-width: 1279px) 44vw, 30vw"
+        }
         loading={live ? "eager" : "lazy"}
         className="photo"
         src={"/" + slug + ".webp"}

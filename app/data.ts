@@ -61,9 +61,9 @@ export function projects(lang: Locale): Project[] {
       kind: "website",
       slug: "simply-chocolate",
       name: "Simply Chocolate",
-      url: "https://heaniv.github.io/simplychocolate/",
+      url: "https://simplychocolate.vercel.app/",
       category: t("Food · Product showcase", "Шоколад · Каталог продукції"),
-      stack: ["HTML", "CSS", "GitHub Pages"],
+      stack: ["HTML", "CSS", "Vercel"],
       desktop: "/simply-chocolate.webp",
       mobile: "/simply-chocolate-mobile.webp",
       alt: t(

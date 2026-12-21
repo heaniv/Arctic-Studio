@@ -1,10 +1,17 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { projects } from "../app/data";
+import { projects, email } from "../app/data";
 
 for (const prefix of ["", "/ua"]) {
   test("responsive routes and axe " + (prefix || "/"), async ({ page }) => {
     const errors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+    page.on("response", (response) => {
+      if (response.status() >= 400)
+        errors.push(response.status() + " " + response.url());
+    });
     page.on("pageerror", (e) => errors.push(e.message));
     for (const path of ["/", ...projects("en").map((p) => "/work/" + p.slug)]) {
       const url = prefix + (path === "/" && prefix ? "" : path);
@@ -15,12 +22,15 @@ for (const prefix of ["", "/ua"]) {
         prefix ? "uk" : "en",
       );
       await page.evaluate(() => document.fonts.ready);
-      for (const width of [320, 390, 768, 1280]) {
-        await page.setViewportSize({ width, height: 850 });
+      for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+        await page.setViewportSize({
+          width,
+          height: width === 768 ? 1024 : 850,
+        });
         const overflow = await page.evaluate(() =>
           Array.from(
             document.querySelectorAll(
-              "html,.demo,.demo .sample,.demo .feature,.caption",
+              "html,.mast,.intro,.actions,.demo,.demo .sample,.demo .feature,.caption,.summary,.email",
             ),
           )
             .filter((n) => n.scrollWidth > n.clientWidth + 1)
@@ -51,7 +61,11 @@ test("single hero, menu, locale and project navigation", async ({ page }) => {
   await expect(page.locator(".hero img")).toHaveAttribute("src", "/ice.webp");
   await expect(page.locator(".hero button")).toHaveCount(0);
   await page.getByLabel("Menu").click();
+  await expect(page.locator("nav a").first()).toBeFocused();
+  await expect(page.locator("html")).toHaveCSS("overflow", "hidden");
   await page.keyboard.press("Escape");
+  await expect(page.getByLabel("Menu")).toBeFocused();
+  await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
   await expect(page.locator("nav")).toBeHidden();
   await page.getByLabel("Choose language").click();
   await page.getByText("Українська").click();
@@ -125,4 +139,107 @@ test("try each concept", async ({ page }) => {
       }
     }
   }
+});
+
+test("portfolio links, anchors, and contact", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-write", "clipboard-read"]);
+  await page.goto("/");
+  await page.locator(".actions .solid").click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(page.locator("nav [aria-current]")).toHaveText("Work");
+  for (const [name, url] of [
+    ["YachtJet", "https://yachtjetportfolio.vercel.app/"],
+    ["Simply Chocolate", "https://simplychocolate.vercel.app/"],
+  ]) {
+    const link = page
+      .locator(".published")
+      .filter({ hasText: name })
+      .locator(".live");
+    await expect(link).toHaveAttribute("href", url);
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await page.locator(".talk").click();
+  await expect(page.locator("nav [aria-current]")).toHaveText("Contact");
+  await expect(page.locator(".email a")).toHaveAttribute(
+    "href",
+    "mailto:" + email,
+  );
+  await page.locator(".copy").click();
+  await expect(page.getByRole("status")).toHaveText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
+  await page.locator('.foot a[href="#top"]').click();
+  await expect(page.locator(".hero")).toBeInViewport();
+});
+
+test("landscape menu, keyboard and interrupted animations", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 667, height: 320 });
+  await page.goto("/");
+  await expect(page.locator(".actions")).toBeInViewport({ ratio: 1 });
+  const trigger = page.getByLabel("Menu");
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("nav a").first()).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator("nav a").last()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await trigger.click({ clickCount: 3 });
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+  const cta = page.locator(".actions .solid");
+  await cta.hover({ position: { x: 10, y: 10 } });
+  await expect
+    .poll(() => cta.evaluate((el) => el.style.getPropertyValue("--dx")))
+    .not.toBe("");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(cta).toHaveCSS("translate", "none");
+  await expect(page.locator(".actions")).toHaveCSS("animation-name", "none");
+});
+
+test("metadata, security headers and static content without JavaScript", async ({
+  browser,
+  request,
+}) => {
+  const site = "https://www.arcticstudio.space";
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap.match(/<loc>/g)).toHaveLength(20);
+  expect(await (await request.get("/robots.txt")).text()).toContain(
+    site + "/sitemap.xml",
+  );
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  for (const path of [
+    "/",
+    "/ua",
+    "/work/yachtjet",
+    "/ua/work/simply-chocolate",
+  ]) {
+    const response = await page.goto(path);
+    const headers = response!.headers();
+    expect(headers["content-security-policy"]).toContain(
+      "frame-ancestors 'none'",
+    );
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["strict-transport-security"]).toContain("max-age=");
+    expect(headers["permissions-policy"]).toContain("camera=()");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      site + path,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      site + path,
+    );
+    await expect(page.locator("main h1")).toBeVisible();
+    await expect(page.locator(".email a")).toBeVisible();
+    if (!path.includes("work"))
+      await expect(page.locator(".live")).toHaveCount(3);
+  }
+  await page.close();
 });

@@ -1,17 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import {
-  ArrowUpRight,
-  Globe,
-  Menu,
-  X,
-  Check,
-  Copy,
-  ChevronDown,
-} from "lucide-react";
+import { ArrowUpRight, Globe, Check, Copy, ChevronDown } from "lucide-react";
 import { translate, email, links, type Props } from "./data";
-import { inView } from "motion";
-import { animate } from "motion/mini";
 
 export function Header({ lang, slug }: Props & { slug?: string }) {
   const t = translate(lang);
@@ -22,16 +12,108 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
   const language = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    if (!open) return;
+    const desktop = matchMedia("(min-width: 851px)");
+    const close = () => set("");
+    desktop.addEventListener("change", close);
     function outside(e: Event) {
-      if (!ref.current?.contains(e.target as Node)) set("");
+      if (!(e.target instanceof Element)) return;
+      const container =
+        open === "lang" ? ".language, .langs" : ".hamb, #navigation";
+      if (!e.target.closest(container)) set("");
     }
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     return () => {
+      desktop.removeEventListener("change", close);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
     };
-  }, []);
+  }, [open]);
+  const nav = useRef<HTMLElement>(null);
+  const [active, select] = useState(slug ? "work" : "");
+
+  useEffect(() => {
+    if (open === "nav")
+      nav.current?.querySelector("a")?.focus({ preventScroll: true });
+    if (open === "lang")
+      ref.current?.querySelector<HTMLAnchorElement>(".langs a")?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    const header = ref.current!;
+    const sections = links(lang).map(([id]) => document.getElementById(id));
+    let offsets: { id: string; top: number }[] = [];
+    let frame = 0;
+    function update() {
+      frame = 0;
+      header.classList.toggle("scrolled", scrollY > 24);
+      const bottom =
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = offsets
+        .filter(({ top }) => top <= scrollY + innerHeight * 0.35)
+        .pop();
+      select(bottom ? "contact" : (current?.id ?? (slug ? "work" : "")));
+    }
+    function resize() {
+      offsets = sections.flatMap((section) =>
+        section
+          ? [
+              {
+                id: section.id,
+                top: section.getBoundingClientRect().top + scrollY,
+              },
+            ]
+          : [],
+      );
+      update();
+    }
+    function scroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(document.body);
+    window.addEventListener("scroll", scroll);
+    window.addEventListener("resize", resize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(frame);
+    };
+  }, [lang, slug]);
+
+  useEffect(() => {
+    const bar = nav.current!;
+    function move(link: HTMLElement | null) {
+      const target = link ?? bar.querySelector<HTMLElement>("[aria-current]");
+      bar.style.setProperty("--line-opacity", target ? "1" : "0");
+      if (target) {
+        bar.style.setProperty("--line-x", target.offsetLeft + "px");
+        bar.style.setProperty("--line-width", target.offsetWidth + "px");
+      }
+    }
+    function highlight(e: Event) {
+      const item = e.target;
+      move(item instanceof HTMLAnchorElement ? item : null);
+    }
+    const reset = () => move(null);
+    const observer = new ResizeObserver(reset);
+    reset();
+    observer.observe(bar);
+    bar.addEventListener("pointerover", highlight);
+    bar.addEventListener("pointerleave", reset);
+    bar.addEventListener("focusin", highlight);
+    bar.addEventListener("focusout", reset);
+    return () => {
+      observer.disconnect();
+      bar.removeEventListener("pointerover", highlight);
+      bar.removeEventListener("pointerleave", reset);
+      bar.removeEventListener("focusin", highlight);
+      bar.removeEventListener("focusout", reset);
+    };
+  }, [active]);
+
   return (
     <>
       <a className="skip" href="#main">
@@ -41,6 +123,17 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
         className="wrap mast"
         ref={ref}
         onKeyDown={(e) => {
+          if (open === "nav" && e.key === "Tab") {
+            const last =
+              nav.current?.querySelector<HTMLAnchorElement>("a:last-child");
+            if (e.shiftKey && e.target === menu.current) {
+              e.preventDefault();
+              last?.focus();
+            } else if (!e.shiftKey && e.target === last) {
+              e.preventDefault();
+              menu.current?.focus();
+            }
+          }
           if (open && e.key === "Escape") {
             (open === "lang" ? language : menu).current?.focus();
             set("");
@@ -82,8 +175,10 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
                           : other
                     }
                     onClick={(e) => {
-                      if (active) e.preventDefault();
-                      else e.currentTarget.hash = location.hash;
+                      if (active) {
+                        e.preventDefault();
+                        language.current?.focus();
+                      } else e.currentTarget.hash = location.hash;
                       set("");
                     }}
                   >
@@ -105,16 +200,30 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
           <button
             className="hamb"
             ref={menu}
+            aria-controls="navigation"
             aria-expanded={open === "nav"}
             aria-label={t("Menu", "Меню")}
             onClick={() => set(open === "nav" ? "" : "nav")}
           >
-            {open === "nav" ? <X /> : <Menu />}
+            <span aria-hidden="true" />
           </button>
         </div>
-        <nav className={open === "nav" ? "opened" : ""}>
+        <nav
+          id="navigation"
+          ref={nav}
+          aria-label={t("Main", "Основна")}
+          className={open === "nav" ? "opened" : ""}
+        >
           {links(lang).map(([id, name]) => (
-            <a key={id} href={root + "#" + id} onClick={() => set("")}>
+            <a
+              key={id}
+              aria-current={active === id ? "location" : undefined}
+              href={root + "#" + id}
+              onClick={() => {
+                set("");
+                document.getElementById(id)?.focus({ preventScroll: true });
+              }}
+            >
               {name}
             </a>
           ))}
@@ -156,21 +265,70 @@ export function CopyEmail({ lang }: Props) {
     </button>
   );
 }
+// Pointer effects never control navigation or content visibility.
+function trackPointer(el: HTMLElement) {
+  const button = el.classList.contains("solid");
+  let frame = 0;
+  function reset() {
+    cancelAnimationFrame(frame);
+    for (const name of ["--x", "--y", "--dx", "--dy"])
+      el.style.removeProperty(name);
+  }
+  function move(e: PointerEvent) {
+    if (e.pointerType !== "mouse") return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const box = el.getBoundingClientRect();
+      const x = e.clientX - box.left,
+        y = e.clientY - box.top;
+      if (button) {
+        el.style.setProperty("--dx", (x / box.width - 0.5) * 8 + "px");
+        el.style.setProperty("--dy", (y / box.height - 0.5) * 6 + "px");
+      } else {
+        el.style.setProperty("--x", x + "px");
+        el.style.setProperty("--y", y + "px");
+      }
+    });
+  }
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", reset);
+  return () => {
+    reset();
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", reset);
+  };
+}
+
 export function Reveals() {
   useEffect(() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    if (preference.matches) return;
-    return inView(".reveal", (el) => {
-      if (!preference.matches)
-        animate(
-          el,
-          {
-            opacity: [0.55, 1],
-            transform: ["translateY(15px)", "translateY(0px)"],
-          },
-          { duration: 0.55, ease: "easeOut" },
-        );
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        entry.target.classList.add("entered");
+      }
     });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    const media = matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    let dispose: Array<() => void> = [];
+    function sync() {
+      dispose.forEach((cleanup) => cleanup());
+      dispose = media.matches
+        ? Array.from(
+            document.querySelectorAll<HTMLElement>(".actions .solid, .tile"),
+            trackPointer,
+          )
+        : [];
+    }
+    sync();
+    media.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", sync);
+      dispose.forEach((cleanup) => cleanup());
+    };
   }, []);
   return null;
 }

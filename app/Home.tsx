@@ -7,13 +7,31 @@ import {
   ShoppingBag,
   AppWindow,
 } from "lucide-react";
-import { projects, translate, projectLabel, email, type Props } from "./data";
+import {
+  projects,
+  translate,
+  projectLabel,
+  email,
+  type Project,
+  type Props,
+} from "./data";
+import { origin } from "./seo";
 import { Showcase } from "./Showcase";
+
+const instagram = "https://www.instagram.com/arcticwebworks/";
 
 export function Contact({ lang }: Props) {
   const t = translate(lang);
   return (
-    <footer id="contact">
+    <footer id="contact" tabIndex={-1}>
+      <img
+        className="cave"
+        src="/cave.webp"
+        width="1860"
+        height="846"
+        alt=""
+        loading="lazy"
+      />
       <div className="wrap">
         <p className="eyebrow">{t("Contact", "Контакти")}</p>
         <h2>{t("Tell us about your project.", "Розкажіть нам про проєкт.")}</h2>
@@ -25,7 +43,7 @@ export function Contact({ lang }: Props) {
         </div>
         <a
           className="social"
-          href="https://www.instagram.com/arcticwebworks/"
+          href={instagram}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -67,6 +85,17 @@ export function Contact({ lang }: Props) {
 export default function Home({ lang }: Props) {
   const t = translate(lang),
     all = projects(lang);
+  const sites = all.filter((p) => p.kind !== "concept");
+  const concepts = all.filter((p) => p.kind === "concept");
+  const studio = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Arctic Studio",
+    url: origin,
+    logo: origin + "/mark.svg",
+    email,
+    sameAs: [instagram],
+  };
   const services = [
     [
       PanelsTopLeft,
@@ -125,6 +154,12 @@ export default function Home({ lang }: Props) {
   ];
   return (
     <div id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(studio).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header lang={lang} />
       <main id="main">
         <section className="hero">
@@ -153,8 +188,8 @@ export default function Home({ lang }: Props) {
             </h1>
             <p>
               {t(
-                "We build websites and web apps, from the first screen to the APIs and databases behind it.",
-                "Ми створюємо сайти й вебзастосунки — від інтерфейсу до API та баз даних.",
+                "We design and develop websites, online stores and web apps, from first sketch to launch.",
+                "Створюємо сайти, інтернет-магазини й вебзастосунки від ескізу до запуску.",
               )}
             </p>
             <div className="actions flex">
@@ -167,12 +202,23 @@ export default function Home({ lang }: Props) {
             </div>
           </div>
           <div className="scene" aria-hidden="true">
-            <img
-              className="scenery"
-              src="/ice.webp"
-              fetchPriority="high"
-              alt=""
-            />
+            <picture>
+              <source
+                type="image/avif"
+                media="(max-width: 480px)"
+                srcSet="/ice-mobile.avif"
+                width="1000"
+                height="846"
+              />
+              <img
+                className="scenery"
+                src="/ice.webp"
+                width="1859"
+                height="846"
+                fetchPriority="high"
+                alt=""
+              />
+            </picture>
             <div className="lights" />
           </div>
           <div className="wrap rail">
@@ -184,38 +230,65 @@ export default function Home({ lang }: Props) {
             </a>
           </div>
         </section>
-        <section id="work" className="wrap section">
+        <section id="work" tabIndex={-1} className="wrap section">
           <h2>
             {t("Selected work", "Вибрані роботи")}
-            <sup>{String(all.length).padStart(2, "0")}</sup>
+            <sup>{String(sites.length).padStart(2, "0")}</sup>
           </h2>
           <div className="gallery grid md:grid-cols-2">
-            {all.map((p) => (
-              <a
-                href={t("", "/ua") + "/work/" + p.slug}
-                className={
-                  "project reveal " +
-                  (p.kind === "featured" ? "md:col-span-2 featured" : "")
-                }
+            {sites.map((p) => (
+              <article
                 key={p.slug}
+                className={
+                  "published reveal " +
+                  (p.kind === "featured" ? "md:col-span-2 lead" : "")
+                }
               >
-                <div className="tile" aria-hidden="true">
-                  <Showcase lang={lang} project={p} />
+                <ProjectLink project={p} lang={lang} />
+                <div className="summary">
+                  <p>{p.desc}</p>
+                  <ul aria-label={t("Technologies", "Технології")}>
+                    {p.stack.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                  <a
+                    className="live"
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("View live website", "Відкрити сайт")}
+                    <span className="sr-only">
+                      {p.name}
+                      {t(" in a new tab", " у новій вкладці")}
+                    </span>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
                 </div>
-                <div className="caption flex items-center">
-                  <div>
-                    <h3>{p.name}</h3>
-                    <p>{p.category}</p>
-                  </div>
-                  <span>{projectLabel(p, lang)}</span>
-                  <ArrowUpRight />
-                </div>
-              </a>
+              </article>
+            ))}
+          </div>
+          <h2 className="concept-title">
+            {t("Design concepts", "Дизайн-концепти")}
+            <sup>{String(concepts.length).padStart(2, "0")}</sup>
+          </h2>
+          <div className="gallery grid md:grid-cols-2 xl:grid-cols-3">
+            {concepts.map((p) => (
+              <ProjectLink key={p.slug} project={p} lang={lang} />
             ))}
           </div>
         </section>
-        <section className="wrap section split" id="services">
-          <h2>{t("Services", "Послуги")}</h2>
+        <section className="wrap section split" id="services" tabIndex={-1}>
+          <div>
+            <h2>{t("Services", "Послуги")}</h2>
+            <p className="about">
+              {t(
+                "At Arctic Studio, we design and build the whole site. We start with what people come to do, then shape the layout, content and code around that task.",
+                "В Arctic Studio ми поєднуємо дизайн і розробку. Спершу з’ясовуємо, заради чого люди приходять на сайт. Від цього залежать структура сторінок, зміст і технічні рішення.",
+              )}
+            </p>
+          </div>
           <div>
             {services.map(([Icon, name, desc]) => (
               <div key={name} className="service reveal flex">
@@ -228,7 +301,7 @@ export default function Home({ lang }: Props) {
             ))}
           </div>
         </section>
-        <section className="wrap section" id="process">
+        <section className="wrap section" id="process" tabIndex={-1}>
           <h2>{t("Our process", "Як ми працюємо")}</h2>
           <div className="steps grid sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(([name, desc], i) => (
@@ -244,5 +317,29 @@ export default function Home({ lang }: Props) {
       <Contact lang={lang} />
       <Reveals />
     </div>
+  );
+}
+
+function ProjectLink({ project, lang }: Props & { project: Project }) {
+  return (
+    <a
+      href={translate(lang)("", "/ua") + "/work/" + project.slug}
+      className={project.kind === "concept" ? "project reveal" : "project"}
+    >
+      <div
+        className={project.kind === "featured" ? "tile featured" : "tile"}
+        aria-hidden="true"
+      >
+        <Showcase lang={lang} project={project} />
+      </div>
+      <div className="caption flex items-center">
+        <div>
+          <h3>{project.name}</h3>
+          <p>{project.category}</p>
+        </div>
+        <span className="sr-only">{projectLabel(project, lang)}</span>
+        <ArrowUpRight aria-hidden="true" />
+      </div>
+    </a>
   );
 }

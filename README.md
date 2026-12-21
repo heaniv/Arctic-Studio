@@ -1,10 +1,10 @@
 # Arctic Studio
 
-Bilingual portfolio built with Next.js App Router, TypeScript, Tailwind CSS and Motion. The home and project pages are generated at build time. English starts at `/` and Ukrainian at `/ua`.
+Bilingual portfolio built with Next.js App Router, TypeScript, Tailwind CSS and local WebP artwork. The two home pages and 18 project pages are generated at build time. English starts at `/` and Ukrainian at `/ua`.
 
 ## Local setup
 
-Install a current Node.js LTS release with npm. From the repository root, run
+Install Node.js LTS and npm. From the repository root run
 
 ```sh
 npm ci
@@ -20,21 +20,27 @@ npm run typecheck
 npm run build
 npx playwright install chromium --only-shell
 npm test
+npm audit
 ```
 
-The browser installation is only needed for tests. The suite starts and stops its own production server on port 3117. It checks both locales, viewport overflow, selected WCAG rules with axe, navigation and the concept interactions. Automated scans cannot fully verify accessibility. Check contrast over photos, keyboard focus and screen reader behavior when updating content.
+Install Chromium once per Playwright version. The suite starts and stops a production server on port 3117. It checks both locales, nine viewport widths, selected WCAG rules with axe, navigation, clipboard, project interactions, security headers and content without JavaScript. Automated scans cannot fully verify accessibility. Check contrast over photos, keyboard focus and screen reader behavior when updating content.
 
 To preview the production build manually, stop the development server and run `npm start`.
 
 ## Deploy to Vercel
 
-The [Vercel project](https://vercel.com/hemakes1/arctic-studio) is connected to heaniv/Arctic-Studio. Pushing to `main` triggers a production deployment to [arctic-studio.vercel.app](https://arctic-studio.vercel.app). No environment variables or database are required.
+Use the [existing Arctic Studio project](https://vercel.com/hemakes1/arctic-studio) connected to `heaniv/Arctic-Studio`. Use the repository root, the Next.js preset, `npm ci`, `npm run build` and the default Next.js output (`.next`). Leave the output directory override empty. No custom environment variables, API keys or database are required. Vercel Web Analytics runs on Vercel builds using the platform's built-in environment variable.
+
+Review a branch preview before merging. Check direct loads and refreshes on `/ua`, `/work/yachtjet` and `/ua/work/simply-chocolate`. Verify the contact links, analytics requests, external sites, HTTPS and response headers. Pushing to `main` triggers a production deployment. The canonical origin in `app/seo.ts` is [www.arcticstudio.space](https://www.arcticstudio.space/). Check the domain and redirects before changing that value. The sitemap and language alternates use the same origin.
+
+`next.config.ts` sets production headers. The policy allows inline Next.js bootstrap scripts for static rendering and blocks inline event handlers, framing and third-party scripts. Retest the policy if adding integrations. Never store private keys in client code.
 
 ## Updating the site
 
-- Update the email address, navigation and bilingual project descriptions in `app/data.ts`. Edit the introduction, services and process in `app/Home.tsx`.
-- The six concept designs in `app/Showcase.tsx` use local component state. They never send orders, payments, bookings or other data. Keep the concept labels when updating sample projects.
-- Simply Chocolate and YachtJet use captured desktop and mobile layouts from their public websites. Each published project has its own link and technology list in `app/data.ts`.
-- The Family Pizza Sushi images are desktop and mobile screenshots captured from the local restaurant site. They retain its original Ukrainian copy. The portfolio does not depend on that repository or its configuration.
-- `public/mark.svg` is the studio logo. The iceberg, footer artwork and concept photographs are generated images stored as local WebP files. Manrope and Inter are served locally via Fontsource.
+- Edit the email address, navigation, live URLs and bilingual project descriptions in `app/data.ts`. Edit the introduction, services and process in `app/Home.tsx`.
+- Published projects link to [Family Pizza Sushi](https://family-pizza-sushi.vercel.app/), [Simply Chocolate](https://simplychocolate.vercel.app/) and [YachtJet](https://yachtjetportfolio.vercel.app/). Their previews use existing desktop and mobile screenshots. Family Pizza Sushi retains the restaurant's original Ukrainian copy.
+- Simply Chocolate has its [own Vercel project](https://vercel.com/hemakes1/simplychocolate) linked to `heaniv/simplychocolate`. Its static `index.html`, CSS and images are served from the repository root with the Other preset and no build command. Redeploy that project from its verified main branch. [GitHub Pages](https://heaniv.github.io/simplychocolate/) remains a fallback.
+- The six concept designs in `app/Showcase.tsx` use local component state. They never send orders, payments, bookings or other data. Keep the concept labels.
+- `public/mark.svg` is the studio logo. The iceberg, footer artwork and concept photographs are local WebP files. Manrope and Inter are served locally via Fontsource.
+- CSS tokens and transitions live in `app/globals.css`. In `app/Controls.tsx`, IntersectionObserver starts one-time reveals. Pointer effects use animation frames on fine pointers only. Reduced motion disables these effects, animations and smooth scrolling. Keep core content visible with scripts disabled.
 - Contact opens the visitor's email client or copies the address. The Clipboard API needs HTTPS or localhost.

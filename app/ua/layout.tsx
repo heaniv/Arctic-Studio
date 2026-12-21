@@ -1,20 +1,17 @@
 import "../globals.css";
 import { Analytics } from "@vercel/analytics/next";
-export const metadata = {
-  title: {
-    default: "Arctic Studio — Незалежна вебстудія",
-    template: "%s — Arctic Studio",
-  },
-  description:
-    "Ми створюємо адаптивні сайти, інтернет-магазини й вебзастосунки. Перегляньте роботи Arctic Studio.",
-  icons: { icon: "/mark.svg" },
-};
+import { pageMetadata } from "../seo";
+export const metadata = pageMetadata(
+  "uk",
+  "Arctic Studio — Незалежна вебстудія",
+  "Ми створюємо адаптивні сайти, інтернет-магазини й вебзастосунки. Перегляньте роботи Arctic Studio.",
+);
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uk">
       <body>
         {children}
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
