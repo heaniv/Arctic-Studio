@@ -243,3 +243,31 @@ test("metadata, security headers and static content without JavaScript", async (
   }
   await page.close();
 });
+
+test("the active underline only measures desktop links", async ({ page }) => {
+  await page.goto("/ua/work/pulse");
+  const nav = page.locator("nav");
+  for (let i = 0; i < 3; i++) {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect
+      .poll(() =>
+        nav.evaluate((el) => el.style.getPropertyValue("--line-width")),
+      )
+      .toBe("");
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect
+      .poll(() => nav.evaluate((el) => getComputedStyle(el, "::after").width))
+      .toBe(
+        await nav
+          .locator("[aria-current]")
+          .evaluate(
+            (el) => Math.round(el.getBoundingClientRect().width) + "px",
+          ),
+      );
+    expect(
+      await page
+        .locator(".mast")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+  }
+});

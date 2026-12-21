@@ -3,6 +3,8 @@ import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, Globe, Check, Copy, ChevronDown } from "lucide-react";
 import { translate, email, links, type Props } from "./data";
 
+const desktopQuery = "(min-width: 851px)";
+
 export function Header({ lang, slug }: Props & { slug?: string }) {
   const t = translate(lang);
   const [open, set] = useState("");
@@ -13,7 +15,7 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
   const menu = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
-    const desktop = matchMedia("(min-width: 851px)");
+    const desktop = matchMedia(desktopQuery);
     const close = () => set("");
     desktop.addEventListener("change", close);
     function outside(e: Event) {
@@ -85,7 +87,15 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
 
   useEffect(() => {
     const bar = nav.current!;
+    const desktop = matchMedia(desktopQuery);
     function move(link: HTMLElement | null) {
+      // A mobile link spans the entire menu. Never reuse that width on desktop.
+      if (!desktop.matches) {
+        bar.style.removeProperty("--line-width");
+        bar.style.removeProperty("--line-x");
+        bar.style.removeProperty("--line-opacity");
+        return;
+      }
       const target = link ?? bar.querySelector<HTMLElement>("[aria-current]");
       bar.style.setProperty("--line-opacity", target ? "1" : "0");
       if (target) {

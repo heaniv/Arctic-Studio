@@ -958,7 +958,7 @@ button:active,
     position: absolute;
     left: 0;
     bottom: 4px;
-    width: var(--line-width, 0px);
+    width: min(var(--line-width, 0px), 100%);
     height: 2px;
     background: var(--sky);
     opacity: var(--line-opacity, 0);

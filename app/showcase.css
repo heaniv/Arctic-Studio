@@ -64,6 +64,11 @@
   --accent: white;
   --ink: #101010;
 }
+/* The 66cqw minimum reserves the preview while its offscreen demo is skipped. */
+.tile .sample {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 0px;
+}
 .sample .photo,
 .sample:after {
   position: absolute;
