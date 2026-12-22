@@ -160,7 +160,7 @@ button:active,
   display: grid;
   grid-template-rows: 66% 1fr;
   height: clamp(620px, 100svh, 1140px);
-  background: #011126;
+  background: #173d5c;
 }
 .scene,
 .scenery,
@@ -173,19 +173,22 @@ button:active,
   pointer-events: none;
 }
 .scenery {
+  top: auto;
+  height: 82%;
   object-fit: cover;
-  object-position: center 80%;
+  object-position: center 24%;
+  mask-image: linear-gradient(transparent, #000 23%);
 }
 .scene:after {
   position: absolute;
   content: "";
   inset: 0;
   background: linear-gradient(
-    0deg,
-    #020e1dbb,
-    transparent 17%,
-    transparent 84%,
-    #020e1d40
+    180deg,
+    #02132899,
+    #02132870 42%,
+    transparent 68%,
+    #020e1da6
   );
 }
 .intro {
@@ -284,21 +287,8 @@ button:active,
   }
 }
 @media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 4/5) {
-  .scenery {
-    object-position: center 68%;
-  }
   .hero {
     grid-template-rows: 58% 1fr;
-  }
-  .scene:after {
-    background: linear-gradient(
-      0deg,
-      #020e1de0,
-      transparent 16%,
-      transparent 40%,
-      #020e1d61 62%,
-      #020e1d40
-    );
   }
 }
 @media (max-height: 530px) and (min-width: 540px) {
@@ -331,16 +321,11 @@ button:active,
     padding-bottom: 8px;
   }
   .scenery {
-    object-position: center 71%;
+    height: 100%;
+    object-position: center 44%;
   }
   .scene:after {
-    background: linear-gradient(
-      0deg,
-      #020e1de0,
-      transparent 21%,
-      #020e1d45 50%,
-      transparent
-    );
+    background: linear-gradient(#021328aa, #02132855 65%, #020e1da6);
   }
 }
 

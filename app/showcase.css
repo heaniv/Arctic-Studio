@@ -411,11 +411,21 @@
   color: #686080;
   text-decoration: line-through;
 }
+.todos p {
+  margin-top: 1em;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+.todos [role="alert"] {
+  color: #9e1c34;
+}
 .todos form {
   gap: 0.5em;
   margin-top: 1em;
 }
 .todos form input {
+  color-scheme: light;
+  font-size: max(1em, 16px);
   border: 1px solid #87809f;
   border-radius: 8px;
   padding: 0.65em;

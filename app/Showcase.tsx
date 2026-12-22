@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   Monitor,
@@ -86,6 +86,15 @@ export function Showcase({
       <div className={"screens " + project.slug}>
         {live ? (
           <picture>
+            {project.slug === "simply-chocolate" && (auto || mobile) && (
+              <source
+                type="image/avif"
+                media={auto ? phoneQuery : undefined}
+                srcSet="/simply-chocolate-mobile.avif"
+                width="780"
+                height="1688"
+              />
+            )}
             {auto && (
               <source
                 media={phoneQuery}
@@ -124,6 +133,64 @@ export function Showcase({
   }
   return <Concept lang={lang} slug={project.slug} live={live} />;
 }
+function TaskForm({ lang, add }: Props & { add: (task: string) => void }) {
+  const t = translate(lang);
+  const field = useRef<HTMLInputElement>(null);
+  const [ready, setReady] = useState(false);
+  const [invalid, setInvalid] = useState(false);
+  // This demo only works in memory. Prevent native GET submissions before hydration.
+  useEffect(() => setReady(true), []);
+  return (
+    <>
+      <p id="task-note">
+        {t("Demo: data is not sent.", "Демо: дані не надсилаються")}
+      </p>
+      <form
+        autoComplete="off"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          const input = field.current!;
+          const task = input.value.trim();
+          setInvalid(!task);
+          if (task) {
+            add(task);
+            input.value = "";
+          }
+          input.focus();
+        }}
+      >
+        <input
+          ref={field}
+          disabled={!ready}
+          required
+          maxLength={80}
+          spellCheck={false}
+          aria-label={t("New task", "Нове завдання")}
+          aria-describedby={invalid ? "task-note task-error" : "task-note"}
+          aria-invalid={invalid}
+          onChange={() => setInvalid(false)}
+          placeholder={t("New task", "Нове завдання")}
+        />
+        <button disabled={!ready} aria-label={t("Add task", "Додати завдання")}>
+          <Plus />
+        </button>
+      </form>
+      {invalid && (
+        <p role="alert" id="task-error">
+          {t("Enter a task name.", "Введіть назву завдання.")}
+        </p>
+      )}
+      <noscript>
+        {t(
+          "Enable JavaScript to try the demo.",
+          "Увімкніть JavaScript для роботи демо.",
+        )}
+      </noscript>
+    </>
+  );
+}
+
 function Concept({
   lang,
   slug,
@@ -213,35 +280,40 @@ function Concept({
               </label>
             ))}
             {live && (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const input = e.currentTarget.elements.namedItem(
-                    "task",
-                  ) as HTMLInputElement;
-                  if (input.value.trim()) {
-                    setTasks([...tasks, input.value.trim()]);
-                    input.value = "";
-                  }
-                }}
-              >
-                <input
-                  required
-                  maxLength={80}
-                  name="task"
-                  aria-label={t("New task", "Нове завдання")}
-                  placeholder={t("New task", "Нове завдання")}
-                />
-                <button aria-label={t("Add task", "Додати завдання")}>
-                  <Plus />
-                </button>
-              </form>
+              <TaskForm
+                lang={lang}
+                add={(task) => setTasks((current) => [...current, task])}
+              />
             )}
           </div>
         </div>
       </div>
     );
   }
+  const photoAlt: Record<string, string> = {
+    forma: choice
+      ? t(
+          "Close-up of the concrete facade and olive tree",
+          "Бетонний фасад і оливкове дерево зблизька",
+        )
+      : t(
+          "Olive tree in the courtyard of a concrete house",
+          "Оливкове дерево на подвір’ї бетонного будинку",
+        ),
+    aurea: t(
+      "Sculpted hoop earrings on stone",
+      "Рельєфні сережки-кільця на камені",
+    ),
+    haven: t(
+      "Villa with a pool and palm trees at sunset",
+      "Вілла з басейном і пальмами на заході сонця",
+    ),
+    velocity: t(
+      "Black sports car under red studio lights",
+      "Чорний спортивний автомобіль у червоному світлі",
+    ),
+    pulse: t("Sprinter in motion", "Спринтер на тренуванні"),
+  };
   const metals = [t("Gold", "Золото"), t("Silver", "Срібло")];
   const homes = [
     t("Palm House", "Пальмовий дім"),
@@ -260,7 +332,7 @@ function Concept({
         loading={live ? "eager" : "lazy"}
         className="photo"
         src={"/" + slug + ".webp"}
-        alt=""
+        alt={live ? photoAlt[slug] : ""}
       />
       {slug === "forma" && (
         <>

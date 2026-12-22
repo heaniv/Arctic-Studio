@@ -186,21 +186,21 @@ export default function Home({ lang }: Props) {
               type="image/avif"
               media="(max-aspect-ratio: 4/5)"
               srcSet="/fjord-portrait.avif"
-              width="852"
-              height="1846"
+              width="1080"
+              height="1796"
             />
             <source
               media="(max-aspect-ratio: 4/5)"
               srcSet="/fjord-portrait.webp"
-              width="852"
-              height="1846"
+              width="1080"
+              height="1796"
             />
             <source type="image/avif" srcSet="/fjord.avif" />
             <img
               className="scenery"
               src="/fjord.webp"
-              width="1774"
-              height="887"
+              width="1920"
+              height="1277"
               fetchPriority="high"
               alt=""
             />

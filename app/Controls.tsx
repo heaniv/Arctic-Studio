@@ -134,12 +134,13 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
         ref={ref}
         onKeyDown={(e) => {
           if (open === "nav" && e.key === "Tab") {
+            const first = nav.current?.querySelector<HTMLAnchorElement>("a");
             const last =
               nav.current?.querySelector<HTMLAnchorElement>("a:last-child");
-            if (e.shiftKey && e.target === menu.current) {
+            if (e.target === menu.current) {
               e.preventDefault();
-              last?.focus();
-            } else if (!e.shiftKey && e.target === last) {
+              (e.shiftKey ? last : first)?.focus();
+            } else if (e.target === (e.shiftKey ? first : last)) {
               e.preventDefault();
               menu.current?.focus();
             }
@@ -154,6 +155,26 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
           <img src="/mark.svg" alt="" width="44" height="38" />
           Arctic Studio
         </a>
+        <nav
+          id="navigation"
+          ref={nav}
+          aria-label={t("Main", "Основна")}
+          className={open === "nav" ? "opened" : ""}
+        >
+          {links(lang).map(([id, name]) => (
+            <a
+              key={id}
+              aria-current={active === id ? "location" : undefined}
+              href={root + "#" + id}
+              onClick={() => {
+                set("");
+                document.getElementById(id)?.focus({ preventScroll: true });
+              }}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
         <div className="tools flex items-center">
           <button
             className="language"
@@ -218,26 +239,6 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
             <span aria-hidden="true" />
           </button>
         </div>
-        <nav
-          id="navigation"
-          ref={nav}
-          aria-label={t("Main", "Основна")}
-          className={open === "nav" ? "opened" : ""}
-        >
-          {links(lang).map(([id, name]) => (
-            <a
-              key={id}
-              aria-current={active === id ? "location" : undefined}
-              href={root + "#" + id}
-              onClick={() => {
-                set("");
-                document.getElementById(id)?.focus({ preventScroll: true });
-              }}
-            >
-              {name}
-            </a>
-          ))}
-        </nav>
       </header>
     </>
   );

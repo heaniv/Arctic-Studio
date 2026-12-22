@@ -1,6 +1,6 @@
 ---
 name: Arctic Studio
-description: A bilingual web portfolio set on a frozen fjord.
+description: A bilingual web portfolio set on a Norwegian fjord.
 colors:
   sky: "#a4e4ff"
   bg: "#041120"
@@ -64,9 +64,9 @@ components:
 
 ## Overview
 
-**The frozen fjord**
+**The Lofoten fjord**
 
-The mountain mark and a single line of type identify the studio against open sky. The figure on the ice gives the landscape scale. Below the horizon, large website previews carry the color of each project.
+The mountain mark and a single line of type identify the studio against open sky. The snowy ridgeline and its reflection frame the view across the water. Below the horizon, large website previews carry the color of each project.
 
 - A clear horizon across both landscape and portrait crops
 - Published sites first, followed by a smaller grid of concepts
