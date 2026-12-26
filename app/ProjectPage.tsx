@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Contact } from "./Home";
 import { Header } from "./Controls";
-import { Demo } from "./Showcase";
+import Image from "next/image";
+import { Demo, Showcase } from "./Showcase";
 import {
   projects,
   projectLabel,
@@ -77,6 +78,13 @@ export function ProjectPage({ lang, slug }: Props & { slug: string }) {
         <Demo lang={lang} project={p} />
         <a className="next" href={t("", "/ua") + "/work/" + next.slug}>
           <span>{t("Next project", "Наступний проєкт")}</span>
+          <div className="peek" inert>
+            {next.kind === "concept" ? (
+              <Showcase lang={lang} project={next} compact />
+            ) : (
+              <Image src={next.desktop} width={200} height={125} alt="" />
+            )}
+          </div>
           <strong>{next.name}</strong>
           <ArrowRight />
         </a>

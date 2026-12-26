@@ -287,22 +287,24 @@ export default function Home({ lang }: Props) {
         </section>
         <section id="process" tabIndex={-1}>
           <div className="wrap section process">
-            <h2>{t("Our process", "Як ми працюємо")}</h2>
-            <picture className="glacier">
-              <source
-                media="(max-width: 640px)"
-                srcSet="/ice-mobile.avif"
-                width="1000"
-                height="846"
-              />
-              <img
-                src="/ice.webp"
-                width="1859"
-                height="846"
-                loading="lazy"
-                alt=""
-              />
-            </picture>
+            <div className="process-view">
+              <h2>{t("Our process", "Як ми працюємо")}</h2>
+              <picture className="glacier">
+                <source
+                  media="(max-width: 640px)"
+                  srcSet="/ice-mobile.avif"
+                  width="1000"
+                  height="846"
+                />
+                <img
+                  src="/ice.webp"
+                  width="1859"
+                  height="846"
+                  loading="lazy"
+                  alt=""
+                />
+              </picture>
+            </div>
             <ol className="steps">
               {steps.map(([name, desc], i) => (
                 <li key={name}>

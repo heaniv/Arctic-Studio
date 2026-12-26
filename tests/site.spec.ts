@@ -130,7 +130,7 @@ test("try each concept", async ({ page }) => {
       );
       if (slug === "aurea") {
         await page.getByText("Add to bag").click();
-        await expect(page.locator(".feature p")).toContainText("Silver");
+        await expect(page.locator(".demo .feature p")).toContainText("Silver");
       }
       if (slug === "haven") {
         await page.getByText("Palm House").click();
@@ -374,4 +374,71 @@ test.describe("touchscreen", () => {
     await page.locator(".published .project").first().tap();
     await expect(page).toHaveURL(/ua\/work\/family-pizza-sushi$/);
   });
+});
+
+test("the fjord follows scroll and the glacier opens without trapping scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/ua");
+  await page.evaluate(() => document.fonts.ready);
+  const scene = page.locator(".scenery");
+  const glacier = page.locator(".glacier img");
+  const scroll = (top: number) =>
+    page.evaluate((top) => scrollTo({ top, behavior: "instant" }), top);
+  const scale = () =>
+    scene.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+  await scroll(280);
+  await expect.poll(scale).toBeGreaterThan(1.02);
+  await scroll(0);
+  await expect.poll(scale).toBeCloseTo(1, 3);
+
+  const ice = await glacier.boundingBox();
+  await scroll(ice!.y - 720 + ice!.height * 0.45);
+  await expect(glacier).toHaveCSS("clip-path", /^circle/);
+  const steps = page.locator(".steps");
+  const start = await steps.evaluate(
+    (el) => el.getBoundingClientRect().top + scrollY,
+  );
+  await scroll(start - 110);
+  await expect(glacier).toHaveCSS("clip-path", "none");
+  const title = page.locator(".process h2");
+  const before = await title.boundingBox();
+  await scroll(start - 70);
+  expect((await title.boundingBox())!.y).toBeCloseTo(before!.y, 0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await scroll(280);
+  await expect(scene).toHaveCSS("transform", "none");
+  await expect(glacier).toHaveCSS("animation-name", "none");
+});
+
+test("next project preview supports hover and keyboard without moving the link", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/ua/work/yachtjet");
+  const link = page.getByRole("link", { name: "Наступний проєкт Forma" });
+  const peek = link.locator(".peek");
+  await expect(peek).toHaveCSS("opacity", "0");
+  await link.hover();
+  await expect(peek).toHaveCSS("opacity", "1");
+  const label = await link.locator(":scope > strong").boundingBox();
+  const image = await peek.locator(".sample").boundingBox();
+  expect(image!.x + image!.width).toBeLessThan(label!.x);
+  await page.mouse.move(0, 0);
+  await expect(peek).toHaveCSS("opacity", "0");
+  expect((await link.locator(":scope > strong").boundingBox())!.x).toBe(
+    label!.x,
+  );
+  await page.locator(".switch button").last().focus();
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+  await expect(peek).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/ua\/work\/forma$/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".peek")).toBeHidden();
 });

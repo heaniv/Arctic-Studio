@@ -80,7 +80,13 @@ export function Showcase({
   live = false,
   mobile = false,
   auto = false,
-}: DemoProps & { live?: boolean; mobile?: boolean; auto?: boolean }) {
+  compact = false,
+}: DemoProps & {
+  live?: boolean;
+  mobile?: boolean;
+  auto?: boolean;
+  compact?: boolean;
+}) {
   if (project.kind !== "concept") {
     return (
       <div className={"screens " + project.slug}>
@@ -131,7 +137,9 @@ export function Showcase({
       </div>
     );
   }
-  return <Concept lang={lang} slug={project.slug} live={live} />;
+  return (
+    <Concept lang={lang} slug={project.slug} live={live} compact={compact} />
+  );
 }
 function TaskForm({ lang, add }: Props & { add: (task: string) => void }) {
   const t = translate(lang);
@@ -195,7 +203,8 @@ function Concept({
   lang,
   slug,
   live,
-}: Props & { slug: string; live: boolean }) {
+  compact,
+}: Props & { slug: string; live: boolean; compact: boolean }) {
   const t = translate(lang);
   const [choice, set] = useState(0),
     [saved, save] = useState<number[]>([]);
@@ -327,7 +336,9 @@ function Concept({
         sizes={
           live
             ? "90vw"
-            : "(max-width: 767px) 90vw, (max-width: 1279px) 44vw, 30vw"
+            : compact
+              ? "200px"
+              : "(max-width: 767px) 90vw, (max-width: 1279px) 44vw, 30vw"
         }
         loading={live ? "eager" : "lazy"}
         className="photo"
