@@ -663,10 +663,16 @@ test("all mobile scenes retain their artwork when WebGL is unavailable", async (
 test("fjord moves with the mouse, keeps the CTA usable and skips 3D for reduced motion", async ({
   page,
 }) => {
+  const textures = [
+    "/firn.webp",
+    "/glacier-sky.hdr",
+    "/ridge-height.png",
+    "/ridge.webp",
+  ];
   const requests: string[] = [];
   page.on("request", (r) => {
-    if (/(ridge-height.png|ridge.webp|glacier-sky.hdr)$/.test(r.url()))
-      requests.push(r.url());
+    const path = new URL(r.url()).pathname;
+    if (textures.includes(path)) requests.push(path);
   });
   await page.setViewportSize({ width: 1024, height: 690 });
   await page.goto("/ua");
@@ -678,7 +684,8 @@ test("fjord moves with the mouse, keeps the CTA usable and skips 3D for reduced 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(fjord).toHaveAttribute("data-ready", "true", { timeout: 30000 });
   await expect(fjord).toHaveCSS("opacity", "1");
-  expect(requests.length).toBe(3);
+  // A single relief map supplies both the arch and the snow-covered floes.
+  expect(requests.sort()).toEqual(textures);
   const clip = { x: 610, y: 380, width: 260, height: 160 };
   const before = await page.screenshot({ clip });
   await page.mouse.move(900, 510);

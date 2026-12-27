@@ -90,7 +90,7 @@ const seaVertex = `
   }`;
 const seaColour = `
   ${sunShader}
-  uniform sampler2D reflection;
+  uniform sampler2D reflection, footprint;
   uniform highp sampler3D grain;
   uniform vec2 resolution;
   uniform float horizon,phase;
@@ -102,12 +102,21 @@ const seaColour = `
     float longWave=swell(p)+.49*swell(2.6*p);
     float wave=longWave+.29*swell(5.2*p)+.14*swell(11.9*p);
     float angle=horizon-uv.y;
+    float ripples=swell(p*vec2(7.5,3.8)+.31*longWave)+.42*swell(p*vec2(14.,8.));
+    wave+=.16*ripples;
     vec2 st=vec2(uv.x,2.*horizon-uv.y);
-    st+=vec2(.042*swell(p*1.3),.73*wave)*angle*(angle+.082);
+    st+=vec2(.069*swell(p*1.3),.48*wave)*angle*(angle+.106);
+    vec2 plan=(point.xz+vec2(8.,15.))/16.;
+    float bank=textureLod(footprint,plan,2.1).a;
+    float halo=textureLod(footprint,plan+.006*wave,3.25).a;
+    st=mix(st,vec2(uv.x,2.*horizon-uv.y),.85*smoothstep(.0,.47,bank));
     vec3 reflected=texture2D(reflection,st).rgb;
     vec3 deep=vec3(.008,.127,.21);
     vec3 colour=mix(deep,reflected,clamp(.94-1.46*angle,.32,.88));
-    colour+=vec3(.09,.16,.21)*(wave*.49+.45*smoothstep(.35,.8,wave));
+    colour+=vec3(.09,.16,.21)*(wave*.46+.42*smoothstep(.35,.8,wave));
+    // Catch narrow highlights from the sunset in the open channel.
+    float glint=exp(-abs(point.x/point.z-.12)*11.);
+    colour+=vec3(.83,.78,.71)*glint*smoothstep(.46,.79,ripples+.34*wave)*.62;
     float shadow=exp(-thickness(point)*2.5);
     colour*=.69+.31*shadow;
     // Light scattered from the submerged shelf dissolves into dark water.
@@ -115,6 +124,8 @@ const seaColour = `
     float dist=length(vec2(a.x*.47,(a.y+.15*a.x)*.83));
     float shelf=exp(-dist*dist*.48);
     colour+=vec3(.0,.38,.40)*shelf*(.63+.46*wave);
+    colour+=vec3(.0,.38,.45)*halo*(.86+.44*wave);
+    colour*=1.-.53*bank;
     gl_FragColor=vec4(colour,1.);
   }`;
 
@@ -183,6 +194,7 @@ export async function makeFjord(context: WebGL2RenderingContext) {
         grain,
         horizon,
         reflection: { value: mirror.texture },
+        footprint: { value: ice.footprint },
       },
     }),
   );
