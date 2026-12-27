@@ -10,6 +10,7 @@ import {
   WebGLRenderTarget,
 } from "three";
 import { createArch } from "./iceArch";
+import { bakeSun, sunShader } from "./sunlight";
 
 // Elevation and colour share a grid parameterized by distance and x / -z.
 // The mesh is denser near the camera, with a different silhouette on each shore.
@@ -67,12 +68,17 @@ const atmosphere = `
     float u=p.x-.23*p.y;
     float arc=h-.29-.16*sin(4.5*u-.38)-.038*sin(12.*u)-.004*sin(38.*u);
     float fold=cloud(vec2(.13*u,.12*h))+.24*cloud(vec2(.6*u,.016*h));
-    float glow=exp(-max(0.,arc)*9.-abs(min(0.,arc))*36.);
+    arc+=.026*fold;
+    float glow=exp(-max(0.,arc)*10.-abs(min(0.,arc))*27.);
     float ray=cloud(vec2(1.1*u,.07*h))+.45*cloud(vec2(3.1*u,.16*h));
     float wisp=abs(arc+.042+.048*sin(8.*u));
     glow+=.26*exp(-wisp*42.)*(.74+.59*fold);
     vec3 aurora=mix(vec3(.035,.65,.59),vec3(.33,.38,.9),smoothstep(.0,.17,arc));
-    sky+=aurora*glow*(.60+.49*fold+.36*ray)*smoothstep(-.28,.34,u);
+    sky+=aurora*glow*(.64+.48*fold+.43*ray)*smoothstep(-.28,.34,u);
+    vec2 grid=p*127.;
+    float star=fract(134.91*fract(dot(floor(grid),vec2(.21991,.35149))));
+    sky+=vec3(.57,.74,.91)*smoothstep(.981,1.,star)*smoothstep(.17,.45,h)
+      *(1.-smoothstep(.015,.178,length(fract(grid)-.5)));
     gl_FragColor=vec4(sky,1.);
   }`;
 
@@ -83,6 +89,7 @@ const seaVertex = `
     gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
   }`;
 const seaColour = `
+  ${sunShader}
   uniform sampler2D reflection;
   uniform highp sampler3D grain;
   uniform vec2 resolution;
@@ -98,9 +105,11 @@ const seaColour = `
     vec2 st=vec2(uv.x,2.*horizon-uv.y);
     st+=vec2(.042*swell(p*1.3),.73*wave)*angle*(angle+.082);
     vec3 reflected=texture2D(reflection,st).rgb;
-    vec3 deep=vec3(.016,.145,.22);
+    vec3 deep=vec3(.008,.127,.21);
     vec3 colour=mix(deep,reflected,clamp(.94-1.46*angle,.32,.88));
     colour+=vec3(.09,.16,.21)*(wave*.49+.45*smoothstep(.35,.8,wave));
+    float shadow=exp(-thickness(point)*2.5);
+    colour*=.69+.31*shadow;
     // Light scattered from the submerged shelf dissolves into dark water.
     vec2 a=point.xz-vec2(2.7,-12.);
     float dist=length(vec2(a.x*.47,(a.y+.15*a.x)*.83));
@@ -131,6 +140,7 @@ export async function makeFjord(context: WebGL2RenderingContext) {
     context,
     alpha: true,
   });
+  const shadow = bakeSun(renderer, ice.body, false);
   const scene = new Scene(),
     camera = new PerspectiveCamera(44, 1, 0.1, 95);
   const mirror = new WebGLRenderTarget(1, 1);
@@ -167,6 +177,7 @@ export async function makeFjord(context: WebGL2RenderingContext) {
       vertexShader: seaVertex,
       fragmentShader: seaColour,
       uniforms: {
+        ...shadow.uniforms,
         resolution,
         phase,
         grain,
@@ -177,11 +188,9 @@ export async function makeFjord(context: WebGL2RenderingContext) {
   );
   water.renderOrder = 1;
   scene.add(sky, land, water);
-  const { arch } = ice;
-  arch.scale.setScalar(3.48);
-  arch.position.set(2.73, 0, -12.1);
-  arch.rotation.y = 0.165;
-  scene.add(arch, ice.floes);
+  scene.add(ice.body);
+  Object.assign(ice.floes.material.uniforms, shadow.uniforms);
+  scene.add(ice.floes);
   renderer.debug.onShaderError = () => {
     throw new Error("Cannot render fjord");
   };
@@ -220,6 +229,7 @@ export async function makeFjord(context: WebGL2RenderingContext) {
       renderer.render(scene, camera);
     },
     dispose() {
+      shadow.dispose();
       ice.dispose();
       mirror.dispose();
       relief.dispose();

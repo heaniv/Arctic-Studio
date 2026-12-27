@@ -605,7 +605,7 @@ test("project cards keep their information and actions together in both language
   }
 });
 
-test("mobile fjord and glacier remain visible when WebGL is unavailable", async ({
+test("all mobile scenes retain their artwork when WebGL is unavailable", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -642,6 +642,22 @@ test("mobile fjord and glacier remain visible when WebGL is unavailable", async 
   await expect(image).toBeInViewport();
   await expect(image).toBeVisible();
   await expect(page.locator(".glacier canvas")).toHaveCSS("opacity", "0");
+  await page
+    .locator("footer")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await expect(page.locator(".cavern canvas")).toHaveAttribute(
+    "data-unavailable",
+    "true",
+  );
+  await expect(page.locator(".cavern canvas")).toHaveCSS("opacity", "0");
+  await page
+    .locator(".cave")
+    .evaluate((el) => (el as HTMLImageElement).decode());
+  await expect(page.locator(".cave")).toBeInViewport();
+  await expect(page.locator(".email a")).toHaveAttribute(
+    "href",
+    "mailto:" + email,
+  );
 });
 
 test("fjord moves with the mouse, keeps the CTA usable and skips 3D for reduced motion", async ({
@@ -702,4 +718,48 @@ test("the phone poster matches the first interactive frame", async ({
   const meanDifference =
     live.reduce((sum, c, i) => sum + Math.abs(c - still[i]), 0) / live.length;
   expect(meanDifference).toBeLessThan(6);
+});
+
+test("the project footer loads its own 3D ice, reacts to the pointer and returns to the original photo", async ({
+  page,
+}) => {
+  const issues: string[] = [];
+  page.on("pageerror", (err) => issues.push(err.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") issues.push(message.text());
+  });
+  await page.setViewportSize({ width: 1120, height: 740 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/ua/work/yachtjet");
+  const footer = page.locator("footer");
+  const canvas = footer.locator("canvas");
+  await expect(canvas).not.toHaveAttribute("data-ready", "true");
+  await footer.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await expect(canvas).toHaveAttribute("data-ready", "true", {
+    timeout: 30000,
+  });
+  await expect(canvas).toHaveCSS("opacity", "1");
+  const crop = { x: 694, y: 344, width: 304, height: 170 };
+  const still = await page.screenshot({ clip: crop });
+  await page.mouse.move(1050, 510);
+  await expect
+    .poll(async () => (await page.screenshot({ clip: crop })).equals(still), {
+      timeout: 15000,
+    })
+    .toBe(false);
+  await expect(footer.locator(".email a")).toHaveAttribute(
+    "href",
+    "mailto:" + email,
+  );
+  await expect(footer.locator(".social")).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/arcticwebworks/",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(canvas).not.toHaveAttribute("data-ready", "true");
+  await expect(canvas).toHaveCSS("opacity", "0");
+  await expect(footer.locator(".cave")).toHaveAttribute("src", "/cave.webp");
+  await footer.locator('a[href="#top"]').click();
+  await expect(page.locator("h1")).toBeInViewport();
+  expect(issues).toEqual([]);
 });

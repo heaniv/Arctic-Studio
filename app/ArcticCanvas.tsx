@@ -4,14 +4,20 @@ import { useEffect, useRef } from "react";
 
 type Model = Awaited<ReturnType<typeof import("./iceModel").makeGlacier>>;
 
-// Both scenes use the same event-driven lifecycle; no animation loop at rest.
-export function ArcticCanvas({ scene }: { scene: "fjord" | "glacier" }) {
+// The three scenes use the same event-driven lifecycle; no animation loop at rest.
+export function ArcticCanvas({
+  scene,
+}: {
+  scene: "fjord" | "glacier" | "cavern";
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
     const hero = scene === "fjord";
-    const section = canvas.closest<HTMLElement>("section")!;
-    const surface = hero ? section : canvas;
+    const inside = scene === "cavern";
+    const landscape = hero || inside;
+    const section = canvas.closest<HTMLElement>("section, footer")!;
+    const surface = landscape ? section : canvas;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const pointer = matchMedia("(hover: hover) and (pointer: fine)");
     const connection = (
@@ -55,8 +61,10 @@ export function ArcticCanvas({ scene }: { scene: "fjord" | "glacier" }) {
       const rect = section.getBoundingClientRect();
       const fraction = hero
         ? -rect.top / rect.height
-        : (innerHeight * 0.78 - rect.top) /
-          (innerHeight * 0.68 + Math.min(260, rect.height * 0.3));
+        : inside
+          ? (innerHeight - rect.top) / rect.height
+          : (innerHeight * 0.78 - rect.top) /
+            (innerHeight * 0.68 + Math.min(260, rect.height * 0.3));
       const progress = Math.min(1, Math.max(0, fraction));
       // Keep camera easing short even when a device renders very few frames.
       const elapsed = lastFrame ? time - lastFrame : 1000 / 60;
@@ -83,12 +91,12 @@ export function ArcticCanvas({ scene }: { scene: "fjord" | "glacier" }) {
       if (!model) return;
       const { clientWidth: w, clientHeight: h } = canvas;
       if (!w || !h) return;
-      const ratio = hero ? w / h : 1240 / 832;
+      const ratio = landscape ? w / h : 1240 / 832;
       const width = Math.min(w, h * ratio);
       // Bound the framebuffer on high-DPI screens, including tall phones.
       const pixels = Math.round(
         Math.min(
-          hero ? Math.min(1600, Math.sqrt(1250000 * ratio)) : 1100,
+          landscape ? Math.min(1600, Math.sqrt(1250000 * ratio)) : 1100,
           width * Math.min(devicePixelRatio, 1.75),
         ),
       );
@@ -117,9 +125,11 @@ export function ArcticCanvas({ scene }: { scene: "fjord" | "glacier" }) {
           fail();
           return;
         }
-        const create = hero
-          ? (await import("./fjord")).makeFjord
-          : (await import("./iceModel")).makeGlacier;
+        const create = inside
+          ? (await import("./cavern")).makeCavern
+          : hero
+            ? (await import("./fjord")).makeFjord
+            : (await import("./iceModel")).makeGlacier;
         if (stopped || !motion.matches || !active) return;
         const next = await create(gl);
         if (stopped || !motion.matches) {

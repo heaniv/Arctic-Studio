@@ -227,6 +227,8 @@ button:active,
 .scene,
 .scenery,
 .scene canvas,
+.cavern,
+.cavern canvas,
 .cave {
   position: absolute;
   inset: 0;
@@ -242,12 +244,14 @@ button:active,
 .scene {
   overflow: clip;
 }
-.scene canvas {
+.scene canvas,
+.cavern canvas {
   z-index: -1;
   opacity: 0;
   transition: opacity var(--move) var(--ease);
 }
-.scene canvas[data-ready] {
+.scene canvas[data-ready],
+.cavern canvas[data-ready] {
   opacity: 1;
 }
 /* Static, tiled grain stays behind the type and never moves with the ridge. */
@@ -766,18 +770,20 @@ footer {
     0 -1px var(--edge),
     0 -24px 44px -24px #0009;
 }
+.cavern {
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, #0004 27%, #000 59%);
+}
 .cave {
-  z-index: -2;
   object-fit: cover;
-  object-position: 68% 50%;
-  mask-image: linear-gradient(90deg, transparent 28%, #0009 75%, #000);
+  object-position: 78% center;
 }
 footer::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, #010817e6, transparent 37%);
+  background: linear-gradient(0deg, #010817ed, #01081775 13%, transparent 33%);
 }
 footer h2 {
   font-size: clamp(2.5rem, 6.2vw, 6rem);
@@ -815,12 +821,16 @@ footer h2 {
   font-size: 14px;
 }
 @media (max-width: 740px) {
-  .cave {
-    opacity: 0.45;
-    object-position: 65%;
-    mask-image: linear-gradient(90deg, transparent 4%, #0008 60%, #000);
+  footer {
+    --passage: clamp(256px, 70vw, 414px);
+  }
+  .cavern {
+    top: auto;
+    height: calc(var(--passage) + 188px);
+    mask-image: linear-gradient(transparent, #000 37%);
   }
   .foot {
+    margin-top: var(--passage);
     font-size: 13px;
   }
 }
@@ -1032,7 +1042,7 @@ footer h2 {
     transform: translateY(-6%) scale(1.14);
   }
   to {
-    transform: translateY(6%) scale(1.14);
+    transform: none;
   }
 }
 @keyframes cross-fjord {

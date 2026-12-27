@@ -92,6 +92,8 @@ Center content at 89% width up to 1480px. Keep each preview, title, summary and 
 
 Layer contour lines along the edges of the sky and navy sections. Keep the title clear. The portfolio overlaps the water on tall screens. Link the numbered process steps with a fine vertical rule. Pair the four steps with four sections of an unframed glacier. Let the title slip behind the ice only as the section exits. Use shadows for floating menus and overlapping device screenshots. Fade the edges of landscape images behind controls.
 
+In the footer, move from the wide fjord to a close view of blue ice. Follow the folds and veins of the original cave image. Keep the brightest edges to the right of the contact links on desktop and below them on phones.
+
 ## Shapes
 
 Clip images, demos and menus to the shared radius. Use pills for the main links and circles for copy and device controls.

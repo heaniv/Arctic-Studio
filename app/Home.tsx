@@ -20,14 +20,17 @@ export function Contact({ lang }: Props) {
   const t = translate(lang);
   return (
     <footer id="contact" tabIndex={-1}>
-      <img
-        className="cave"
-        src="/cave.webp"
-        width="1860"
-        height="846"
-        alt=""
-        loading="lazy"
-      />
+      <div className="cavern" aria-hidden="true">
+        <img
+          className="cave"
+          src="/cave.webp"
+          width="1860"
+          height="846"
+          alt=""
+          loading="lazy"
+        />
+        <ArcticCanvas scene="cavern" />
+      </div>
       <div className="wrap">
         <h2>
           {t("Tell us about", "Розкажіть нам")}
