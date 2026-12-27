@@ -376,7 +376,7 @@ test.describe("touchscreen", () => {
   });
 });
 
-test("the fjord follows scroll and the glacier opens without trapping scroll", async ({
+test("the glacier loads on approach, separates on scroll and restores its poster", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -385,6 +385,12 @@ test("the fjord follows scroll and the glacier opens without trapping scroll", a
   await page.evaluate(() => document.fonts.ready);
   const scene = page.locator(".scenery");
   const glacier = page.locator(".glacier img");
+  const canvas = page.locator(".glacier canvas");
+  await expect(canvas).not.toHaveAttribute("data-ready", "true");
+  const fjord = page.locator(".scene canvas");
+  await expect(fjord).toHaveAttribute("data-ready", "true", { timeout: 30000 });
+  await expect(fjord).toHaveCSS("opacity", "1");
+  await expect(canvas).not.toHaveAttribute("data-ready", "true");
   const scroll = (top: number) =>
     page.evaluate((top) => scrollTo({ top, behavior: "instant" }), top);
   const scale = () =>
@@ -394,24 +400,33 @@ test("the fjord follows scroll and the glacier opens without trapping scroll", a
   await scroll(0);
   await expect.poll(scale).toBeCloseTo(1, 3);
 
-  const ice = await glacier.boundingBox();
-  await scroll(ice!.y - 720 + ice!.height * 0.45);
-  await expect(glacier).toHaveCSS("clip-path", /^circle/);
+  const ice = await canvas.boundingBox();
+  await scroll(ice!.y - 310);
+  await expect(canvas).toHaveAttribute("data-ready", "true", {
+    timeout: 15000,
+  });
+  await expect(glacier).toBeHidden();
   const steps = page.locator(".steps");
   const start = await steps.evaluate(
     (el) => el.getBoundingClientRect().top + scrollY,
   );
   await scroll(start - 110);
-  await expect(glacier).toHaveCSS("clip-path", "none");
+  await expect(canvas).toHaveCSS("opacity", "1");
   const title = page.locator(".process h2");
   const before = await title.boundingBox();
+  const firstFrame = await canvas.screenshot();
   await scroll(start - 70);
   expect((await title.boundingBox())!.y).toBeCloseTo(before!.y, 0);
+  await expect
+    .poll(async () => (await canvas.screenshot()).equals(firstFrame))
+    .toBe(false);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await scroll(280);
   await expect(scene).toHaveCSS("transform", "none");
-  await expect(glacier).toHaveCSS("animation-name", "none");
+  await expect(fjord).not.toHaveAttribute("data-ready", "true");
+  await expect(canvas).not.toHaveAttribute("data-ready", "true");
+  await expect(glacier).toBeVisible();
 });
 
 test("next project preview supports hover and keyboard without moving the link", async ({
@@ -584,4 +599,74 @@ test("project cards keep their information and actions together in both language
     await cards.nth(3).locator(".pill").click();
     await expect(page).toHaveURL(new RegExp(root + "/work/forma$"));
   }
+});
+
+test("mobile fjord and glacier remain visible when WebGL is unavailable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: unknown[]
+    ) {
+      if (args[0] === "webgl2") {
+        this.dataset.unavailable = "true";
+        return null;
+      }
+      return Reflect.apply(get, this, args);
+    } as typeof get;
+  });
+  await page.goto("/");
+  await expect(page.locator(".scene canvas")).toHaveAttribute(
+    "data-unavailable",
+    "true",
+  );
+  await expect(page.locator(".scene canvas")).toHaveCSS("opacity", "0");
+  await expect(page.locator(".scenery")).toBeInViewport();
+  await page
+    .locator("#process")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await expect(page.locator(".glacier canvas")).toHaveAttribute(
+    "data-unavailable",
+    "true",
+  );
+  const image = page.locator(".glacier img");
+  await image.evaluate((el) => (el as HTMLImageElement).decode());
+  await expect(image).toBeInViewport();
+  await expect(image).toBeVisible();
+  await expect(page.locator(".glacier canvas")).toHaveCSS("opacity", "0");
+});
+
+test("fjord moves with the mouse, keeps the CTA usable and skips 3D for reduced motion", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (/(ridge-height.png|ridge.webp|glacier-sky.hdr)$/.test(r.url()))
+      requests.push(r.url());
+  });
+  await page.setViewportSize({ width: 1024, height: 690 });
+  await page.goto("/ua");
+  const fjord = page.locator(".scene canvas");
+  await expect(page.locator(".scenery")).toBeInViewport();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(fjord).toHaveCSS("opacity", "0");
+  expect(requests).toEqual([]);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(fjord).toHaveAttribute("data-ready", "true", { timeout: 30000 });
+  await expect(fjord).toHaveCSS("opacity", "1");
+  expect(requests.length).toBe(3);
+  const clip = { x: 610, y: 380, width: 260, height: 160 };
+  const before = await page.screenshot({ clip });
+  await page.mouse.move(900, 510);
+  await expect
+    .poll(async () => (await page.screenshot({ clip })).equals(before), {
+      timeout: 15000,
+    })
+    .toBe(false);
+  await page.locator(".actions .solid").click();
+  await expect(page).toHaveURL(/ua#work$/);
 });

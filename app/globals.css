@@ -225,6 +225,7 @@ button:active,
 }
 .scene,
 .scenery,
+.scene canvas,
 .cave {
   position: absolute;
   inset: 0;
@@ -242,6 +243,19 @@ button:active,
 }
 .scene {
   overflow: clip;
+}
+.scene canvas {
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 680ms var(--ease);
+}
+.scene canvas[data-ready] {
+  opacity: 1;
+}
+.scene:has(canvas[data-ready])::after {
+  background:
+    linear-gradient(180deg, #0312237d, #03122319 64%, #010b1a99),
+    radial-gradient(ellipse at 12% 39%, #031427a6, transparent 56%);
 }
 /* Static, tiled grain stays behind the type and never moves with the ridge. */
 .scene::before {
@@ -266,10 +280,11 @@ button:active,
 .intro {
   align-self: center;
   padding-top: calc(var(--header) * 0.68);
-  text-align: center;
+  text-align: left;
 }
 .intro h1 {
-  font-size: clamp(2.75rem, min(14.3vw, 16svh), 11rem);
+  font-size: clamp(2.6rem, min(14vw, 16.8svh), 11.6rem);
+  margin-left: -0.035em;
   font-weight: 550;
   line-height: 1.08;
   white-space: nowrap;
@@ -282,7 +297,7 @@ button:active,
   line-height: 1.46;
   letter-spacing: -0.022em;
   color: #e1f0ff;
-  margin: clamp(17px, 2.3svh, 26px) auto 0;
+  margin-top: clamp(17px, 2.3svh, 26px);
   text-wrap: balance;
 }
 .actions {
@@ -321,7 +336,6 @@ button:active,
     grid-template-rows: 60% 1fr;
   }
   .intro {
-    width: 93%;
     padding-top: 32px;
   }
   .intro p {
@@ -397,7 +411,8 @@ button:active,
     height: 100%;
     object-position: center 44%;
   }
-  .scene:after {
+  .scene:after,
+  .scene:has(canvas[data-ready])::after {
     background: linear-gradient(#021328aa, #02132855 65%, #020e1da6);
   }
 }
@@ -632,30 +647,48 @@ button:active,
 .steps p {
   margin-top: 12px;
 }
-.process,
+.process {
+  display: grid;
+  gap: 42px;
+}
 .process-view {
   display: grid;
-  gap: 36px;
+  gap: 12px;
+}
+.process-view h2 {
+  font-size: clamp(2.1rem, 4.65vw, 4.8rem);
 }
 .glacier {
-  background: var(--shelf);
-  box-shadow:
-    0 0 0 1px var(--edge),
-    var(--shadow);
-  overflow: clip;
-  border-radius: var(--radius);
+  width: min(100%, 560px);
+  aspect-ratio: 1240 / 832;
+  position: relative;
+  justify-self: center;
+  background: radial-gradient(ellipse at 48% 48%, #18537552, transparent 68%);
 }
-.glacier img {
+.glacier img,
+.glacier canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 92% 50%;
+  object-fit: contain;
+}
+.glacier canvas {
+  opacity: 0;
+  transition: opacity var(--move) var(--ease);
+}
+.glacier canvas[data-ready] {
+  opacity: 1;
+}
+.glacier:has(canvas[data-ready]) img {
+  visibility: hidden;
+  transition: visibility 0s var(--move);
 }
 .steps li {
   position: relative;
   display: flex;
   gap: clamp(14px, 2vw, 32px);
-  padding-bottom: 48px;
+  padding-bottom: clamp(48px, 6vw, 104px);
 }
 .steps li:not(:last-child)::before {
   content: "";
@@ -683,11 +716,6 @@ button:active,
   color: var(--sky);
   font-variant-numeric: tabular-nums;
 }
-@media (min-width: 641px) and (max-width: 959px) {
-  .glacier {
-    aspect-ratio: 2;
-  }
-}
 @media (min-width: 960px) {
   .split,
   .process {
@@ -705,7 +733,8 @@ button:active,
     max-width: 32ch;
   }
   .process {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: clamp(48px, 6vw, 104px);
   }
   .process-view {
     grid-template-rows: auto minmax(0, 1fr);
@@ -720,11 +749,8 @@ button:active,
     }
   }
   .glacier {
-    position: relative;
-  }
-  .glacier img {
-    position: absolute;
-    object-position: 91%;
+    width: 100%;
+    aspect-ratio: auto;
   }
 }
 
@@ -976,12 +1002,14 @@ footer h2 {
     transform: none;
   }
 }
-@keyframes open-ice {
-  from {
-    clip-path: circle(15% at 64% 32%);
+/* Let the ice pass in front only once the heading would leave the viewport. */
+@keyframes behind-ice {
+  55% {
+    opacity: 0.46;
   }
   to {
-    clip-path: circle(95% at 64% 32%);
+    transform: translateY(3.8em);
+    opacity: 0;
   }
 }
 @keyframes contour-drift {
@@ -1023,10 +1051,14 @@ footer h2 {
   }
   @supports (animation-timeline: view()) and
     (animation-range: exit 0% exit 100%) {
-    .glacier img {
-      animation: open-ice ease-in backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+    .process-view {
+      view-timeline-name: --process;
+      view-timeline-inset: var(--header) 0px;
+    }
+    .process-view h2 {
+      animation: behind-ice linear both;
+      animation-timeline: --process;
+      animation-range: exit 0% exit 36%;
     }
     .hero {
       view-timeline-name: --fjord;
@@ -1089,7 +1121,8 @@ footer h2 {
   .project:is(:hover, :focus-visible) .screens img + img {
     scale: 1.045;
   }
-  .actions .solid {
+  .actions .solid,
+  .live {
     translate: var(--dx, 0) var(--dy, 0);
   }
   .tile > * {

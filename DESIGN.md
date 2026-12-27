@@ -70,7 +70,7 @@ components:
 
 **The Lofoten fjord**
 
-The mountain mark and a single line of type identify the studio against open sky. The snowy ridgeline and its reflection frame the view across the water. Below the horizon, large website previews carry the color of each project.
+The mountain mark and a single line of type identify the studio against open sky. Keep the glacier to the right of the title and leave an open channel of water between the mountains. Use the original Lofoten photo while the 3D view loads and when motion is reduced. Below the horizon, large website previews carry the color of each project.
 
 - A clear horizon across both landscape and portrait crops
 - Published sites first, followed by a smaller grid of concepts
@@ -82,7 +82,7 @@ Ice blue marks links, selected controls and the main action. Use snow white for 
 
 ## Typography
 
-Use Manrope for the name, headings and wordmark. Keep the wordmark bold (700) beside the original mountain SVG. Use Inter for navigation, controls and prose. Balance the introduction within 25em and limit project summaries to 62ch.
+Use Manrope for the name, headings and wordmark. Keep the wordmark bold (700) beside the original mountain SVG. Use Inter for navigation, controls and prose. Align the single-line title, introduction and primary action with the left edge of the wordmark. Balance the introduction within 25em and limit project summaries to 62ch.
 
 ## Layout
 
@@ -90,7 +90,7 @@ Center content at 89% width up to 1480px. Keep each preview, title, summary and 
 
 ## Elevation & Depth
 
-Layer contour lines along the edges of the sky and navy sections. Keep the title clear. The portfolio overlaps the water on tall screens. Link the numbered process steps with a fine vertical rule. Use shadows for floating menus and overlapping device screenshots. Fade the edges of landscape images behind controls.
+Layer contour lines along the edges of the sky and navy sections. Keep the title clear. The portfolio overlaps the water on tall screens. Link the numbered process steps with a fine vertical rule. Pair the four steps with four sections of an unframed glacier. Let the title slip behind the ice only as the section exits. Use shadows for floating menus and overlapping device screenshots. Fade the edges of landscape images behind controls.
 
 ## Shapes
 

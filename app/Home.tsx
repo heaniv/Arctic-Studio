@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { projects, translate, email, type Project, type Props } from "./data";
 import { origin } from "./seo";
+import { ArcticCanvas } from "./ArcticCanvas";
 import { Showcase } from "./Showcase";
 
 const instagram = "https://www.instagram.com/arcticwebworks/";
@@ -175,30 +176,33 @@ export default function Home({ lang }: Props) {
               </a>
             </div>
           </div>
-          <picture className="scene">
-            <source
-              type="image/avif"
-              media="(max-aspect-ratio: 4/5)"
-              srcSet="/fjord-portrait.avif"
-              width="1080"
-              height="1796"
-            />
-            <source
-              media="(max-aspect-ratio: 4/5)"
-              srcSet="/fjord-portrait.webp"
-              width="1080"
-              height="1796"
-            />
-            <source type="image/avif" srcSet="/fjord.avif" />
-            <img
-              className="scenery"
-              src="/fjord.webp"
-              width="1920"
-              height="1277"
-              fetchPriority="high"
-              alt=""
-            />
-          </picture>
+          <div className="scene" aria-hidden="true">
+            <picture>
+              <source
+                type="image/avif"
+                media="(max-aspect-ratio: 4/5)"
+                srcSet="/fjord-portrait.avif"
+                width="1080"
+                height="1796"
+              />
+              <source
+                media="(max-aspect-ratio: 4/5)"
+                srcSet="/fjord-portrait.webp"
+                width="1080"
+                height="1796"
+              />
+              <source type="image/avif" srcSet="/fjord.avif" />
+              <img
+                className="scenery"
+                src="/fjord.webp"
+                width="1920"
+                height="1277"
+                fetchPriority="high"
+                alt=""
+              />
+            </picture>
+            <ArcticCanvas scene="fjord" />
+          </div>
           <div className="wrap rail">
             <a href="#work" className="explore pill secondary">
               <ArrowDown size={17} />
@@ -258,21 +262,16 @@ export default function Home({ lang }: Props) {
           <div className="wrap section process">
             <div className="process-view">
               <h2>{t("Our process", "Як ми працюємо")}</h2>
-              <picture className="glacier">
-                <source
-                  media="(max-width: 640px)"
-                  srcSet="/ice-mobile.avif"
-                  width="1000"
-                  height="846"
-                />
+              <div className="glacier" aria-hidden="true">
                 <img
-                  src="/ice.webp"
-                  width="1859"
-                  height="846"
+                  src="/glacier.webp"
+                  width="1240"
+                  height="832"
                   loading="lazy"
                   alt=""
                 />
-              </picture>
+                <ArcticCanvas scene="glacier" />
+              </div>
             </div>
             <ol className="steps">
               {steps.map(([name, desc], i) => (

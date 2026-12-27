@@ -328,7 +328,9 @@ export function Reveals() {
       dispose.forEach((cleanup) => cleanup());
       dispose = media.matches
         ? Array.from(
-            document.querySelectorAll<HTMLElement>(".actions .solid, .tile"),
+            document.querySelectorAll<HTMLElement>(
+              ".actions .solid, .live, .tile",
+            ),
             trackPointer,
           )
         : [];
