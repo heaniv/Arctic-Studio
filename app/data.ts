@@ -29,7 +29,7 @@ export function projectLabel(p: Project, lang: Locale) {
     case "concept":
       return t("Concept", "Концепт");
     case "featured":
-      return t("Featured", "Головний проєкт");
+      return t("Portfolio demo", "Демо для портфоліо");
     case "website":
       return t("Website", "Сайт");
   }
@@ -40,26 +40,26 @@ export function projects(lang: Locale): Project[] {
     {
       slug: "family-pizza-sushi",
       kind: "featured",
-      url: "https://family-pizza-sushi.vercel.app/",
-      stack: ["Node.js", "PostgreSQL", "Vercel Functions", "Telegram Bot API"],
+      url: "/menu-demo/index.html",
+      stack: ["HTML", "CSS", "JavaScript"],
       brief: t(
-        "One menu for the website and Telegram Mini App. Guests can track their orders via a tracking link.",
-        "Спільне меню для сайту й мінізастосунку в Telegram. Гості відстежують замовлення за посиланням.",
+        "Explore a fictional menu and try a cart that runs entirely in your browser.",
+        "Перегляньте вигадане меню та спробуйте кошик, який працює у вашому браузері.",
       ),
       desktop: "/family.webp",
       mobile: "/phone.webp",
       alt: t(
-        "Family Pizza Sushi storefront in Ukrainian with a menu link and shopping cart",
-        "Головна сторінка Family Pizza Sushi з переходом до меню й кошиком",
+        "Kolo & Rice demo menu and sample cart",
+        "Демонстраційне меню та пробний кошик «Коло & Рис»",
       ),
-      name: "Family Pizza Sushi",
+      name: "Коло & Рис",
       category: t(
-        "Restaurant · Online ordering",
-        "Ресторан · Онлайн-замовлення",
+        "Restaurant · Portfolio demo",
+        "Ресторан · Демо для портфоліо",
       ),
       desc: t(
-        "Customers order from the website or a Telegram Mini App. Both use the same menu and order database. Staff update delivery fees and order status in Telegram, and customers can follow each update through a tracking link.",
-        "Сайт і мінізастосунок у Telegram мають спільне меню та базу замовлень. Персонал вказує вартість доставки й оновлює статус у Telegram, а гості відстежують замовлення за посиланням.",
+        "Try adding dishes and clearing a sample cart. This fictional portfolio demo accepts no orders, payments or delivery details.",
+        "Додайте страви та очистьте пробний кошик. Це вигаданий проєкт для портфоліо. Демо не приймає замовлень, оплат чи даних для доставки.",
       ),
     },
     {

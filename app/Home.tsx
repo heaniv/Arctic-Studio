@@ -8,6 +8,10 @@ import {
   PanelsTopLeft,
   ShoppingBag,
   AppWindow,
+  Compass,
+  PenTool,
+  CodeXml,
+  PackageCheck,
 } from "lucide-react";
 import { projects, translate, email, type Project, type Props } from "./data";
 import { origin } from "./seo";
@@ -71,6 +75,32 @@ export function Contact({ lang }: Props) {
             {t("Opens in a new tab", "Відкриється в новій вкладці")}
           </span>
         </a>
+        <details className="privacy">
+          <summary>{t("Privacy", "Конфіденційність")}</summary>
+          <p>
+            {t(
+              "Arctic Studio is an independent portfolio operated in Ukraine. Vercel hosts the site and processes IP addresses, requested URLs, timestamps and browser information to deliver and protect it. Technical log retention depends on the hosting settings. The site uses no advertising trackers. Demo entries stay in page memory until cleared or reloaded.",
+              "Arctic Studio — приватне портфоліо розробника з України. Для роботи та захисту сайту хостинг Vercel обробляє IP-адреси, адреси запитаних сторінок, час і відомості про браузер. Строк зберігання технічних журналів залежить від налаштувань хостингу. Рекламних трекерів немає. Введені в демо дані залишаються в пам’яті сторінки до очищення або перезавантаження.",
+            )}
+          </p>
+          <p>
+            {t(
+              "If you contact me via Gmail or Instagram, I use your name, contact details, messages and attachments to reply and discuss your project. Google or Meta processes the conversation. These providers and Vercel may process data outside Ukraine. External websites apply their own policies.",
+              "Якщо ви пишете мені через Gmail чи Instagram, я використовую ваше ім’я, контакти, повідомлення та вкладення для відповіді й обговорення проєкту. Листування обробляє Google або Meta. Ці компанії та Vercel можуть обробляти дані за межами України. Зовнішні сайти мають власні правила.",
+            )}
+          </p>
+          <p>
+            {t(
+              "For information about your data, access, correction, deletion or objections, email ",
+              "Щоб дізнатися про свої дані, отримати доступ, виправити чи видалити їх або заперечити проти обробки, напишіть на ",
+            )}
+            <a href={"mailto:" + email}>{email}</a>.{" "}
+            {t(
+              "You can also contact the Ukrainian Parliament Commissioner for Human Rights or a court.",
+              "Ви також можете звернутися до Уповноваженого Верховної Ради України з прав людини або до суду.",
+            )}
+          </p>
+        </details>
         <div className="foot flex items-center justify-between">
           <a href={lang === "uk" ? "/ua" : "/"} className="brand">
             <img src="/mark.svg" width="36" height="30" alt="" />
@@ -127,6 +157,7 @@ export default function Home({ lang }: Props) {
   ] as const;
   const steps = [
     [
+      Compass,
       t("Discover", "Знайомство"),
       t(
         "We identify what visitors need to do and agree on the features your site needs.",
@@ -134,6 +165,7 @@ export default function Home({ lang }: Props) {
       ),
     ],
     [
+      PenTool,
       t("Design", "Дизайн"),
       t(
         "We map the steps from arrival to action, then review the layouts with you on mobile and desktop.",
@@ -141,6 +173,7 @@ export default function Home({ lang }: Props) {
       ),
     ],
     [
+      CodeXml,
       t("Develop", "Розробка"),
       t(
         "We build the interface, connect the services it needs and test what happens when a request fails.",
@@ -148,13 +181,14 @@ export default function Home({ lang }: Props) {
       ),
     ],
     [
+      PackageCheck,
       t("Handoff", "Передача проєкту"),
       t(
         "We test the main user flows, review the finished site with you and hand over the completed project.",
         "Перевіряємо основні сценарії роботи сайту, показуємо вам результат і передаємо готовий проєкт.",
       ),
     ],
-  ];
+  ] as const;
   return (
     <div id="top">
       <script
@@ -220,7 +254,7 @@ export default function Home({ lang }: Props) {
           <Contours name="shelf" />
           <div className="work-title">
             <h2>{t("Selected work", "Вибрані роботи")}</h2>
-            <p>{t("Published websites", "Опубліковані сайти")}</p>
+            <p>{t("Websites and demos", "Сайти й демо")}</p>
           </div>
           <div className="showreel">
             {sites.map((p) => (
@@ -279,13 +313,12 @@ export default function Home({ lang }: Props) {
               </div>
             </div>
             <ol className="steps">
-              {steps.map(([name, desc], i) => (
+              {steps.map(([Icon, name, desc], i) => (
                 <li key={name}>
+                  <Icon aria-hidden="true" />
+                  <h3>{name}</h3>
                   <span aria-hidden="true">0{i + 1}</span>
-                  <div>
-                    <h3>{name}</h3>
-                    <p>{desc}</p>
-                  </div>
+                  <p>{desc}</p>
                 </li>
               ))}
             </ol>
@@ -346,7 +379,9 @@ function ProjectCard({ project, lang }: Props & { project: Project }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          {t("View live website", "Відкрити сайт")}
+          {project.kind === "featured"
+            ? t("Open demo", "Відкрити демо")
+            : t("View live website", "Відкрити сайт")}
           <span className="sr-only">
             {" "}
             {project.name}

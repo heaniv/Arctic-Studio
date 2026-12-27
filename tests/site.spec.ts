@@ -94,7 +94,9 @@ test("website previews and live links", async ({ page }) => {
     if (p.kind === "concept") continue;
     await page.goto("/work/" + p.slug);
     await expect(
-      page.getByRole("link", { name: /Visit website/ }),
+      page.getByRole("link", {
+        name: p.kind === "featured" ? /Open demo/ : /Visit website/,
+      }),
     ).toHaveAttribute("href", p.url);
     const image = page.locator(".screens img");
     for (const [label, src] of [

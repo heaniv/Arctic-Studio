@@ -69,7 +69,9 @@ export function ProjectPage({ lang, slug }: Props & { slug: string }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t("Visit website", "Відкрити сайт")}
+              {p.kind === "featured"
+                ? t("Open demo", "Відкрити демо")
+                : t("Visit website", "Відкрити сайт")}
               <ArrowUpRight size={18} />
               <span className="sr-only">
                 {t("in a new tab", "у новій вкладці")}

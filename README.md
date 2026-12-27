@@ -29,16 +29,16 @@ To preview the production build manually, stop the development server and run `n
 
 ## Deploy to Vercel
 
-Use the [existing Arctic Studio project](https://vercel.com/hemakes1/arctic-studio) connected to `heaniv/Arctic-Studio`. Use the repository root, the Next.js preset, `npm ci`, `npm run build` and the default Next.js output (`.next`). Leave the output directory override empty. No custom environment variables, API keys or database are required. Vercel Web Analytics runs on Vercel builds using the platform's built-in environment variable.
+Use the [existing Arctic Studio project](https://vercel.com/hemakes1/arctic-studio) connected to `heaniv/Arctic-Studio`. Use the repository root, the Next.js preset, `npm ci`, `npm run build` and the default Next.js output (`.next`). Leave the output directory override empty. No custom environment variables, API keys or database are required. The portfolio preview omits Web Analytics.
 
-Review a branch preview before merging. Check direct loads and refreshes on `/ua`, `/work/yachtjet` and `/ua/work/simply-chocolate`. Verify the contact links, analytics requests, external sites, HTTPS and response headers. Pushing to `main` triggers a production deployment. The canonical origin in `app/seo.ts` is [www.arcticstudio.space](https://www.arcticstudio.space/). Check the domain and redirects before changing that value. The sitemap and language alternates use the same origin.
+Review a branch preview before merging. Check direct loads and refreshes on `/ua`, `/work/yachtjet` and `/ua/work/simply-chocolate`. Verify the contact links, privacy notices, external sites, HTTPS and response headers. Pushing to `main` triggers a production deployment. The canonical origin in `app/seo.ts` is [www.arcticstudio.space](https://www.arcticstudio.space/). Check the domain and redirects before changing that value. The sitemap and language alternates use the same origin.
 
 `next.config.ts` sets production headers. The policy allows inline Next.js bootstrap scripts for static rendering and blocks inline event handlers, framing and third-party scripts. Retest the policy if adding integrations. Never store private keys in client code.
 
 ## Updating the site
 
 - Edit the email address, navigation, live URLs and bilingual project descriptions in `app/data.ts`. Edit the introduction, services and process in `app/Home.tsx`.
-- Published projects link to [Family Pizza Sushi](https://family-pizza-sushi.vercel.app/), [Simply Chocolate](https://simplychocolate.vercel.app/) and [YachtJet](https://yachtjetportfolio.vercel.app/). Their previews use existing desktop and mobile screenshots. Family Pizza Sushi retains the restaurant's original Ukrainian copy.
+- Коло & Рис is a fictional demo. Sync public/menu-demo/ from the restaurant project’s portfolio/ directory and regenerate the two screenshots together. Simply Chocolate and YachtJet link to external websites.
 - Simply Chocolate has its [own Vercel project](https://vercel.com/hemakes1/simplychocolate) linked to `heaniv/simplychocolate`. Its static `index.html`, CSS and images are served from the repository root with the Other preset and no build command. Redeploy that project from its verified main branch. [GitHub Pages](https://heaniv.github.io/simplychocolate/) remains a fallback.
 - The six concept designs in `app/Showcase.tsx` use local component state. They never send orders, payments, bookings or other data. Keep the concept labels.
 - `public/mark.svg` is the studio logo. The hero uses four WebP frames rendered locally from the Three.js scene. The original Lofoten photos in `public/fjord*` are retained as source assets. [Artem Shuba, Lofoten, Norway](https://unsplash.com/photos/Z0YaTkx9pFk) published them under the [Unsplash License](https://unsplash.com/license). The footer uses the original `public/cave.webp` as both a texture and a still image.

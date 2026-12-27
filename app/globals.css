@@ -639,8 +639,7 @@ button:active,
   align-self: flex-start;
   stroke-width: 1.4;
 }
-.service p,
-.steps p {
+.service p {
   margin-top: 12px;
 }
 .process {
@@ -680,37 +679,69 @@ button:active,
   visibility: hidden;
   transition: visibility 0s var(--move);
 }
-.steps li {
-  position: relative;
-  display: flex;
-  gap: clamp(14px, 2vw, 32px);
-  padding-bottom: clamp(48px, 6vw, 104px);
+.steps {
+  display: grid;
+  gap: clamp(16px, 1.5vw, 24px);
+  container-type: inline-size;
 }
-.steps li:not(:last-child)::before {
+.steps li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-content: start;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(20px, 2vw, 32px);
+  background: linear-gradient(115deg, #0d2942, var(--shelf) 62%);
+  border: 1px solid var(--edge);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--lift);
+}
+.steps li::before {
   content: "";
   position: absolute;
-  left: 19px;
-  top: 40px;
-  bottom: 0;
-  width: 1px;
-  background: var(--edge);
+  inset: 0 0 auto auto;
+  width: 160px;
+  height: 110px;
+  z-index: -1;
+  background: url("/contours.svg") -36px -42px / 230px auto no-repeat;
+  scale: -1 1;
+  mask-image: radial-gradient(ellipse at top left, #0003, transparent 72%);
 }
-.steps li:last-child {
-  padding-bottom: 0;
+.steps svg {
+  width: clamp(26px, 2.3vw, 36px);
+  height: auto;
+  color: var(--sky);
+  stroke-width: 1.5;
+}
+.steps h3 {
+  font-size: clamp(1.3rem, 1.85vw, 2rem);
+  overflow-wrap: anywhere;
 }
 .steps span {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  background: var(--shelf);
-  border: 1px solid var(--edge);
-  box-shadow: var(--lift);
-  border-radius: 50%;
+  font-weight: 500;
   font-size: 14px;
   color: var(--sky);
+  letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
+}
+.steps p {
+  grid-column: 1 / -1;
+}
+@media (720px <= width < 960px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (width < 340px) {
+  .steps li {
+    gap: 12px;
+  }
+  .steps h3 {
+    font-size: 1.125rem;
+  }
 }
 @media (min-width: 960px) {
   .split,
@@ -803,6 +834,22 @@ footer h2 {
 .social {
   font-size: 15px;
   margin-top: 30px;
+}
+.privacy {
+  margin-top: 24px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.privacy summary, .privacy a {
+  color: var(--sky);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.privacy p {
+  background: var(--bg);
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
 }
 .foot {
   padding: 32px 0;
