@@ -53,7 +53,11 @@ components:
     height: "44px"
     padding: "0 19px"
   live-link:
-    textColor: "{colors.sky}"
+    backgroundColor: "{colors.sky}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "46px"
+    padding: "0 22px"
   copy-email:
     textColor: "{colors.sky}"
     rounded: "{rounded.circle}"
@@ -74,7 +78,7 @@ The mountain mark and a single line of type identify the studio against open sky
 
 ## Colors
 
-Ice blue marks links, selected controls and the main action. Use snow white for headings and muted blue for supporting copy against deep ocean blue. The pale mist background signals the services section, where text switches to dark blue.
+Ice blue marks links, selected controls and the main action. Use snow white for headings and muted blue for supporting copy against deep ocean blue. Use a slightly lighter navy (#091e32) for services with ice-blue icons.
 
 ## Typography
 
@@ -95,9 +99,9 @@ Clip images, demos and menus to the shared radius. Use pills for the main links 
 ## Components
 
 - Keep the language switcher visible when navigation collapses at 850px. The sticky header gains a solid background on scroll.
-- Point the filled work link down the page and the outlined contact link up and right. Both turn white on hover.
-- Link each preview and caption to its project page. Give published sites a separate underlined link to the live website.
-- Keep the email address clickable beside its copy button. Show copy feedback below the button.
+- Keep the main work action ice blue. Use dark glass on the desktop contact link and both links over the water. Move the two reflections inside the edges on hover, focus or press. Respect reduced motion.
+- Link each preview and caption to its project page. Give published sites a separate filled button linking to the live website.
+- Use dark secondary buttons for email, Instagram and return links. Keep the copy button separate from the email address. Show copy feedback below the button.
 
 ## Do's and Don'ts
 

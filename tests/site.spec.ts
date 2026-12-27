@@ -442,3 +442,53 @@ test("next project preview supports hover and keyboard without moving the link",
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".peek")).toBeHidden();
 });
+
+test("action links keep their targets and glass responds to keyboard and motion settings", async ({
+  page,
+}) => {
+  for (const path of ["/", "/ua"]) {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const buttons = page.locator(
+      ".actions a, .rail a, .live, .email a, .social, .foot a[href='#top']",
+    );
+    await expect(buttons).toHaveCount(9);
+    const small = await buttons.evaluateAll((links) =>
+      links
+        .filter((link) => {
+          const box = link.getBoundingClientRect();
+          return box.height < 44 || box.left < 0 || box.right > innerWidth;
+        })
+        .map((link) => link.className),
+    );
+    expect(small).toEqual([]);
+    const explore = await page.locator(".explore").boundingBox();
+    const contact = await page.locator(".rail-contact").boundingBox();
+    expect(explore!.y).toBe(contact!.y);
+    expect(explore!.x + explore!.width).toBeLessThan(contact!.x);
+  }
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const button = page.locator(".rail-contact");
+  const reflection = () =>
+    button.evaluate((el) => getComputedStyle(el, "::before").transform);
+  const rest = await reflection();
+  await page.locator(".explore").focus();
+  await page.keyboard.press("Tab");
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS("outline-style", "solid");
+  await expect.poll(reflection).not.toBe(rest);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() =>
+      button.evaluate(
+        (el) => getComputedStyle(el, "::before").transitionDuration,
+      ),
+    )
+    .toBe("0s");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/ua#contact$/);
+  await expect(page.locator(".email a")).toBeInViewport();
+});

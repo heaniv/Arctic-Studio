@@ -40,13 +40,13 @@ export function Contact({ lang }: Props) {
           {t("your project.", "про проєкт.")}
         </h2>
         <div className="email flex items-center">
-          <a href={"mailto:" + email}>
+          <a className="pill secondary" href={"mailto:" + email}>
             {email} <ArrowUpRight />
           </a>
           <CopyEmail lang={lang} />
         </div>
         <a
-          className="social"
+          className="social pill secondary"
           href={instagram}
           target="_blank"
           rel="noopener noreferrer"
@@ -77,7 +77,7 @@ export function Contact({ lang }: Props) {
             <img src="/mark.svg" width="36" height="30" alt="" />
             Arctic Studio
           </a>
-          <a href="#top">
+          <a className="pill secondary" href="#top">
             {t("Back to top", "Нагору")} <ArrowUp size={16} />
           </a>
         </div>
@@ -176,7 +176,7 @@ export default function Home({ lang }: Props) {
               )}
             </p>
             <div className="actions">
-              <a className="pill solid" href="#work">
+              <a className="pill solid liquid" href="#work">
                 {t("View our work", "Наші роботи")} <ArrowDownRight size={19} />
               </a>
             </div>
@@ -206,13 +206,11 @@ export default function Home({ lang }: Props) {
             />
           </picture>
           <div className="wrap rail">
-            <a href="#work" className="explore">
-              <span>
-                <ArrowDown size={17} />
-              </span>
+            <a href="#work" className="explore pill liquid">
+              <ArrowDown size={17} />
               {t("Scroll to explore", "Гортайте далі")}
             </a>
-            <a className="rail-contact" href="#contact">
+            <a className="rail-contact pill liquid" href="#contact">
               {t("Start a project", "Обговорити проєкт")}{" "}
               <ArrowUpRight size={17} />
             </a>
@@ -235,7 +233,7 @@ export default function Home({ lang }: Props) {
                     ))}
                   </ul>
                   <a
-                    className="live"
+                    className="live pill solid"
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"

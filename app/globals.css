@@ -83,11 +83,6 @@ a {
     translate var(--move) var(--spring);
 }
 .pill,
-.live,
-.back,
-.social,
-.rail a,
-.email a,
 .foot a,
 .brand,
 .language {
@@ -116,10 +111,65 @@ a {
   font-size: 14px;
   padding-inline: 19px;
   gap: 14px;
-  border: 1px solid #d9f1ffa6;
+}
+.secondary {
+  height: 44px;
+  padding-inline: 17px;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--sky);
+  background: #102b42;
+  border: 1px solid #a4e4ff52;
+}
+/* Two curved reflections slide under the label, inside the glass edge. */
+.liquid {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #cceeff78;
+  background-color: #08243cbf;
+  background-image: linear-gradient(
+    165deg,
+    #ddf7ff26,
+    transparent 53%,
+    #83d6ff14
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffff57,
+    inset 0 -2px 3px #8cdcff24,
+    0 4px 14px #01152529;
+  backdrop-filter: blur(10px);
+}
+.liquid.solid {
+  background-color: var(--sky);
+  border-color: #d3f6ff;
+  box-shadow:
+    inset 0 2px 3px #ffffffba,
+    inset 0 -3px 5px #429ed657,
+    0 5px 16px #01152538;
+  backdrop-filter: none;
+}
+.liquid::before,
+.liquid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 130%;
+  height: 220%;
+  border-radius: 50%;
+  background: linear-gradient(#d5faff47, transparent 54%);
+  transform: translate(var(--wave, -28%), 61%) rotate(9deg);
+  transition: transform var(--entry) var(--ease);
+}
+.liquid::after {
+  background: linear-gradient(transparent 62%, #ffffff38);
+  transform: translate(calc(-1 * var(--wave, -28%)), -62%) rotate(8deg);
+}
+.liquid:is(:focus-visible, :active) {
+  --wave: 28%;
 }
 .case-arrow,
-.explore span,
 .copy,
 .switch button {
   width: 44px;
@@ -136,19 +186,13 @@ a {
     scale var(--move) var(--spring);
 }
 .pill svg,
-.rail svg,
 .case-arrow svg,
-.live svg,
-.back svg,
-.next > svg,
-.foot svg {
+.next > svg {
   transition: transform var(--move) var(--ease);
 }
 button:active,
 .pill:active,
-.live:active,
-.project:active .case-arrow,
-.explore:active span {
+.project:active .case-arrow {
   scale: 0.97;
   transition-duration: var(--press);
 }
@@ -232,18 +276,14 @@ button:active,
   justify-content: space-between;
   align-self: end;
   padding-bottom: clamp(18px, 4svh, 54px);
+  gap: 10px;
+  flex-wrap: wrap;
 }
 .rail a {
   font-size: 14px;
-  font-weight: 500;
-  gap: 14px;
-}
-.rail .rail-contact {
-  gap: 8px;
-}
-.explore span {
-  width: 39px;
-  height: 39px;
+  gap: 10px;
+  height: 46px;
+  padding-inline: 18px;
 }
 @media (min-width: 851px) {
   :root {
@@ -272,14 +312,18 @@ button:active,
   }
   .rail a {
     font-size: 12px;
-    gap: 9px;
+    gap: 5px;
+    padding-inline: clamp(9px, 3.5vw, 18px);
+    height: 44px;
   }
-  .rail .rail-contact {
-    gap: 4px;
+}
+@media (max-width: 360px) {
+  .rail {
+    width: 94%;
+    gap: 6px;
   }
-  .explore span {
-    width: 32px;
-    height: 32px;
+  .rail a {
+    padding-inline: 8px;
   }
 }
 @media (max-width: 580px) and (max-height: 640px) {
@@ -420,10 +464,7 @@ button:active,
   color: #e4f3ff;
 }
 .live {
-  font-size: 15px;
-  color: var(--sky);
-  font-weight: 550;
-  border-bottom: 1px solid #a4e4ff73;
+  height: 46px;
 }
 .concepts {
   padding-top: clamp(48px, 6vw, 96px);
@@ -489,12 +530,8 @@ button:active,
   }
 }
 
-/* The light services spread separates the work from the process. */
 #services {
-  background: var(--mist);
-  color: #071e32;
-  --muted: #324e63;
-  --rule: #7396a572;
+  background: #091e32;
 }
 .split {
   display: grid;
@@ -515,7 +552,7 @@ button:active,
   margin-top: 32px;
 }
 .service svg {
-  color: #1f5975;
+  color: var(--sky);
   width: clamp(24px, 2.5vw, 42px);
   height: auto;
   flex-shrink: 0;
@@ -627,8 +664,12 @@ footer h2 {
 .email {
   gap: clamp(10px, 1.55vw, 24px);
   color: var(--sky);
+}
+.email a {
+  font-size: clamp(16px, 1.65vw, 26px);
+  height: clamp(46px, 4.5vw, 64px);
+  padding-inline: clamp(12px, 1.7vw, 26px);
   letter-spacing: -0.03em;
-  font-size: clamp(17px, 2.25vw, 40px);
 }
 .copy {
   position: relative;
@@ -697,10 +738,6 @@ footer h2 {
 .case {
   padding-block: calc(var(--header) + clamp(24px, 4.6vw, 80px)) var(--section);
 }
-.back {
-  font-size: 14px;
-  color: var(--sky);
-}
 .caseTitle {
   display: grid;
   gap: 24px;
@@ -757,8 +794,10 @@ footer h2 {
   align-items: center;
   gap: 16px;
   margin-top: 52px;
-  padding-top: 32px;
-  border-top: 1px solid var(--rule);
+  padding: clamp(16px, 2.6vw, 40px);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background-color: #091e32;
 }
 .next > strong {
   font-size: clamp(22px, 3vw, 50px);
@@ -890,24 +929,24 @@ footer h2 {
 @media (hover: hover) and (pointer: fine) {
   .mast nav a:hover,
   .language:hover,
-  .rail a:hover,
-  .foot a:hover,
-  .next:hover,
-  .back:hover,
-  .social:hover {
+  .foot .brand:hover,
+  .next:hover {
     color: var(--sky);
   }
-  .email a:hover,
-  .live:hover {
-    color: white;
-    border-color: currentColor;
+  .next:hover,
+  .secondary:hover {
+    background-color: #16374f;
+    border-color: var(--sky);
   }
-  .pill:hover,
+  .liquid:hover {
+    --wave: 28%;
+    border-color: #daf6ff;
+  }
+  .solid:hover,
   .project:hover .case-arrow,
-  .explore:hover span,
   .copy:hover,
   .switch button:hover {
-    background: var(--text);
+    background-color: var(--text);
     color: #04182a;
     border-color: var(--text);
   }
@@ -938,10 +977,8 @@ footer h2 {
   .tile:hover::after {
     opacity: 1;
   }
-  .pill:hover svg,
-  .live:hover svg,
-  .project:hover .case-arrow svg,
-  .rail-contact:hover svg {
+  :is(.talk, .solid, .rail-contact):hover svg,
+  .project:hover .case-arrow svg {
     transform: translate(2px, -2px);
   }
   .actions .solid:hover svg {
