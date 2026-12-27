@@ -108,22 +108,26 @@
 }
 @media (min-width: 851px) {
   .mast nav a {
+    position: relative;
     padding: 12px 0;
   }
-  .mast nav::after {
+  .mast nav a::after {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline: 0;
     bottom: 4px;
-    width: min(var(--line-width, 0px), 100%);
     height: 2px;
-    background: var(--sky);
-    opacity: var(--line-opacity, 0);
-    transform: translateX(var(--line-x, 0px));
-    transition:
-      transform var(--move) var(--spring),
-      width var(--hover),
-      opacity var(--hover);
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--hover);
+  }
+  .mast nav a[aria-current]::after,
+  .mast nav a:focus-visible::after {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .mast nav a:hover::after { opacity: 1; }
   }
 }
 
