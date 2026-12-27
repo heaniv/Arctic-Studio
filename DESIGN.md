@@ -90,7 +90,7 @@ Center content at 89% width up to 1480px. At 960px and wider, alternate publishe
 
 ## Elevation & Depth
 
-Separate sections with space and fine rules. Use shadows for floating menus and overlapping device screenshots. Fade the edges of landscape images behind controls.
+Layer contour lines along the edges of the sky and navy sections. Keep the title clear. The portfolio overlaps the water on tall screens. Link the numbered process steps with a fine vertical rule. Use shadows for floating menus and overlapping device screenshots. Fade the edges of landscape images behind controls.
 
 ## Shapes
 
@@ -99,7 +99,7 @@ Clip images, demos and menus to the shared radius. Use pills for the main links 
 ## Components
 
 - Keep the language switcher visible when navigation collapses at 850px. The sticky header gains a solid background on scroll.
-- Keep the main work action ice blue. Use dark glass on the desktop contact link and both links over the water. Move the two reflections inside the edges on hover, focus or press. Respect reduced motion.
+- Keep the main work action ice blue. Use matte navy on the desktop contact link and both actions over water. A two-pixel lower edge compresses on press.
 - Link each preview and caption to its project page. Give published sites a separate filled button linking to the live website.
 - Use dark secondary buttons for email, Instagram and return links. Keep the copy button separate from the email address. Show copy feedback below the button.
 

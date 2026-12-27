@@ -221,7 +221,7 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
             </div>
           )}
           <a
-            className="pill talk liquid"
+            className="pill secondary talk"
             href={root + "#contact"}
             onClick={() => set("")}
           >

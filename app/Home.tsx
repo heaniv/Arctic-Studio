@@ -166,7 +166,7 @@ export default function Home({ lang }: Props) {
       />
       <Header lang={lang} />
       <main id="main">
-        <section className="hero">
+        <section className="hero terrain">
           <div className="wrap intro">
             <h1 lang="en">Arctic Studio</h1>
             <p>
@@ -176,7 +176,7 @@ export default function Home({ lang }: Props) {
               )}
             </p>
             <div className="actions">
-              <a className="pill solid liquid" href="#work">
+              <a className="pill solid" href="#work">
                 {t("View our work", "Наші роботи")} <ArrowDownRight size={19} />
               </a>
             </div>
@@ -206,17 +206,17 @@ export default function Home({ lang }: Props) {
             />
           </picture>
           <div className="wrap rail">
-            <a href="#work" className="explore pill liquid">
+            <a href="#work" className="explore pill secondary">
               <ArrowDown size={17} />
               {t("Scroll to explore", "Гортайте далі")}
             </a>
-            <a className="rail-contact pill liquid" href="#contact">
+            <a className="rail-contact pill secondary" href="#contact">
               {t("Start a project", "Обговорити проєкт")}{" "}
               <ArrowUpRight size={17} />
             </a>
           </div>
         </section>
-        <section id="work" tabIndex={-1} className="wrap section">
+        <section id="work" tabIndex={-1} className="section">
           <div className="work-title">
             <h2>{t("Selected work", "Вибрані роботи")}</h2>
             <p>{t("Published websites", "Опубліковані сайти")}</p>
@@ -259,7 +259,7 @@ export default function Home({ lang }: Props) {
             ))}
           </div>
         </section>
-        <section id="services" tabIndex={-1}>
+        <section id="services" className="terrain" tabIndex={-1}>
           <div className="wrap section split">
             <div>
               <h2>{t("Services", "Послуги")}</h2>

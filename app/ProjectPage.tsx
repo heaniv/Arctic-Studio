@@ -37,7 +37,7 @@ export function ProjectPage({ lang, slug }: Props & { slug: string }) {
   return (
     <div id="top">
       <Header lang={lang} slug={slug} />
-      <main id="main" className="case wrap">
+      <main id="main" className="case wrap terrain">
         <a className="back pill secondary" href={t("/#work", "/ua#work")}>
           <ArrowLeft size={18} />
           {t("All work", "Усі роботи")}

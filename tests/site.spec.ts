@@ -443,7 +443,7 @@ test("next project preview supports hover and keyboard without moving the link",
   await expect(page.locator(".peek")).toBeHidden();
 });
 
-test("action links keep their targets and glass responds to keyboard and motion settings", async ({
+test("matte actions retain their touch targets and keyboard focus", async ({
   page,
 }) => {
   for (const path of ["/", "/ua"]) {
@@ -472,23 +472,45 @@ test("action links keep their targets and glass responds to keyboard and motion 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const button = page.locator(".rail-contact");
-  const reflection = () =>
-    button.evaluate((el) => getComputedStyle(el, "::before").transform);
-  const rest = await reflection();
+  for (const link of await page.locator(".pill").all()) {
+    await expect(link).toHaveCSS("background-image", "none");
+    await expect(link).toHaveCSS("backdrop-filter", "none");
+    await expect(link).not.toHaveCSS("box-shadow", "none");
+  }
   await page.locator(".explore").focus();
   await page.keyboard.press("Tab");
   await expect(button).toBeFocused();
   await expect(button).toHaveCSS("outline-style", "solid");
-  await expect.poll(reflection).not.toBe(rest);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect
-    .poll(() =>
-      button.evaluate(
-        (el) => getComputedStyle(el, "::before").transitionDuration,
-      ),
-    )
-    .toBe("0s");
+  await expect(button).toHaveCSS("transition-duration", "0s");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/ua#contact$/);
   await expect(page.locator(".email a")).toBeInViewport();
+});
+
+test("the foreground and background scroll independently with a static fallback", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const contour = () =>
+    page
+      .locator(".hero")
+      .evaluate((el) => getComputedStyle(el, "::before").transform);
+  const phone = page.locator(".published .screens img + img").first();
+  await expect.poll(contour).toBe("none");
+  await expect(phone).toHaveCSS("translate", "none");
+  await expect(page.locator(".cave")).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.evaluate(() => scrollTo({ top: 250, behavior: "instant" }));
+  await expect.poll(contour).not.toBe("none");
+  await expect(phone).toHaveCSS("animation-name", "device-drift");
+  const before = await phone.evaluate((el) => getComputedStyle(el).translate);
+  await phone.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await expect
+    .poll(() => phone.evaluate((el) => getComputedStyle(el).translate))
+    .not.toBe(before);
+  await expect(page.locator(".cave")).toHaveCSS("animation-name", "cave-drift");
 });

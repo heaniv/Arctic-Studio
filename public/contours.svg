@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 640" fill="none" stroke="#abdfff">
+  <defs>
+    <!-- Elevation lines around an irregular headland, cropped at the coast. -->
+    <path id="ridge" vector-effect="non-scaling-stroke" d="M296 -90 Q263 18 372 82 T457 209 C425 281 568 287 583 357 S527 466 447 438 C375 412 351 452 325 499 C266 608 223 531 145 581 Q47 646 -73 546"/>
+    <g id="slope">
+      <use xlink:href="#ridge"/>
+      <use xlink:href="#ridge" transform="translate(-12 -9) rotate(-.6 260 360)"/>
+      <use xlink:href="#ridge" transform="translate(-24 -19) rotate(-1.1 260 360)"/>
+      <use xlink:href="#ridge" transform="translate(-37 -31) rotate(-1.4 260 360)"/>
+      <use xlink:href="#ridge" transform="translate(-51 -45) rotate(-1.6 260 360)"/>
+    </g>
+  </defs>
+  <use xlink:href="#slope"/>
+  <use xlink:href="#slope" transform="translate(-67 -59) rotate(-2 260 360)"/>
+  <use xlink:href="#slope" transform="translate(-147 -128) rotate(-4 260 360)"/>
+  <use xlink:href="#slope" transform="translate(-241 -205) rotate(-6 260 360)"/>
+  <use xlink:href="#slope" transform="translate(-346 -294) rotate(-8 260 360)"/>
+  <use xlink:href="#slope" transform="translate(-451 -390) rotate(-10 260 360)"/>
+</svg>

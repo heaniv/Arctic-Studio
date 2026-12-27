@@ -5,7 +5,9 @@
 .demo {
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 0 0 1px #ffffff1c;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--shadow);
 }
 .demo.mobile {
   max-width: 390px;
@@ -30,12 +32,13 @@
   position: absolute;
   bottom: 9%;
   right: 4%;
-  width: 21%;
+  width: 23%;
+  transition: scale var(--move) var(--ease);
   border: 0.35cqw solid black;
   border-radius: 2cqw;
   box-shadow:
     0 0 0 0.12cqw #ddd,
-    0 2cqw 4cqw #0007;
+    -1cqw 2cqw 4cqw #0008;
 }
 @media (max-width: 760px) {
   .demo.auto {
