@@ -3,6 +3,7 @@
 @import "@fontsource-variable/manrope";
 @import "./showcase.css";
 @import "./navigation.css";
+@import "./weather.css";
 
 :root {
   --bg: #041120;
@@ -174,7 +175,7 @@ button:active,
   position: relative;
   isolation: isolate;
 }
-.terrain::before,
+.hero::before,
 .hero::after {
   content: "";
   position: absolute;
@@ -198,13 +199,6 @@ button:active,
 .hero::after {
   height: 64%;
   mask-image: radial-gradient(ellipse at 0% 40%, #000, transparent 80%);
-}
-.case.terrain::before {
-  width: 52%;
-  height: min(100%, 720px);
-  opacity: 0.07;
-  inset: 0 0 auto auto;
-  scale: -1 1;
 }
 
 #main {
@@ -607,10 +601,6 @@ button:active,
     inset 0 1px var(--edge),
     inset 0 -1px var(--edge),
     var(--shadow);
-}
-#services::before {
-  scale: 1 -1;
-  opacity: 0.12;
 }
 .split > div:last-child {
   background: var(--bg);
@@ -1051,6 +1041,10 @@ footer h2 {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .hero::before,
+  .hero::after {
+    animation: var(--wind, none);
+  }
   .intro > *,
   .caseTitle {
     animation: settle var(--entry) var(--ease) backwards;
@@ -1078,9 +1072,13 @@ footer h2 {
     }
     .hero::before,
     .hero::after {
-      animation: contour-drift linear both;
-      animation-timeline: --fjord;
-      animation-range: exit 0% exit 100%;
+      animation:
+        var(--wind, none),
+        contour-drift linear both;
+      animation-timeline: auto, --fjord;
+      animation-range:
+        normal,
+        exit 0% exit 100%;
     }
     .published .tile {
       view-timeline-name: --preview;

@@ -404,6 +404,8 @@ test("the glacier loads on approach, separates on scroll and restores its poster
   await scroll(0);
   await expect.poll(scale).toBeCloseTo(1, 3);
 
+  // Snow would change the screenshot even if the glacier stopped moving.
+  await page.locator(".weather-toggle").click();
   const ice = await canvas.boundingBox();
   await scroll(ice!.y - 310);
   await expect(canvas).toHaveAttribute("data-ready", "true", {
@@ -686,6 +688,7 @@ test("fjord moves with the mouse, keeps the CTA usable and skips 3D for reduced 
   await expect(fjord).toHaveCSS("opacity", "1");
   // A single relief map supplies both the arch and the snow-covered floes.
   expect(requests.sort()).toEqual(textures);
+  await page.locator(".weather-toggle").click();
   const clip = { x: 610, y: 380, width: 260, height: 160 };
   const before = await page.screenshot({ clip });
   await page.mouse.move(900, 510);
@@ -741,6 +744,7 @@ test("the project footer loads its own 3D ice, reacts to the pointer and returns
   const footer = page.locator("footer");
   const canvas = footer.locator("canvas");
   await expect(canvas).not.toHaveAttribute("data-ready", "true");
+  await page.locator(".weather-toggle").click();
   await footer.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await expect(canvas).toHaveAttribute("data-ready", "true", {
     timeout: 30000,

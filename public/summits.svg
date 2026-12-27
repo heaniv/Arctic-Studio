@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 48" fill="none">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#b9f4ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#55b5f3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="horizon">
+      <stop stop-color="#76c5f6" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#9adfff"/>
+      <stop offset=".57" stop-color="#defaff"/>
+      <stop offset="1" stop-color="#76c5f6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ice)" opacity=".42" d="M12 47L51 39L59 40L93 24L116 36L143 17L151 19L163 7L185 30L199 21L226 36L245 34L288 47Z"/>
+  <path fill="url(#ice)" d="M58 44L93 24L83 38L86 32ZM100 47L143 17L132 34L138 24L119 39L127 31ZM130 47L151 19L163 7L159 22L151 32L155 20L146 36L147 29ZM179 37L199 21L197 30L191 34L195 27ZM199 21L211 34L210 31L225 40Z"/>
+  <path stroke="url(#horizon)" d="M0 47L39 42L51 39L59 40L83 30L93 24L108 33L116 36L143 17L151 19L163 7L185 30L199 21L226 36L245 34L270 43L300 47M151 19L139 35L117 47M185 30L164 46M163 7L170 28L179 34M93 24L101 38L112 39"/>
+  <path fill="#c6f6ff" d="M117 0L118 8L124 9L118 10L117 18L116 10L110 9L116 8ZM219 12L220 16L223 17L220 18L219 22L218 18L215 17L218 16Z"/>
+</svg>

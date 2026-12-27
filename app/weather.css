@@ -1,0 +1,211 @@
+.contours {
+  position: absolute;
+  pointer-events: none;
+  overflow: clip;
+  width: min(52%, 790px);
+  height: 100%;
+  inset: auto auto 0 0;
+  color: #8adfff;
+  background: radial-gradient(ellipse at 15% 23%, #0bbffe1f, transparent 62%);
+  scale: 1 -1;
+  z-index: -1;
+}
+.contours svg {
+  width: 100%;
+  translate: -13% -12%;
+}
+.contours .glint {
+  stroke: #cefbff;
+  stroke-width: 1.65;
+}
+.coast {
+  mask-image:
+    radial-gradient(ellipse at 5% 0%, #000 14%, transparent 78%),
+    linear-gradient(#000 32%, transparent 58%);
+  mask-composite: intersect;
+}
+.shelf,
+.headland {
+  inset: 0 0 auto auto;
+  height: min(100%, 720px);
+  mask-image: radial-gradient(ellipse at 22% 0%, #0009, transparent 73%);
+  scale: -1 1;
+}
+.shelf {
+  z-index: 0;
+  border-top-left-radius: var(--overlap);
+}
+.work-title,
+#process {
+  position: relative;
+}
+.concepts::before,
+.foot::before {
+  content: "";
+  width: clamp(165px, 20vw, 300px);
+  aspect-ratio: 300 / 48;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  background: url("/summits.svg") center bottom / contain no-repeat;
+  pointer-events: none;
+}
+.foot {
+  position: relative;
+}
+#process {
+  isolation: isolate;
+}
+.sound {
+  inset: auto 0 0 auto;
+  scale: -1 -1;
+  mask-image: radial-gradient(ellipse at 0 0, #0008, transparent 52%);
+}
+.case.terrain,
+.work-card {
+  z-index: 2;
+}
+.snowfall,
+.ice-track {
+  position: fixed;
+  pointer-events: none;
+}
+.snowfall {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  animation: snowfall-in 1.4s ease-out;
+}
+@keyframes snowfall-in {
+  from {
+    opacity: 0;
+  }
+}
+.ice-track {
+  --size: clamp(17px, 2.45vw, 40px);
+  width: 1px;
+  right: max(2.7%, (100% - var(--container)) / 4);
+  top: calc(var(--header) + 32px);
+  bottom: 42px;
+  background: linear-gradient(transparent, #c0eaff38 12% 88%, transparent);
+  z-index: 3;
+  clip-path: inset(calc(-1 * var(--size)) -60px);
+}
+.crystal {
+  position: absolute;
+  inset: 0;
+  color: #e0faff;
+}
+.crystal::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  bottom: calc(100% + var(--size) / 2);
+  height: min(19vh, 160px);
+  background: linear-gradient(transparent, #71d6ff 90%, white);
+  filter: drop-shadow(0 0 3px #57d2ff);
+}
+.crystal svg {
+  position: absolute;
+  width: var(--size);
+  max-width: none;
+  translate: -50% -50%;
+  filter: drop-shadow(0 1px 2px #042343) drop-shadow(0 0 6px #6ddfff);
+}
+.weather-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -12px;
+}
+.weather-toggle svg {
+  box-sizing: content-box;
+  padding: 8px;
+  border: 1px solid #beeaff70;
+  border-radius: 50%;
+  background: #04152d6b;
+  fill: currentColor;
+}
+.weather-toggle:hover svg {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+@media (851px <= width <= 1100px) {
+  .mast:has(.weather-toggle) {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 1000px) {
+  .tools:has(.weather-toggle) {
+    gap: 10px;
+  }
+  .weather-toggle {
+    margin-inline: -5px;
+  }
+}
+@media (max-width: 959px) {
+  .coast {
+    inset: 0 0 auto auto;
+    height: 45%;
+    scale: -1 1;
+    mask-image: radial-gradient(ellipse at 8% 0, #0009 12%, transparent 48%);
+  }
+}
+@media (max-width: 660px) {
+  .contours {
+    width: 85%;
+  }
+  .sound {
+    height: 44%;
+  }
+  .ice-track {
+    bottom: 80px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #top:has(.snowfall) .hero::before,
+  #top:has(.snowfall) .hero::after {
+    scale: 1.12;
+    --wind: sky-drift 7s ease-in-out var(--delay, 0s) infinite alternate;
+  }
+  #top:has(.snowfall) .hero::after {
+    scale: -1.12 1.12;
+    --delay: -5s;
+  }
+}
+@keyframes sky-drift {
+  from {
+    translate: -3% -5%;
+  }
+  to {
+    translate: 4% 5%;
+  }
+}
+@media (max-width: 420px) {
+  .tools:has(.weather-toggle) {
+    gap: 1px;
+  }
+  .weather-toggle {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 365px) {
+  .tools:has(.weather-toggle) .language svg:first-child {
+    display: none;
+  }
+  .mast:has(.weather-toggle) .brand {
+    font-size: 15px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .ice-track,
+  .snowfall,
+  .weather-toggle {
+    display: none;
+  }
+}

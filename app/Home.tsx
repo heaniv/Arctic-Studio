@@ -12,6 +12,7 @@ import {
 import { projects, translate, email, type Project, type Props } from "./data";
 import { origin } from "./seo";
 import { ArcticCanvas } from "./ArcticCanvas";
+import { Contours } from "./Contours";
 import { Showcase } from "./Showcase";
 
 const instagram = "https://www.instagram.com/arcticwebworks/";
@@ -216,6 +217,7 @@ export default function Home({ lang }: Props) {
           </div>
         </section>
         <section id="work" tabIndex={-1} className="section">
+          <Contours name="shelf" />
           <div className="work-title">
             <h2>{t("Selected work", "Вибрані роботи")}</h2>
             <p>{t("Published websites", "Опубліковані сайти")}</p>
@@ -236,6 +238,7 @@ export default function Home({ lang }: Props) {
           </div>
         </section>
         <section id="services" className="terrain" tabIndex={-1}>
+          <Contours name="coast" />
           <div className="wrap section split">
             <div>
               <h2>{t("Services", "Послуги")}</h2>
@@ -260,6 +263,7 @@ export default function Home({ lang }: Props) {
           </div>
         </section>
         <section id="process" tabIndex={-1}>
+          <Contours name="sound" />
           <div className="wrap section process">
             <div className="process-view">
               <h2>{t("Our process", "Як ми працюємо")}</h2>

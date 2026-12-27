@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Contact } from "./Home";
 import { Header } from "./Controls";
+import { Contours } from "./Contours";
 import Image from "next/image";
 import { Demo, Showcase } from "./Showcase";
 import {
@@ -38,6 +39,7 @@ export function ProjectPage({ lang, slug }: Props & { slug: string }) {
     <div id="top">
       <Header lang={lang} slug={slug} />
       <main id="main" className="case wrap terrain">
+        <Contours name="headland" />
         <a className="back pill secondary" href={t("/#work", "/ua#work")}>
           <ArrowLeft size={18} />
           {t("All work", "Усі роботи")}
