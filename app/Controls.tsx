@@ -112,6 +112,45 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
     };
   }, [lang, slug]);
 
+  useEffect(() => {
+    const bar = nav.current!;
+    const desktop = matchMedia(desktopQuery);
+    function move(link: HTMLElement | null) {
+      // A mobile link spans the entire menu. Never reuse that width on desktop.
+      if (!desktop.matches) {
+        bar.style.removeProperty("--line-width");
+        bar.style.removeProperty("--line-x");
+        bar.style.removeProperty("--line-opacity");
+        return;
+      }
+      const target = link ?? bar.querySelector<HTMLElement>("[aria-current]");
+      bar.style.setProperty("--line-opacity", target ? "1" : "0");
+      if (target) {
+        bar.style.setProperty("--line-x", target.offsetLeft + "px");
+        bar.style.setProperty("--line-width", target.offsetWidth + "px");
+      }
+    }
+    function highlight(e: Event) {
+      const item = e.target;
+      move(item instanceof HTMLAnchorElement ? item : null);
+    }
+    const reset = () => move(null);
+    const observer = new ResizeObserver(reset);
+    reset();
+    observer.observe(bar);
+    bar.addEventListener("pointerover", highlight);
+    bar.addEventListener("pointerleave", reset);
+    bar.addEventListener("focusin", highlight);
+    bar.addEventListener("focusout", reset);
+    return () => {
+      observer.disconnect();
+      bar.removeEventListener("pointerover", highlight);
+      bar.removeEventListener("pointerleave", reset);
+      bar.removeEventListener("focusin", highlight);
+      bar.removeEventListener("focusout", reset);
+    };
+  }, [active]);
+
   return (
     <>
       <a className="skip" href="#main">
