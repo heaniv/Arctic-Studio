@@ -60,6 +60,7 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
     };
   }, [open]);
   const nav = useRef<HTMLElement>(null);
+  const hoveredLink = useRef<HTMLAnchorElement | null>(null);
   const [active, select] = useState(slug ? "work" : "");
 
   useEffect(() => {
@@ -115,39 +116,60 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
   useEffect(() => {
     const bar = nav.current!;
     const desktop = matchMedia(desktopQuery);
-    function move(link: HTMLElement | null) {
+    function updateLine() {
       // A mobile link spans the entire menu. Never reuse that width on desktop.
       if (!desktop.matches) {
+        hoveredLink.current = null;
         bar.style.removeProperty("--line-width");
         bar.style.removeProperty("--line-x");
         bar.style.removeProperty("--line-opacity");
         return;
       }
-      const target = link ?? bar.querySelector<HTMLElement>("[aria-current]");
+      const target =
+        hoveredLink.current ??
+        bar.querySelector<HTMLAnchorElement>("a:focus-visible") ??
+        bar.querySelector<HTMLAnchorElement>("[aria-current]");
       bar.style.setProperty("--line-opacity", target ? "1" : "0");
       if (target) {
         bar.style.setProperty("--line-x", target.offsetLeft + "px");
         bar.style.setProperty("--line-width", target.offsetWidth + "px");
       }
     }
-    function highlight(e: Event) {
-      const item = e.target;
-      move(item instanceof HTMLAnchorElement ? item : null);
+    function highlight(event: PointerEvent) {
+      if (!desktop.matches || event.pointerType === "touch") return;
+      const link = event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>("a")
+        : null;
+      // Keep the underline in place while crossing the space between links.
+      if (!link || link === hoveredLink.current) return;
+      hoveredLink.current = link;
+      updateLine();
     }
-    const reset = () => move(null);
-    const observer = new ResizeObserver(reset);
-    reset();
+    function leave() {
+      hoveredLink.current = null;
+      updateLine();
+    }
+    let focusFrame = 0;
+    function focusChanged() {
+      cancelAnimationFrame(focusFrame);
+      focusFrame = requestAnimationFrame(updateLine);
+    }
+    const observer = new ResizeObserver(updateLine);
+    updateLine();
     observer.observe(bar);
+    desktop.addEventListener("change", updateLine);
     bar.addEventListener("pointerover", highlight);
-    bar.addEventListener("pointerleave", reset);
-    bar.addEventListener("focusin", highlight);
-    bar.addEventListener("focusout", reset);
+    bar.addEventListener("pointerleave", leave);
+    bar.addEventListener("focusin", focusChanged);
+    bar.addEventListener("focusout", focusChanged);
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(focusFrame);
+      desktop.removeEventListener("change", updateLine);
       bar.removeEventListener("pointerover", highlight);
-      bar.removeEventListener("pointerleave", reset);
-      bar.removeEventListener("focusin", highlight);
-      bar.removeEventListener("focusout", reset);
+      bar.removeEventListener("pointerleave", leave);
+      bar.removeEventListener("focusin", focusChanged);
+      bar.removeEventListener("focusout", focusChanged);
     };
   }, [active]);
 

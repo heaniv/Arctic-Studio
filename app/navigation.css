@@ -120,9 +120,10 @@
     background: var(--sky);
     opacity: var(--line-opacity, 0);
     transform: translateX(var(--line-x, 0px));
+    pointer-events: none;
     transition:
-      transform var(--move) var(--spring),
-      width var(--hover),
+      transform var(--move) cubic-bezier(.22, .61, .36, 1),
+      width var(--move) cubic-bezier(.22, .61, .36, 1),
       opacity var(--hover);
   }
 }
