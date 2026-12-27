@@ -40,26 +40,26 @@ export function projects(lang: Locale): Project[] {
     {
       slug: "family-pizza-sushi",
       kind: "featured",
-      url: "/menu-demo/index.html",
-      stack: ["HTML", "CSS", "JavaScript"],
+      url: "https://family-pizza-sushi.vercel.app/",
+      stack: ["JavaScript", "Three.js", "GSAP"],
       brief: t(
-        "Explore a fictional menu and try a cart that runs entirely in your browser.",
-        "Перегляньте вигадане меню та спробуйте кошик, який працює у вашому браузері.",
+        "Spin a pizza or a sushi roll in 3D and add your picks to a sample cart.",
+        "Покрутіть піцу чи роли у 3D та додайте улюблені страви до пробного кошика.",
       ),
       desktop: "/family.webp",
       mobile: "/phone.webp",
       alt: t(
-        "Kolo & Rice demo menu and sample cart",
-        "Демонстраційне меню та пробний кошик «Коло & Рис»",
+        "Коло & Рис menu with a 3D Margherita pizza",
+        "Меню «Коло & Рис» із 3D-моделлю піци «Маргарита»",
       ),
       name: "Коло & Рис",
       category: t(
-        "Restaurant · Portfolio demo",
-        "Ресторан · Демо для портфоліо",
+        "Restaurant · 3D menu",
+        "Ресторан · 3D-меню",
       ),
       desc: t(
-        "Try adding dishes and clearing a sample cart. This fictional portfolio demo accepts no orders, payments or delivery details.",
-        "Додайте страви та очистьте пробний кошик. Це вигаданий проєкт для портфоліо. Демо не приймає замовлень, оплат чи даних для доставки.",
+        "Explore four rotating dishes from every angle. The sample cart runs entirely in your browser. This fictional menu accepts no orders, payments or delivery details.",
+        "Розгляньте кожну з чотирьох страв з усіх боків. Пробний кошик працює лише у браузері. Це вигадане меню. Демо не приймає замовлень, оплат чи даних для доставки.",
       ),
     },
     {

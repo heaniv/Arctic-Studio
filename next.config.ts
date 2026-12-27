@@ -17,6 +17,15 @@ const config: NextConfig = {
   turbopack: { root: process.cwd() },
   devIndicators: false,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/menu-demo/index.html",
+        destination: "https://family-pizza-sushi.vercel.app/",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     if (process.env.NODE_ENV !== "production") return [];
     return [

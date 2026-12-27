@@ -38,7 +38,7 @@ Review a branch preview before merging. Check direct loads and refreshes on `/ua
 ## Updating the site
 
 - Edit the email address, navigation, live URLs and bilingual project descriptions in `app/data.ts`. Edit the introduction, services and process in `app/Home.tsx`.
-- Коло & Рис is a fictional demo. Sync public/menu-demo/ from the restaurant project’s portfolio/ directory and regenerate the two screenshots together. Simply Chocolate and YachtJet link to external websites.
+- The fictional 3D menu links to its dedicated Vercel deployment. Refresh the desktop and mobile screenshots in public/ when the demo design changes. The former menu URL redirects to the live demo.
 - Simply Chocolate has its [own Vercel project](https://vercel.com/hemakes1/simplychocolate) linked to `heaniv/simplychocolate`. Its static `index.html`, CSS and images are served from the repository root with the Other preset and no build command. Redeploy that project from its verified main branch. [GitHub Pages](https://heaniv.github.io/simplychocolate/) remains a fallback.
 - The six concept designs in `app/Showcase.tsx` use local component state. They never send orders, payments, bookings or other data. Keep the concept labels.
 - `public/mark.svg` is the studio logo. The hero uses four WebP frames rendered locally from the Three.js scene. The original Lofoten photos in `public/fjord*` are retained as source assets. [Artem Shuba, Lofoten, Norway](https://unsplash.com/photos/Z0YaTkx9pFk) published them under the [Unsplash License](https://unsplash.com/license). The footer uses the original `public/cave.webp` as both a texture and a still image.
