@@ -515,13 +515,13 @@ button:active,
 }
 .summary li,
 .caseLinks li {
-  padding: 5px 10px;
-  border: 1px solid #78ceff66;
+  padding: 4px 9px;
+  border: 1px solid #9ed5ff26;
   border-radius: 5px;
-  background: #103653;
-  color: #bcecff;
+  background: #10273b;
+  color: var(--muted);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
