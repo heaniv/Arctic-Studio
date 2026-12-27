@@ -49,10 +49,10 @@ export function projects(lang: Locale): Project[] {
       desktop: "/family.webp",
       mobile: "/phone.webp",
       alt: t(
-        "Коло & Рис menu with a 3D Margherita pizza",
-        "Меню «Коло & Рис» із 3D-моделлю піци «Маргарита»",
+        "Sushizza menu with a 3D Margherita pizza",
+        "Меню Sushizza із 3D-моделлю піци «Маргарита»",
       ),
-      name: "Коло & Рис",
+      name: "Sushizza",
       category: t(
         "Restaurant · 3D menu",
         "Ресторан · 3D-меню",
