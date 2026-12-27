@@ -69,20 +69,8 @@ function snowfall(canvas: HTMLCanvasElement) {
 
 export default function Weather() {
   const snow = useRef<HTMLCanvasElement>(null);
-  const crystal = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     const stop = snowfall(snow.current!);
-    gsap
-      .timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: { start: 0, end: "max", scrub: 0.35 },
-      })
-      .to(crystal.current, { yPercent: 100 })
-      .to(
-        crystal.current!.querySelector("g"),
-        { rotation: 420, svgOrigin: "0 0" },
-        0,
-      );
 
     // Keep idle sections still. ScrollTrigger only controls playback here,
     // so the coastline keeps moving while someone reads Services.
@@ -121,31 +109,5 @@ export default function Weather() {
     return stop;
   });
 
-  return (
-    <>
-      <canvas className="snowfall" ref={snow} aria-hidden="true" />
-      <div className="ice-track" aria-hidden="true">
-        <div className="crystal" ref={crystal}>
-          <svg
-            viewBox="-20 -20 40 40"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.45"
-          >
-            <g>
-              {[0, 60, 120, 180, 240, 300].map((angle) => (
-                <path
-                  key={angle}
-                  transform={`rotate(${angle})`}
-                  d="M0 0V-18 M-4 -14L0 -10L4 -14 M-3.5 -6L0 -8L3.5 -6 M0 -5L4.33 -2.5"
-                />
-              ))}
-            </g>
-          </svg>
-        </div>
-      </div>
-    </>
-  );
+  return <canvas className="snowfall" ref={snow} aria-hidden="true" />;
 }
