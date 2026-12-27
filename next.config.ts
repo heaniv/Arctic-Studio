@@ -21,7 +21,7 @@ const config: NextConfig = {
     return [
       {
         source: "/menu-demo/index.html",
-        destination: "https://family-pizza-sushi.vercel.app/",
+        destination: "https://hean-sushizza.vercel.app/",
         permanent: true,
       },
     ];

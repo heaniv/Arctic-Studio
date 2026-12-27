@@ -40,7 +40,7 @@ export function projects(lang: Locale): Project[] {
     {
       slug: "family-pizza-sushi",
       kind: "featured",
-      url: "https://family-pizza-sushi.vercel.app/",
+      url: "https://hean-sushizza.vercel.app/",
       stack: ["JavaScript", "Three.js", "GSAP"],
       brief: t(
         "Spin a pizza or a sushi roll in 3D and add your picks to a sample cart.",
