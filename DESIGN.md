@@ -68,9 +68,9 @@ components:
 
 ## Overview
 
-**The Lofoten fjord**
+**The Arctic fjord**
 
-The mountain mark and a single line of type identify the studio against open sky. Keep the glacier to the right of the title and leave an open channel of water between the mountains. Use the original Lofoten photo while the 3D view loads and when motion is reduced. Below the horizon, large website previews carry the color of each project.
+The mountain mark and a single line of type identify the studio against open sky. Frame the ice arch to the right of the title on wide screens and below the copy on phones. Leave an open channel of water beneath the arch. Show the matching still frame while the 3D view loads and when motion is reduced. Below the horizon, large website previews carry the color of each project.
 
 - A clear horizon across both landscape and portrait crops
 - Published sites first, followed by a smaller grid of concepts

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import sharp from "sharp";
 import AxeBuilder from "@axe-core/playwright";
 import { projects, email } from "../app/data";
 
@@ -58,7 +59,10 @@ test("single hero, menu, locale and project navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator(".hero img")).toHaveCount(1);
-  await expect(page.locator(".hero img")).toHaveAttribute("src", "/fjord.webp");
+  await expect(page.locator(".hero img")).toHaveAttribute(
+    "src",
+    "/arch-wide.webp",
+  );
   await expect(page.locator(".hero button")).toHaveCount(0);
   await page.getByLabel("Menu").click();
   await expect(page.locator("nav a").first()).toBeFocused();
@@ -312,16 +316,16 @@ test("the fjord and work previews adapt to the viewport", async ({ page }) => {
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toHaveText("Arctic Studio");
   const hero = page.locator(".hero img");
-  for (const [width, height] of [
-    [320, 568],
-    [390, 844],
-    [768, 1024],
-    [1024, 768],
-    [1440, 900],
-    [667, 320],
-  ]) {
+  for (const [width, height, image] of [
+    [320, 568, "phone"],
+    [390, 844, "phone"],
+    [768, 1024, "tablet"],
+    [1024, 768, "laptop"],
+    [1440, 900, "wide"],
+    [667, 320, "wide"],
+  ] as const) {
     await page.setViewportSize({ width, height });
-    const file = width / height <= 0.8 ? "/fjord-portrait.avif" : "/fjord.avif";
+    const file = `/arch-${image}.webp`;
     await expect
       .poll(() =>
         hero.evaluate(
@@ -669,4 +673,33 @@ test("fjord moves with the mouse, keeps the CTA usable and skips 3D for reduced 
     .toBe(false);
   await page.locator(".actions .solid").click();
   await expect(page).toHaveURL(/ua#work$/);
+});
+
+test("the phone poster matches the first interactive frame", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/ua");
+  await page.evaluate(() => document.fonts.ready);
+  await page
+    .locator(".scenery")
+    .evaluate((el) => (el as HTMLImageElement).decode());
+  // Downsample to compare framing and light, allowing for GPU and codec differences.
+  const frame = async () =>
+    sharp(await page.screenshot())
+      .resize(24, 48, { fit: "fill" })
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+  const still = await frame();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const canvas = page.locator(".scene canvas");
+  await expect(canvas).toHaveAttribute("data-ready", "true", {
+    timeout: 30000,
+  });
+  await expect(canvas).toHaveCSS("opacity", "1");
+  const live = await frame();
+  const meanDifference =
+    live.reduce((sum, c, i) => sum + Math.abs(c - still[i]), 0) / live.length;
+  expect(meanDifference).toBeLessThan(6);
 });

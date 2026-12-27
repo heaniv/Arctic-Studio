@@ -9,7 +9,7 @@ import {
   WebGLRenderer,
   WebGLRenderTarget,
 } from "three";
-import { createIce } from "./iceModel";
+import { createArch } from "./iceArch";
 
 // Elevation and colour share a grid parameterized by distance and x / -z.
 // The mesh is denser near the camera, with a different silhouette on each shore.
@@ -21,6 +21,8 @@ void main(){
   tile=uv;
   float distance=9.+uv.y*34.;
   float altitude=11.*texture2D(relief,(uv*vec2(384.,144.)+.5)/vec2(385.,145.)).r-.6;
+  altitude*=.81-.23*smoothstep(.48,.69,uv.x);
+  altitude-=4.*(1.-smoothstep(15.,26.,distance))*smoothstep(.40,.54,uv.x);
   point=vec3((uv.x-.5)*2.68*distance,altitude,-distance);
   gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);
 }`;
@@ -32,8 +34,10 @@ void main(){
   if(point.y<0.) discard;
   float fog=smoothstep(8.,42.,-point.z);
   vec3 colour=texture2D(slopes,tile,-1.25).rgb;
-  vec3 mist=vec3(.50,.69,.88);
-  colour=mix(colour,mist,.04+fog*.82+.20*exp(-point.y*1.65)*smoothstep(10.,23.,-point.z));
+  vec3 mist=vec3(.46,.69,.86);
+  float veil=exp(-point.y*1.35)*smoothstep(11.,19.,-point.z);
+  colour=mix(colour*.79,mist,min(1.,.03+fog*.84+.48*veil));
+  colour+=vec3(.16,.18,.19)*veil;
   gl_FragColor=vec4(colour,1.);
 }`;
 
@@ -52,12 +56,23 @@ const atmosphere = `
   void main(){
     vec2 p=(coord-center)*vec2(aspect,1.);
     float h=max(p.y,0.);
-    float fog=exp(-4.3*h);
-    vec3 sky=mix(vec3(.015,.065,.142),vec3(.62,.85,.98),fog);
+    float fog=exp(-5.3*h);
+    vec3 sky=mix(vec3(.006,.036,.105),vec3(.58,.85,.98),fog);
     vec2 q=p*vec2(.17,.65);
     float haze=cloud(q)+.45*cloud(q*2.7)+.21*cloud(q*5.7)+.1*cloud(q*12.);
     sky+=haze*vec3(.19,.21,.23)*fog;
-    sky+=vec3(.49,.31,.16)*exp(-length((p+vec2(.14,-.10))*vec2(4.,12.)));
+    sky+=vec3(.72,.36,.15)*exp(-length((p+vec2(.14,-.095))*vec2(4.,12.)));
+
+    // A curtain of light at high altitude; the ridges mask its lower edge.
+    float u=p.x-.23*p.y;
+    float arc=h-.29-.16*sin(4.5*u-.38)-.038*sin(12.*u)-.004*sin(38.*u);
+    float fold=cloud(vec2(.13*u,.12*h))+.24*cloud(vec2(.6*u,.016*h));
+    float glow=exp(-max(0.,arc)*9.-abs(min(0.,arc))*36.);
+    float ray=cloud(vec2(1.1*u,.07*h))+.45*cloud(vec2(3.1*u,.16*h));
+    float wisp=abs(arc+.042+.048*sin(8.*u));
+    glow+=.26*exp(-wisp*42.)*(.74+.59*fold);
+    vec3 aurora=mix(vec3(.035,.65,.59),vec3(.33,.38,.9),smoothstep(.0,.17,arc));
+    sky+=aurora*glow*(.60+.49*fold+.36*ray)*smoothstep(-.28,.34,u);
     gl_FragColor=vec4(sky,1.);
   }`;
 
@@ -76,22 +91,37 @@ const seaColour = `
   float swell(vec2 p){return texture(grain,vec3(p,phase)).r-.5;}
   void main(){
     vec2 uv=gl_FragCoord.xy/resolution;
-    vec2 p=point.xz*vec2(.071,.55);
-    float wave=swell(p)+.55*swell(2.5*p)+.24*swell(5.2*p);
+    vec2 p=point.xz*vec2(.039,.21);
+    float longWave=swell(p)+.49*swell(2.6*p);
+    float wave=longWave+.29*swell(5.2*p)+.14*swell(11.9*p);
     float angle=horizon-uv.y;
     vec2 st=vec2(uv.x,2.*horizon-uv.y);
-    st+=vec2(.018*swell(p*1.3),.29*wave)*angle;
+    st+=vec2(.042*swell(p*1.3),.73*wave)*angle*(angle+.082);
     vec3 reflected=texture2D(reflection,st).rgb;
-    vec3 deep=vec3(.008,.105,.17);
-    vec3 colour=mix(deep,reflected,clamp(.94-1.96*angle,.10,.9));
-    colour+=vec3(.05,.13,.16)*wave;
+    vec3 deep=vec3(.016,.145,.22);
+    vec3 colour=mix(deep,reflected,clamp(.94-1.46*angle,.32,.88));
+    colour+=vec3(.09,.16,.21)*(wave*.49+.45*smoothstep(.35,.8,wave));
+    // Light scattered from the submerged shelf dissolves into dark water.
+    vec2 a=point.xz-vec2(2.7,-12.);
+    float dist=length(vec2(a.x*.47,(a.y+.15*a.x)*.83));
+    float shelf=exp(-dist*dist*.48);
+    colour+=vec3(.0,.38,.40)*shelf*(.63+.46*wave);
     gl_FragColor=vec4(colour,1.);
   }`;
+
+// Match the camera behind each still frame in Home. Cover crops the
+// sides of a wider frame without changing the vertical field of view.
+function framing(aspect: number) {
+  if (aspect <= 0.66) return { fov: 69, shift: 0.238, horizon: 0.274 };
+  if (aspect <= 1.1) return { fov: 57, shift: 0.164, horizon: 0.304 };
+  if (aspect <= 1.55) return { fov: 51, shift: 0.067, horizon: 0.33 };
+  return { fov: 44, shift: 0, horizon: 0.38 };
+}
 
 export async function makeFjord(context: WebGL2RenderingContext) {
   const textures = new TextureLoader();
   const [ice, relief, slopes] = await Promise.all([
-    createIce(),
+    createArch(),
     textures.loadAsync("/ridge-height.png"),
     textures.loadAsync("/ridge.webp"),
   ]);
@@ -119,7 +149,7 @@ export async function makeFjord(context: WebGL2RenderingContext) {
       uniforms: { aspect, center, grain },
     }),
   );
-  sky.renderOrder = -1;
+  sky.renderOrder = 2;
   const land = new Mesh(
     new PlaneGeometry(1, 1, 384, 144),
     new ShaderMaterial({
@@ -132,7 +162,7 @@ export async function makeFjord(context: WebGL2RenderingContext) {
   const water = new Mesh(
     new PlaneGeometry(150, 70, 8, 18)
       .rotateX(-Math.PI / 2)
-      .translate(0, 0, -38),
+      .translate(0, 0, -36),
     new ShaderMaterial({
       vertexShader: seaVertex,
       fragmentShader: seaColour,
@@ -147,13 +177,11 @@ export async function makeFjord(context: WebGL2RenderingContext) {
   );
   water.renderOrder = 1;
   scene.add(sky, land, water);
-  for (const piece of ice.pieces) {
-    piece.scale.set(3.25, 3.25, 3.25);
-    piece.position.set(3.04, 0.16, -11.9);
-    piece.rotation.y = -0.26;
-    piece.material.defines.FJORD = 1;
-    scene.add(piece);
-  }
+  const { arch } = ice;
+  arch.scale.setScalar(3.48);
+  arch.position.set(2.73, 0, -12.1);
+  arch.rotation.y = 0.165;
+  scene.add(arch, ice.floes);
   renderer.debug.onShaderError = () => {
     throw new Error("Cannot render fjord");
   };
@@ -165,17 +193,17 @@ export async function makeFjord(context: WebGL2RenderingContext) {
       aspect.value = camera.aspect = w / h;
     },
     draw(scroll: number, x: number, y: number) {
-      const narrow = Math.max(0, Math.min(1, (1.45 - camera.aspect) / 0.87));
-      camera.fov = 44 + narrow * 12;
+      const frame = framing(camera.aspect);
+      camera.fov = frame.fov;
       camera.position.set(
-        x * 0.42 - scroll * 0.86,
-        1.72 + y * 0.12 + scroll * 0.26,
+        x * 0.59 - scroll * 1.15,
+        1.22 + y * 0.135 + scroll * 0.26,
         -scroll * 1.42,
       );
       const span = 2 * Math.tan((camera.fov * Math.PI) / 360);
       const pan =
-        (narrow * 0.147 - camera.position.x / 21) / (camera.aspect * span);
-      horizon.value = 0.39 - 0.045 * narrow + scroll * 0.055 - y * 0.009;
+        (frame.shift - camera.position.x / 21) / (camera.aspect * span);
+      horizon.value = frame.horizon + scroll * 0.055 - y * 0.009;
       center.value.set(0.5 - pan, horizon.value);
       camera.updateProjectionMatrix();
       camera.projectionMatrix.elements[8] = pan * 2;

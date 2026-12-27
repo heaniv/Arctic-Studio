@@ -179,24 +179,22 @@ export default function Home({ lang }: Props) {
           <div className="scene" aria-hidden="true">
             <picture>
               <source
-                type="image/avif"
-                media="(max-aspect-ratio: 4/5)"
-                srcSet="/fjord-portrait.avif"
-                width="1080"
-                height="1796"
+                media="(max-aspect-ratio: 66/100)"
+                srcSet="/arch-phone.webp"
               />
               <source
-                media="(max-aspect-ratio: 4/5)"
-                srcSet="/fjord-portrait.webp"
-                width="1080"
-                height="1796"
+                media="(max-aspect-ratio: 11/10)"
+                srcSet="/arch-tablet.webp"
               />
-              <source type="image/avif" srcSet="/fjord.avif" />
+              <source
+                media="(max-aspect-ratio: 31/20)"
+                srcSet="/arch-laptop.webp"
+              />
               <img
                 className="scenery"
-                src="/fjord.webp"
-                width="1920"
-                height="1277"
+                src="/arch-wide.webp"
+                width="2200"
+                height="1000"
                 fetchPriority="high"
                 alt=""
               />

@@ -188,6 +188,7 @@ button:active,
   mask-image: linear-gradient(110deg, #000, transparent 80%);
 }
 .hero::after {
+  opacity: 0.062;
   left: auto;
   right: 0;
   scale: -1 1;
@@ -235,11 +236,8 @@ button:active,
   pointer-events: none;
 }
 .scenery {
-  top: auto;
-  height: 82%;
   object-fit: cover;
-  object-position: center 24%;
-  mask-image: linear-gradient(transparent, #000 23%);
+  object-position: center 67%;
 }
 .scene {
   overflow: clip;
@@ -247,15 +245,10 @@ button:active,
 .scene canvas {
   z-index: -1;
   opacity: 0;
-  transition: opacity 680ms var(--ease);
+  transition: opacity var(--move) var(--ease);
 }
 .scene canvas[data-ready] {
   opacity: 1;
-}
-.scene:has(canvas[data-ready])::after {
-  background:
-    linear-gradient(180deg, #0312237d, #03122319 64%, #010b1a99),
-    radial-gradient(ellipse at 12% 39%, #031427a6, transparent 56%);
 }
 /* Static, tiled grain stays behind the type and never moves with the ridge. */
 .scene::before {
@@ -265,17 +258,19 @@ button:active,
   background: url("/grain.svg");
   opacity: 0.075;
 }
-.scene:after {
+.scene::after {
   position: absolute;
   content: "";
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    #02132899,
-    #02132870 42%,
-    transparent 68%,
-    #020e1da6
-  );
+  background:
+    linear-gradient(
+      180deg,
+      #03122366,
+      transparent 33%,
+      transparent 65%,
+      #010b1a96
+    ),
+    radial-gradient(ellipse at 9% 36%, #031427aa, transparent 60%);
 }
 .intro {
   align-self: center;
@@ -334,6 +329,16 @@ button:active,
 @media (max-width: 580px) {
   .hero {
     grid-template-rows: 60% 1fr;
+  }
+  .scene::after {
+    background: linear-gradient(
+      180deg,
+      #03122369,
+      #03142759 37%,
+      transparent 58%,
+      transparent 67%,
+      #010b1a96
+    );
   }
   .intro {
     padding-top: 32px;
@@ -395,7 +400,7 @@ button:active,
   .intro p {
     margin-top: 8px;
     font-size: 14px;
-    max-width: 28em;
+    max-width: 20em;
   }
   .actions {
     margin-top: 14px;
@@ -407,13 +412,10 @@ button:active,
   .rail {
     padding-bottom: 8px;
   }
-  .scenery {
-    height: 100%;
-    object-position: center 44%;
-  }
-  .scene:after,
-  .scene:has(canvas[data-ready])::after {
-    background: linear-gradient(#021328aa, #02132855 65%, #020e1da6);
+  .scene::after {
+    background:
+      linear-gradient(#02132888, transparent 44%, #020e1d99),
+      linear-gradient(90deg, #031427c9, #031427a3 18rem, transparent 26rem);
   }
 }
 

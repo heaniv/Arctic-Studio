@@ -11,10 +11,49 @@ import {
   WebGLRenderer,
 } from "three";
 import { ImprovedNoise } from "three/addons/math/ImprovedNoise.js";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 
 const noise = new ImprovedNoise();
 const { abs, max, pow, hypot } = Math;
+
+// Box faces have separate vertices along their borders. Weld each piece
+// independently so normals cross the seams while the fractures stay open.
+export function smoothIce(box: BoxGeometry) {
+  box.deleteAttribute("uv");
+  box.deleteAttribute("normal");
+  const mesh = mergeVertices(box, 1e-6);
+  const triangles = mesh.getIndex()!.array;
+  const points = mesh.getAttribute("position");
+  const sums = new Float32Array(points.count * 3);
+  const degrees = new Uint8Array(points.count);
+
+  // The mesh is closed, so following each triangle in winding order
+  // visits both directions of every edge. Do this only during creation.
+  for (let pass = 0; pass < 2; pass++) {
+    sums.fill(0);
+    degrees.fill(0);
+    for (let i = 0; i < triangles.length; i++) {
+      const from = triangles[i];
+      const to = triangles[i % 3 === 2 ? i - 2 : i + 1];
+      degrees[from]++;
+      sums[from * 3] += points.getX(to);
+      sums[from * 3 + 1] += points.getY(to);
+      sums[from * 3 + 2] += points.getZ(to);
+    }
+    for (let i = 0; i < points.count; i++) {
+      const weight = 0.52 / degrees[i];
+      points.setXYZ(
+        i,
+        0.48 * points.getX(i) + weight * sums[i * 3],
+        0.48 * points.getY(i) + weight * sums[i * 3 + 1],
+        0.48 * points.getZ(i) + weight * sums[i * 3 + 2],
+      );
+    }
+  }
+  mesh.computeVertexNormals();
+  return mesh;
+}
 
 // Sample adjacent blocks in a common coordinate system so both sides of
 // each fracture match when the four pieces come together.
@@ -49,8 +88,7 @@ function block(index: number) {
       z * taper + depth * 0.035 + fault,
     );
   }
-  shape.computeVertexNormals();
-  return shape;
+  return smoothIce(shape);
 }
 
 // Repeatable volume noise stays fixed inside the ice as the camera moves.
@@ -69,7 +107,7 @@ function bubbles() {
   return texture;
 }
 
-const vertexShader = `
+export const iceVertex = `
   varying vec3 local, surface, world;
   void main(){
     local = position;
@@ -86,9 +124,6 @@ const fragmentShader = `
   varying vec3 local, surface, world;
   float noiseAt(vec3 p) { return texture(grain,p/64.).r-.5; }
   void main() {
-    #ifdef FJORD
-      if (world.y < 0.) discard;
-    #endif
     vec3 n=normalize(surface);
     vec3 eye=normalize(cameraPosition-world);
     vec3 p=local*vec3(1.,.34,1.);
@@ -117,11 +152,15 @@ const fragmentShader = `
     #include <colorspace_fragment>
   }`;
 
-export async function createIce() {
+export async function iceLight() {
   const sky = await new HDRLoader().loadAsync("/glacier-sky.hdr");
-  const grain = bubbles();
+  return { sky, grain: bubbles() };
+}
+
+async function createIce() {
+  const { sky, grain } = await iceLight();
   const material = new ShaderMaterial({
-    vertexShader,
+    vertexShader: iceVertex,
     fragmentShader,
     uniforms: { sky: { value: sky }, grain: { value: grain } },
   });
@@ -132,7 +171,6 @@ export async function createIce() {
   );
   return {
     pieces,
-    grain,
     dispose() {
       for (const piece of pieces) piece.geometry.dispose();
       material.dispose();

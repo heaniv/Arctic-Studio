@@ -110,7 +110,7 @@ export function ArcticCanvas({ scene }: { scene: "fjord" | "glacier" }) {
       try {
         const gl = canvas.getContext("webgl2", {
           alpha: true,
-          antialias: !hero,
+          antialias: true,
           powerPreference: "low-power",
         });
         if (!gl) {
