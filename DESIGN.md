@@ -86,7 +86,7 @@ Use Manrope for the name, headings and wordmark. Keep the wordmark bold (700) be
 
 ## Layout
 
-Center content at 89% width up to 1480px. At 960px and wider, alternate published previews and summaries in a 1.55 to 1 ratio. Stack the preview first on smaller screens. Concepts grow from one column to two at 660px and three at 1100px.
+Center content at 89% width up to 1480px. Keep each preview, title, summary and action together on one navy card. Both collections grow from one column to two at 660px and three at 1100px. The featured website spans the first row in the two-column layout.
 
 ## Elevation & Depth
 
@@ -100,7 +100,7 @@ Clip images, demos and menus to the shared radius. Use pills for the main links 
 
 - Keep the language switcher visible when navigation collapses at 850px. The sticky header gains a solid background on scroll.
 - Keep the main work action ice blue. Use matte navy on the desktop contact link and both actions over water. A two-pixel lower edge compresses on press.
-- Link each preview and caption to its project page. Give published sites a separate filled button linking to the live website.
+- Link each preview and caption to its project page. Give published sites a separate filled button linking to the live website. Keep the demo action inside the concept link for a single keyboard stop.
 - Use dark secondary buttons for email, Instagram and return links. Keep the copy button separate from the email address. Show copy feedback below the button.
 
 ## Do's and Don'ts

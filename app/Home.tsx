@@ -1,5 +1,6 @@
 import { Header, Reveals, CopyEmail } from "./Controls";
 import {
+  ArrowRight,
   ArrowDown,
   ArrowDownRight,
   ArrowUpRight,
@@ -8,14 +9,7 @@ import {
   ShoppingBag,
   AppWindow,
 } from "lucide-react";
-import {
-  projects,
-  translate,
-  projectLabel,
-  email,
-  type Project,
-  type Props,
-} from "./data";
+import { projects, translate, email, type Project, type Props } from "./data";
 import { origin } from "./seo";
 import { Showcase } from "./Showcase";
 
@@ -223,30 +217,7 @@ export default function Home({ lang }: Props) {
           </div>
           <div className="showreel">
             {sites.map((p) => (
-              <article key={p.slug} className="published">
-                <ProjectLink project={p} lang={lang} />
-                <div className="summary">
-                  <p>{p.desc}</p>
-                  <ul aria-label={t("Technologies", "Технології")}>
-                    {p.stack.map((tool) => (
-                      <li key={tool}>{tool}</li>
-                    ))}
-                  </ul>
-                  <a
-                    className="live pill solid"
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t("View live website", "Відкрити сайт")}
-                    <span className="sr-only">
-                      {p.name}
-                      {t(" in a new tab", " у новій вкладці")}
-                    </span>
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
+              <ProjectCard key={p.slug} project={p} lang={lang} />
             ))}
           </div>
           <div className="work-title concepts">
@@ -255,7 +226,7 @@ export default function Home({ lang }: Props) {
           </div>
           <div className="gallery">
             {concepts.map((p) => (
-              <ProjectLink key={p.slug} project={p} lang={lang} />
+              <ProjectCard key={p.slug} project={p} lang={lang} />
             ))}
           </div>
         </section>
@@ -323,30 +294,63 @@ export default function Home({ lang }: Props) {
   );
 }
 
-function ProjectLink({ project, lang }: Props & { project: Project }) {
+function ProjectCard({ project, lang }: Props & { project: Project }) {
+  const t = translate(lang);
+  const concept = project.kind === "concept";
   return (
-    <a
-      href={translate(lang)("", "/ua") + "/work/" + project.slug}
-      className="project"
-    >
-      <div
-        className={
-          project.kind === "featured" ? "tile featured reveal" : "tile reveal"
-        }
-        aria-hidden="true"
-      >
-        <Showcase lang={lang} project={project} />
-      </div>
-      <div className="caption flex items-center">
-        <div>
-          <h3>{project.name}</h3>
-          <p>{project.category}</p>
+    <article className={concept ? "work-card" : "work-card published"}>
+      <a href={t("", "/ua") + "/work/" + project.slug} className="project">
+        <div
+          className={
+            project.kind === "featured" ? "tile featured reveal" : "tile reveal"
+          }
+          aria-hidden="true"
+        >
+          <Showcase lang={lang} project={project} />
         </div>
-        <span className="sr-only">{projectLabel(project, lang)}</span>
-        <span className="case-arrow">
-          <ArrowUpRight aria-hidden="true" />
-        </span>
-      </div>
-    </a>
+        <div className="caption flex items-center">
+          <div>
+            <h3>{project.name}</h3>
+            <p>{project.category}</p>
+          </div>
+          {!concept && (
+            <span className="case-arrow">
+              <ArrowRight aria-hidden="true" />
+            </span>
+          )}
+        </div>
+        <div className="summary">
+          <p>{concept ? project.desc : project.brief}</p>
+          {concept ? (
+            <span className="pill secondary">
+              {t("Open demo", "Відкрити демо")}{" "}
+              <ArrowRight size={18} aria-hidden="true" />
+            </span>
+          ) : (
+            <ul aria-label={t("Technologies", "Технології")}>
+              {project.stack.map((tool) => (
+                <li key={tool}>{tool}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </a>
+      {!concept && (
+        <a
+          className="live pill solid"
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("View live website", "Відкрити сайт")}
+          <span className="sr-only">
+            {" "}
+            {project.name}
+            {t(" in a new tab", " у новій вкладці")}
+          </span>
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      )}
+    </article>
   );
 }

@@ -123,14 +123,22 @@ export function Showcase({
               alt={project.alt}
               width={1440}
               height={900}
-              sizes="(max-width: 959px) 72vw, (max-width: 1600px) 42vw, 680px"
+              sizes={
+                project.kind === "featured"
+                  ? "(min-width: 1663px) 380px, (min-width: 1100px) 23vw, 71vw"
+                  : "(min-width: 1663px) 380px, (min-width: 1100px) 23vw, (min-width: 660px) 35vw, 71vw"
+              }
             />
             <Image
               src={project.mobile}
               alt=""
               width={780}
               height={1688}
-              sizes="(max-width: 1023px) 20vw, 12vw"
+              sizes={
+                project.kind === "featured"
+                  ? "(min-width: 1663px) 112px, (min-width: 1100px) 7vw, 20vw"
+                  : "(min-width: 1663px) 112px, (min-width: 1100px) 7vw, (min-width: 660px) 10vw, 20vw"
+              }
             />
           </>
         )}
@@ -338,7 +346,7 @@ function Concept({
             ? "90vw"
             : compact
               ? "200px"
-              : "(max-width: 767px) 90vw, (max-width: 1279px) 44vw, 30vw"
+              : "(max-width: 659px) 90vw, (max-width: 1099px) 44vw, (max-width: 1662px) 30vw, 480px"
         }
         loading={live ? "eager" : "lazy"}
         className="photo"

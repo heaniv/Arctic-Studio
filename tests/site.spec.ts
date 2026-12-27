@@ -514,3 +514,74 @@ test("the foreground and background scroll independently with a static fallback"
     .not.toBe(before);
   await expect(page.locator(".cave")).toHaveCSS("animation-name", "cave-drift");
 });
+
+test("project cards keep their information and actions together in both languages", async ({
+  page,
+}) => {
+  for (const lang of ["en", "uk"] as const) {
+    const root = lang === "uk" ? "/ua" : "";
+    await page.goto(root || "/");
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page.locator("#work .work-card");
+    await expect(cards).toHaveCount(projects(lang).length);
+    for (const [i, project] of projects(lang).entries()) {
+      const card = cards.nth(i);
+      await expect(card.locator("h3")).toHaveText(project.name);
+      await expect(card.locator(".caption p")).toHaveText(project.category);
+      await expect(card.locator(".project")).toHaveAttribute(
+        "href",
+        root + "/work/" + project.slug,
+      );
+      await expect(card.locator(".summary p")).toHaveText(
+        project.kind === "concept" ? project.desc : project.brief,
+      );
+      if (project.kind === "concept") {
+        await expect(card.getByRole("link")).toHaveCount(1);
+        await expect(card.locator(".pill")).toHaveText(
+          lang === "uk" ? "Відкрити демо" : "Open demo",
+        );
+      } else {
+        await expect(card.locator(".live")).toHaveAttribute(
+          "href",
+          project.url,
+        );
+      }
+    }
+    for (const [width, columns] of [
+      [320, 1],
+      [390, 1],
+      [768, 2],
+      [1100, 3],
+      [1440, 3],
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      const layout = await cards.evaluateAll((els) =>
+        els.map((card) => {
+          const rect = card.getBoundingClientRect();
+          const button = card.querySelector(".pill")!.getBoundingClientRect();
+          return {
+            x: Math.round(rect.left),
+            bottom: Math.round(button.bottom),
+            fits:
+              button.height >= 44 &&
+              button.bottom <= rect.bottom &&
+              button.left >= rect.left &&
+              button.right <= rect.right &&
+              card.scrollWidth <= card.clientWidth + 1,
+          };
+        }),
+      );
+      expect(
+        layout.every((card) => card.fits),
+        lang + " " + width,
+      ).toBe(true);
+      for (const row of [layout.slice(0, 3), layout.slice(3)]) {
+        expect(new Set(row.map((c) => c.x)).size).toBe(columns);
+        if (columns === 3)
+          expect(new Set(row.slice(0, 3).map((c) => c.bottom)).size).toBe(1);
+      }
+    }
+    await cards.nth(3).locator(".pill").click();
+    await expect(page).toHaveURL(new RegExp(root + "/work/forma$"));
+  }
+});

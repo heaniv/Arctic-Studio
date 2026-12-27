@@ -16,6 +16,7 @@ export type Project = BaseProject &
     | {
         kind: "featured" | "website";
         url: string;
+        brief: string;
         stack: string[];
         desktop: string;
         mobile: string;
@@ -41,6 +42,10 @@ export function projects(lang: Locale): Project[] {
       kind: "featured",
       url: "https://family-pizza-sushi.vercel.app/",
       stack: ["Node.js", "PostgreSQL", "Vercel Functions", "Telegram Bot API"],
+      brief: t(
+        "One menu for the website and Telegram Mini App. Guests can track their orders via a tracking link.",
+        "Спільне меню для сайту й мінізастосунку в Telegram. Гості відстежують замовлення за посиланням.",
+      ),
       desktop: "/family.webp",
       mobile: "/phone.webp",
       alt: t(
@@ -64,6 +69,10 @@ export function projects(lang: Locale): Project[] {
       url: "https://simplychocolate.vercel.app/",
       category: t("Food · Product showcase", "Шоколад · Каталог продукції"),
       stack: ["HTML", "CSS", "Vercel"],
+      brief: t(
+        "A single page where visitors can explore the chocolate collection, see the ingredients and learn how it’s made.",
+        "На одній сторінці можна переглянути асортимент шоколаду, дізнатися про склад і етапи виробництва.",
+      ),
       desktop: "/simply-chocolate.webp",
       mobile: "/simply-chocolate-mobile.webp",
       alt: t(
@@ -82,6 +91,10 @@ export function projects(lang: Locale): Project[] {
       url: "https://yachtjetportfolio.vercel.app/",
       category: t("Yacht rental · Fleet catalog", "Оренда яхт · Каталог"),
       stack: ["HTML", "CSS", "Vite", "PostCSS"],
+      brief: t(
+        "Visitors can compare yacht lengths, guest capacity and other specifications, even on a phone.",
+        "У каталозі зручно порівнювати довжину яхт, кількість місць та інші характеристики навіть із телефона.",
+      ),
       desktop: "/yachtjet.webp",
       mobile: "/yachtjet-mobile.webp",
       alt: t(

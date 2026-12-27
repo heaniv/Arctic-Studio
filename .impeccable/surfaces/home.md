@@ -10,6 +10,6 @@
 
 **FIRST VIEWPORT** Place the brand and navigation above a central display name and short service description. Put the work link beneath them and leave the horizon visible. Keep a quieter scroll link at the foot of the landscape.
 
-**FORM** Cinematic opening followed by an editorial sequence of site previews and a smaller concept index. seed: none (unavailable)
+**FORM** Cinematic opening followed by two groups of navy project cards. Published websites come first with separate links to their details and live sites. Each concept has a single demo action.
 
 **FINISH** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

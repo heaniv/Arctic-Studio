@@ -178,7 +178,7 @@
         "value": "580px"
       },
       {
-        "name": "two-concepts",
+        "name": "two-project-cards",
         "value": "660px"
       },
       {
@@ -190,11 +190,7 @@
         "value": "851px"
       },
       {
-        "name": "alternating-previews",
-        "value": "960px"
-      },
-      {
-        "name": "three-concepts",
+        "name": "three-project-cards",
         "value": "1100px"
       }
     ]
