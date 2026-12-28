@@ -34,6 +34,11 @@ export function ArcticCanvas({
     let active = false,
       loading = false,
       stopped = false;
+    let pending: WebGLSync | null = null;
+    let context: WebGL2RenderingContext | undefined;
+    let drawnProgress = -1,
+      drawnX = 0,
+      drawnY = 0;
     let frame = 0,
       lastFrame = 0,
       x = 0,
@@ -44,6 +49,10 @@ export function ArcticCanvas({
     function clear() {
       cancelAnimationFrame(frame);
       frame = lastFrame = 0;
+      if (pending) context?.deleteSync(pending);
+      pending = null;
+      context = undefined;
+      drawnProgress = -1;
       delete canvas.dataset.ready;
       model?.dispose();
       model = undefined;
@@ -66,20 +75,46 @@ export function ArcticCanvas({
           : (innerHeight * 0.78 - rect.top) /
             (innerHeight * 0.68 + Math.min(260, rect.height * 0.3));
       const progress = Math.min(1, Math.max(0, fraction));
+      // The footer is preloaded just below the split. Hold its first
+      // render until it actually enters the viewport.
+      if (inside && progress === 0) return;
       // Keep camera easing short even when a device renders very few frames.
       const elapsed = lastFrame ? time - lastFrame : 1000 / 60;
       const follow = 1 - Math.exp(-elapsed / 67);
       x += (targetX - x) * follow;
       y += (targetY - y) * follow;
+      const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.006;
+      if (!moving) {
+        x = targetX;
+        y = targetY;
+      }
+      lastFrame = moving ? time : 0;
+      // Scrolling can continue long after the glacier has fully separated.
+      if (drawnProgress === progress && drawnX === x && drawnY === y) return;
       try {
+        // Never block input waiting for the GPU. Coalesce any intervening
+        // scroll events into the latest pose when the last draw finishes.
+        if (pending && context) {
+          if (
+            context.clientWaitSync(pending, 0, 0) === context.TIMEOUT_EXPIRED
+          ) {
+            requestDraw();
+            return;
+          }
+          context.deleteSync(pending);
+          pending = null;
+        }
         model.draw(progress, x, y);
+        if (context)
+          pending = context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        drawnProgress = progress;
+        drawnX = x;
+        drawnY = y;
         if (!canvas.dataset.ready) canvas.dataset.ready = "true";
       } catch {
         fail();
         return;
       }
-      const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.006;
-      lastFrame = moving ? time : 0;
       if (moving) requestDraw();
     }
 
@@ -100,7 +135,16 @@ export function ArcticCanvas({
           width * Math.min(devicePixelRatio, 1.75),
         ),
       );
-      if (pixels > 0) model.resize(pixels, Math.round(pixels / ratio));
+      if (!pixels) return;
+      const height = Math.round(pixels / ratio);
+      if (
+        drawnProgress !== -1 &&
+        canvas.width === pixels &&
+        canvas.height === height
+      )
+        return;
+      model.resize(pixels, height);
+      drawnProgress = -1;
       requestDraw();
     }
 
@@ -136,6 +180,7 @@ export function ArcticCanvas({
           next.dispose();
           return;
         }
+        if (!hero) context = gl;
         model = next;
         resize();
       } catch {

@@ -1,6 +1,10 @@
 import {
   BoxGeometry,
+  type BufferGeometry,
   Data3DTexture,
+  DynamicDrawUsage,
+  Vector3,
+  Quaternion,
   LinearFilter,
   Mesh,
   OrthographicCamera,
@@ -19,10 +23,17 @@ const { abs, max, pow, hypot } = Math;
 
 // Box faces have separate vertices along their borders. Weld each piece
 // independently so normals cross the seams while the fractures stay open.
-export function smoothIce(box: BoxGeometry) {
+function weld(box: BoxGeometry) {
   box.deleteAttribute("uv");
   box.deleteAttribute("normal");
-  const mesh = mergeVertices(box, 1e-6);
+  return mergeVertices(box, 1e-6);
+}
+
+export function smoothIce(box: BoxGeometry) {
+  return smooth(weld(box));
+}
+
+function smooth(mesh: BufferGeometry) {
   const triangles = mesh.getIndex()!.array;
   const points = mesh.getAttribute("position");
   const sums = new Float32Array(points.count * 3);
@@ -57,8 +68,8 @@ export function smoothIce(box: BoxGeometry) {
 
 // Sample adjacent blocks in a common coordinate system so both sides of
 // each fracture match when the four pieces come together.
-function block(index: number) {
-  const shape = new BoxGeometry(1, 1, 1, 28, 18, 58);
+function block(grid: BufferGeometry, index: number) {
+  const shape = grid.clone();
   const position = shape.attributes.position;
   for (let i = 0; i < position.count; i++) {
     const u = (index + position.getX(i) - 1.5) * 0.5;
@@ -88,7 +99,7 @@ function block(index: number) {
       z * taper + depth * 0.035 + fault,
     );
   }
-  return smoothIce(shape);
+  return smooth(shape);
 }
 
 // Repeatable volume noise stays fixed inside the ice as the camera moves.
@@ -157,6 +168,52 @@ export async function iceLight() {
   return { sky, grain: bubbles() };
 }
 
+// Every ray in this orthographic view has the same direction. Test each
+// triangle against that direction before submitting it to the GPU.
+function makeFaceSelector(piece: Mesh, camera: OrthographicCamera) {
+  const shape = piece.geometry;
+  const index = shape.getIndex()!;
+  const source = index.array.slice();
+  index.setUsage(DynamicDrawUsage);
+  const position = shape.getAttribute("position");
+  // Unit face normals let us reuse the index buffer across nearby views.
+  // A change of at most margin in the unit view vector changes any dot
+  // product by at most margin. Retain all grazing faces within this band.
+  const margin = 0.055;
+  const previous = new Vector3();
+  const rotation = new Quaternion();
+  const normals = new Float32Array(source.length);
+  const a = new Vector3(),
+    b = new Vector3(),
+    c = new Vector3();
+  for (let i = 0; i < source.length; i += 3) {
+    a.fromBufferAttribute(position, source[i]);
+    b.fromBufferAttribute(position, source[i + 1]);
+    c.fromBufferAttribute(position, source[i + 2]);
+    b.sub(a).cross(c.sub(a)).normalize().toArray(normals, i);
+  }
+  return () => {
+    const view = camera
+      .getWorldDirection(a)
+      .applyQuaternion(piece.getWorldQuaternion(rotation).invert());
+    if (previous.distanceToSquared(view) < margin * margin) return;
+    previous.copy(view);
+    const { x, y, z } = view;
+    let end = 0;
+    for (let i = 0; i < source.length; i += 3) {
+      if (x * normals[i] + y * normals[i + 1] + z * normals[i + 2] > margin)
+        continue;
+      index.array[end++] = source[i];
+      index.array[end++] = source[i + 1];
+      index.array[end++] = source[i + 2];
+    }
+    index.clearUpdateRanges();
+    index.addUpdateRange(0, end);
+    index.needsUpdate = true;
+    shape.setDrawRange(0, end);
+  };
+}
+
 async function createIce() {
   const { sky, grain } = await iceLight();
   const material = new ShaderMaterial({
@@ -165,10 +222,14 @@ async function createIce() {
     uniforms: { sky: { value: sky }, grain: { value: grain } },
   });
 
-  const pieces = Array.from(
-    { length: 4 },
-    (_, i) => new Mesh(block(i), material),
-  );
+  // All four fractures use the same grid. Weld its seams once, before
+  // displacing vertices, and let input and scrolling run between pieces.
+  const grid = weld(new BoxGeometry(1, 1, 1, 28, 18, 58));
+  const pieces: Mesh[] = [];
+  for (let i = 0; i < 4; i++) {
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    pieces.push(new Mesh(block(grid, i), material));
+  }
   return {
     pieces,
     dispose() {
@@ -188,6 +249,7 @@ export async function makeGlacier(context: WebGL2RenderingContext) {
   const camera = new OrthographicCamera(-1.55, 1.55, 1.04, -1.04, 0.1, 20);
   camera.position.set(0, 1.65, 6);
   camera.lookAt(0, 0.1, 0);
+  const cull = pieces.map((p) => makeFaceSelector(p, camera));
   const renderer = new WebGLRenderer({
     canvas: context.canvas,
     context,
@@ -214,6 +276,7 @@ export async function makeGlacier(context: WebGL2RenderingContext) {
         piece.rotation.z = -offset * 0.043 * split;
       });
       scene.scale.setScalar(1.055 - split * 0.185);
+      for (const select of cull) select();
       renderer.render(scene, camera);
     },
     dispose() {

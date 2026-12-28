@@ -423,11 +423,34 @@ test("the glacier loads on approach, separates on scroll and restores its poster
   const title = page.locator(".process h2");
   const before = await title.boundingBox();
   const firstFrame = await canvas.screenshot();
+  // Repeated scroll events at the same position must not resubmit all four
+  // meshes. The next real movement must still render the newest pose.
+  const draws = await canvas.evaluateHandle((element) => {
+    const gl = (element as HTMLCanvasElement).getContext("webgl2")!;
+    const counter = { count: 0 };
+    const draw = gl.drawElements.bind(gl);
+    gl.drawElements = (...args) => {
+      counter.count++;
+      draw(...args);
+    };
+    return counter;
+  });
+  await page.evaluate(async () => {
+    for (let i = 0; i < 3; i++) {
+      window.dispatchEvent(new Event("scroll"));
+      await new Promise(requestAnimationFrame);
+    }
+  });
+  expect(await draws.evaluate((counter) => counter.count)).toBe(0);
   await scroll(start - 70);
   expect((await title.boundingBox())!.y).toBeCloseTo(before!.y, 0);
   await expect
     .poll(async () => (await canvas.screenshot()).equals(firstFrame))
     .toBe(false);
+  expect(
+    await draws.evaluate((counter) => counter.count),
+  ).toBeGreaterThanOrEqual(4);
+  await draws.dispose();
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await scroll(280);
