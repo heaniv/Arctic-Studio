@@ -132,26 +132,26 @@ export default function Home({ lang }: Props) {
   const services = [
     [
       PanelsTopLeft,
-      t("Custom websites", "Сайти на замовлення"),
+      t("Business websites", "Сайти для бізнесу"),
       t(
-        "We build landing pages and portfolios around what visitors need to see before they get in touch.",
-        "Створюємо лендинги й портфоліо, де легко знайти приклади робіт, зрозуміти послуги та зв’язатися з вами.",
+        "We build responsive websites that clearly present your business, services and contact details.",
+        "Створюємо адаптивні сайти, які зрозуміло представляють ваш бізнес, послуги та контакти.",
       ),
     ],
     [
       ShoppingBag,
-      t("Online stores", "Інтернет-магазини"),
+      t("Menus and catalogs", "Меню та каталоги"),
       t(
-        "We connect the catalog and checkout to the tools you use to receive, manage and track orders.",
-        "Поєднуємо каталог і кошик із сервісами, у яких ви приймаєте замовлення та оновлюєте їхній статус.",
+        "We present your products or menu in a clear catalog with a direct way for customers to get in touch.",
+        "Створюємо зручні меню й каталоги товарів, де клієнти можуть переглянути асортимент і звернутися до вас напряму.",
       ),
     ],
     [
       AppWindow,
-      t("Web apps", "Вебзастосунки"),
+      t("Portfolios and galleries", "Портфоліо та галереї"),
       t(
-        "We build dashboards and the APIs behind them, so your team can work with the same data across tools.",
-        "Створюємо вебзастосунки та серверну логіку, що поєднує інтерфейси з базами даних і зовнішніми сервісами.",
+        "We showcase your work through carefully designed galleries, project pages and visual case studies.",
+        "Презентуємо ваші роботи через продумані галереї, сторінки проєктів і візуальні кейси.",
       ),
     ],
   ] as const;
@@ -176,8 +176,8 @@ export default function Home({ lang }: Props) {
       CodeXml,
       t("Develop", "Розробка"),
       t(
-        "We build the interface, connect the services it needs and test what happens when a request fails.",
-        "Створюємо інтерфейс, підключаємо потрібні сервіси й перевіряємо, як сайт реагує на помилки запитів.",
+        "We build responsive pages, add links to your contact channels and test how the site works.",
+        "Створюємо адаптивні сторінки, додаємо посилання на ваші канали зв’язку й перевіряємо роботу сайту.",
       ),
     ],
     [
@@ -204,8 +204,8 @@ export default function Home({ lang }: Props) {
             <h1 lang="en">Arctic Studio</h1>
             <p>
               {t(
-                "We design and build websites, online stores and web apps.",
-                "Проєктуємо й розробляємо сайти, інтернет-магазини та вебзастосунки.",
+                "We design and build business websites, portfolios, menus and catalogs.",
+                "Створюємо сайти для бізнесу, портфоліо, онлайн-меню та каталоги.",
               )}
             </p>
             <div className="actions">

@@ -2,7 +2,7 @@
 
 ## Audience and purpose
 
-Potential clients visit in English or Ukrainian to decide whether Arctic Studio can design and develop their website, store or web application. Show what the studio makes, how it works and how to start a conversation.
+Potential clients visit in English or Ukrainian to decide whether Arctic Studio can design and develop their business website, portfolio, online menu or catalog with direct contact. Show what the studio makes, how it works and how to start a conversation.
 
 ## Experience
 
