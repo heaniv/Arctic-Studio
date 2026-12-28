@@ -6,8 +6,6 @@ import {
   Check,
   Copy,
   ChevronDown,
-  Pause,
-  Play,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { translate, email, links, type Props } from "./data";
@@ -19,7 +17,6 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
   const t = translate(lang);
   const [open, set] = useState("");
   const [motion, setMotion] = useState(false);
-  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const preference = matchMedia(
       "(prefers-reduced-motion: no-preference) and (forced-colors: none)",
@@ -32,9 +29,6 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
     preference.addEventListener("change", sync);
     return () => preference.removeEventListener("change", sync);
   }, []);
-  const weatherLabel = paused
-    ? t("Resume snow and contours", "Відновити анімацію снігу й контурів")
-    : t("Pause snow and contours", "Призупинити анімацію снігу й контурів");
   const root = lang === "en" ? "/" : "/ua";
   const other = lang === "en" ? "/ua" : "/";
   const ref = useRef<HTMLElement>(null);
@@ -269,17 +263,6 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
               })}
             </div>
           )}
-          {motion && (
-            <button
-              type="button"
-              className="weather-toggle"
-              onClick={() => setPaused(!paused)}
-              title={weatherLabel}
-              aria-label={weatherLabel}
-            >
-              {paused ? <Play size={14} /> : <Pause size={14} />}
-            </button>
-          )}
           <a
             className="pill secondary talk"
             href={root + "#contact"}
@@ -300,7 +283,7 @@ export function Header({ lang, slug }: Props & { slug?: string }) {
           </button>
         </div>
       </header>
-      {motion && !paused && <Weather />}
+      {motion && <Weather />}
     </>
   );
 }

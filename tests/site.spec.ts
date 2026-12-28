@@ -1,7 +1,18 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import sharp from "sharp";
 import AxeBuilder from "@axe-core/playwright";
 import { projects, email } from "../app/data";
+
+// Isolate the WebGL rendering assertions from unrelated weather motion.
+async function isolateScene(page: Page) {
+  await page.addStyleTag({
+    content: `
+      .snowfall, .contours { visibility: hidden !important; }
+      #top:has(.snowfall) .hero::before,
+      #top:has(.snowfall) .hero::after { --wind: none !important; }
+    `,
+  });
+}
 
 for (const prefix of ["", "/ua"]) {
   test("responsive routes and axe " + (prefix || "/"), async ({ page }) => {
@@ -407,7 +418,7 @@ test("the glacier loads on approach, separates on scroll and restores its poster
   await expect.poll(scale).toBeCloseTo(1, 3);
 
   // Snow would change the screenshot even if the glacier stopped moving.
-  await page.locator(".weather-toggle").click();
+  await isolateScene(page);
   const ice = await canvas.boundingBox();
   await scroll(ice!.y - 310);
   await expect(canvas).toHaveAttribute("data-ready", "true", {
@@ -713,7 +724,7 @@ test("fjord moves with the mouse, keeps the CTA usable and skips 3D for reduced 
   await expect(fjord).toHaveCSS("opacity", "1");
   // A single relief map supplies both the arch and the snow-covered floes.
   expect(requests.sort()).toEqual(textures);
-  await page.locator(".weather-toggle").click();
+  await isolateScene(page);
   const clip = { x: 610, y: 380, width: 260, height: 160 };
   const before = await page.screenshot({ clip });
   await page.mouse.move(900, 510);
@@ -769,7 +780,7 @@ test("the project footer loads its own 3D ice, reacts to the pointer and returns
   const footer = page.locator("footer");
   const canvas = footer.locator("canvas");
   await expect(canvas).not.toHaveAttribute("data-ready", "true");
-  await page.locator(".weather-toggle").click();
+  await isolateScene(page);
   await footer.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await expect(canvas).toHaveAttribute("data-ready", "true", {
     timeout: 30000,

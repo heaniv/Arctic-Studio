@@ -80,39 +80,6 @@
     opacity: 0;
   }
 }
-.weather-toggle {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-inline: -12px;
-}
-.weather-toggle svg {
-  box-sizing: content-box;
-  padding: 8px;
-  border: 1px solid #beeaff70;
-  border-radius: 50%;
-  background: #04152d6b;
-  fill: currentColor;
-}
-.weather-toggle:hover svg {
-  border-color: var(--sky);
-  color: var(--sky);
-}
-@media (851px <= width <= 1100px) {
-  .mast:has(.weather-toggle) {
-    display: flex;
-    justify-content: space-between;
-  }
-}
-@media (max-width: 1000px) {
-  .tools:has(.weather-toggle) {
-    gap: 10px;
-  }
-  .weather-toggle {
-    margin-inline: -5px;
-  }
-}
 @media (max-width: 959px) {
   .coast {
     inset: 0 0 auto auto;
@@ -148,26 +115,8 @@
     translate: 4% 5%;
   }
 }
-@media (max-width: 420px) {
-  .tools:has(.weather-toggle) {
-    gap: 1px;
-  }
-  .weather-toggle {
-    margin-inline: 0;
-  }
-}
-@media (max-width: 365px) {
-  .tools:has(.weather-toggle) .language svg:first-child {
-    display: none;
-  }
-  .mast:has(.weather-toggle) .brand {
-    font-size: 15px;
-    gap: 4px;
-  }
-}
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .snowfall,
-  .weather-toggle {
+  .snowfall {
     display: none;
   }
 }

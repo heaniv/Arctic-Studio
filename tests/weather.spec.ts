@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("snow and contours respect the pause control and reduced motion", async ({
+test("snow and contours respect reduced motion without a header control", async ({
   page,
 }) => {
   await page.goto("/ua#services");
@@ -15,17 +15,10 @@ test("snow and contours respect the pause control and reduced motion", async ({
   await expect(snow).toHaveCSS("pointer-events", "none");
   await expect.poll(path).not.toBe(original);
   await expect(page.locator(".ice-track, .crystal")).toHaveCount(0);
-  // An automatic scroll-into-view would move the page beneath the sticky header.
-  const y = await page.evaluate(() => scrollY);
-  const box = (await control.boundingBox())!;
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await expect(snow).toHaveCount(0);
-  await expect.poll(path).toBe(original);
-  await expect(control).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(snow).toBeVisible();
-  await expect.poll(path).not.toBe(original);
-  expect(await page.evaluate(() => scrollY)).toBe(y);
+  await expect(control).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: /анімацію снігу/ }),
+  ).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(snow).toHaveCount(0);
   await expect.poll(path).toBe(original);
@@ -37,9 +30,10 @@ test("the project page keeps snow clear of the mobile demo", async ({
   await page.setViewportSize({ width: 320, height: 640 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/work/orbit");
+  await expect(page.locator(".weather-toggle")).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Pause snow and contours" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(page.locator(".snowfall")).toBeVisible();
   await expect(page.locator(".ice-track, .crystal")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
